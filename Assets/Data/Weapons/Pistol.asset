@@ -17,16 +17,12 @@ MonoBehaviour:
   magazineSize: 6
   reloadTime: 1
   reloadOneAtATime: 0
+  projectile: {fileID: 11400000, guid: d1b1aed73b15bdf2db0fdea22e07614a, type: 2}
   fireCooldown: 0.2
   automatic: 0
   pellets: 1
   spreadAngle: 0
   spreadJitter: 1
-  damagePerPellet: 1
-  range: 22
   recoilStrength: 7
   cancelOpposingVelocity: 0
-  fogClearPathRadius: 0.9
-  fogClearHitRadius: 1.8
   gunSize: {x: 0.6, y: 0.16}
-  tracerWidth: 0.06

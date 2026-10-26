@@ -1,27 +1,27 @@
 using System;
 using System.Collections.Generic;
 using FogWorld.Core;
-using FogWorld.Fog;
 using FogWorld.Player;
 using UnityEngine;
 
 namespace FogWorld.Weapons
 {
     /// <summary>
-    /// Owns the player's guns: aiming, hitscan firing, recoil, fog clearing and reloading.
+    /// Owns the player's guns: aiming, firing projectiles, recoil and reloading.
     /// Reloading only progresses while grounded and pauses in the air.
     /// </summary>
     [RequireComponent(typeof(PlayerController), typeof(PlayerInputReader))]
     public class PlayerWeapons : MonoBehaviour
     {
         public List<WeaponData> startingWeapons = new List<WeaponData>();
-        [Tooltip("What shots can hit (ground and enemies).")]
+        [Tooltip("What bullets can hit (ground and enemies).")]
         public LayerMask hitMask;
         [Tooltip("Rotates to face the aim direction; the gun sprite is its child.")]
         public Transform gunPivot;
         public SpriteRenderer gunRenderer;
-        [Tooltip("Distance from the pivot to where shots start.")]
+        [Tooltip("Distance from the pivot to where bullets spawn.")]
         public float muzzleDistance = 0.75f;
+        [Tooltip("Material for bullet trails.")]
         public Material tracerMaterial;
 
         readonly List<WeaponInstance> weapons = new List<WeaponInstance>();
@@ -120,18 +120,12 @@ namespace FogWorld.Weapons
 
         void FirePellet(WeaponData d, Vector2 origin, Vector2 dir)
         {
-            RaycastHit2D hit = Physics2D.Raycast(origin, dir, d.range, hitMask);
-            Vector2 end = hit ? hit.point : origin + dir * d.range;
-
-            if (hit)
+            if (d.projectile == null)
             {
-                var target = hit.collider.GetComponentInParent<Health>();
-                if (target != null && target != ownHealth) target.TakeDamage(d.damagePerPellet, origin);
+                Debug.LogWarning($"[Fog World] {d.displayName} has no Projectile assigned.", d);
+                return;
             }
-
-            FogOfWar.ClearLineEverywhere(origin, end, d.fogClearPathRadius);
-            FogOfWar.ClearCircleEverywhere(end, d.fogClearHitRadius);
-            if (tracerMaterial != null) Tracer.Spawn(tracerMaterial, origin, end, d.color, d.tracerWidth);
+            Projectile.Spawn(d.projectile, origin, dir, hitMask, ownHealth, d.color, tracerMaterial);
         }
 
         void UpdateGunVisual()

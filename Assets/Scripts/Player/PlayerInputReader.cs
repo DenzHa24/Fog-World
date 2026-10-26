@@ -50,7 +50,7 @@ namespace FogWorld.Player
                 .With("Left", "<Keyboard>/leftArrow").With("Right", "<Keyboard>/rightArrow");
             move.AddBinding("<Gamepad>/leftStick");
 
-            jump = Button("Jump", "<Keyboard>/space", "<Gamepad>/buttonSouth");
+            jump = Button("Jump", "<Keyboard>/space", "<Keyboard>/w", "<Gamepad>/buttonSouth");
             fire = Button("Fire", "<Mouse>/leftButton", "<Gamepad>/rightTrigger");
             wheel = Button("WeaponWheel", "<Mouse>/rightButton", "<Gamepad>/leftTrigger");
             weapon1 = Button("Weapon1", "<Keyboard>/1");

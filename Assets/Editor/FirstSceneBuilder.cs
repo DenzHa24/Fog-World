@@ -39,6 +39,7 @@ namespace FogWorld.EditorTools
         static GameObject dummyPrefab;
         static Transform levelRoot;
         static Transform player;
+        static Transform fogZones;
 
         [MenuItem("Fog World/Rebuild FirstScene Tutorial")]
         static void BuildFromMenu()
@@ -101,6 +102,7 @@ namespace FogWorld.EditorTools
             dummyPrefab = BuildDummyPrefab();
 
             player = BuildPlayer(pistol, tracerMaterial, noFriction).transform;
+            BuildFog(cam);
             var rooms = BuildRooms(shotgun);
 
             var manager = new GameObject("Room Manager").AddComponent<RoomManager>();
@@ -129,12 +131,15 @@ namespace FogWorld.EditorTools
         {
             var rooms = new List<Room>();
 
-            // Room 1: movement, no fog.
-            var r = MakeRoom(0, "1 - Movement", 0f,
-                "Move with A / D (or the arrow keys). Jump with SPACE, hold it to jump higher.\nHead right.");
+            // Room 1: movement. Fogged like everywhere else, but lit so it starts clear.
+            var r = MakeRoom(0, "1 - Movement", 1f,
+                "Move with A / D (or the arrow keys). Jump with SPACE or W, hold it to jump higher.\nHead right.");
             Fill(8, 2, 2, 1);
             Fill(14, 2, 3, 2);
             Fill(20, 2, 5, 3);
+            FogLightAt(r, new Vector2(5f, 7f), 9f);
+            FogLightAt(r, new Vector2(16f, 7f), 9f);
+            FogLightAt(r, new Vector2(26f, 7f), 9f);
             rooms.Add(r);
 
             // Room 2: pistol, fog, targets, gate.
@@ -235,15 +240,58 @@ namespace FogWorld.EditorTools
             spawn.position = new Vector3(index * RoomWidth + 3.5f, 2.75f, 0f);
             room.spawnPoint = spawn;
 
-            var fogGo = new GameObject("Fog", typeof(SpriteRenderer));
-            fogGo.transform.SetParent(go.transform, false);
-            fogGo.GetComponent<SpriteRenderer>().sortingOrder = 100;
-            var fog = fogGo.AddComponent<FogOfWar>();
-            fog.size = room.size;
-            fog.fogWeight = fogWeight;
-            fog.player = player;
-            room.fog = fog;
+            // Fog density is a separate zone (not part of the room) that happens to match the room's area.
+            FogZone("Room " + name, go.transform.position, room.size, fogWeight);
             return room;
+        }
+
+        // ---------------------------------------------------------------- Fog
+
+        static void BuildFog(Camera cam)
+        {
+            var fogGo = new GameObject("Fog");
+            var fog = fogGo.AddComponent<FogOfWar>();
+            fog.worldOrigin = Vector2.zero;
+            fog.worldSize = new Vector2(RoomWidth * RoomCount, RoomHeight);
+            fog.chunkSize = new Vector2(16f, 9f);
+            fog.viewCamera = cam;
+            fog.player = player;
+            fog.sortingOrder = 100;
+            fog.pixelSize = 1f;
+            fog.ditherEdge = 2f;
+            fog.fogMaterial = LoadOrCreate($"{ArtDir}/FogUnlit.mat", () =>
+                new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default")));
+
+            fogZones = new GameObject("Density Zones").transform;
+            fogZones.SetParent(fogGo.transform, false);
+        }
+
+        static FogDensityZone FogZone(string name, Vector2 center, Vector2 size, float weight)
+        {
+            var go = new GameObject("Fog Zone - " + name);
+            go.transform.SetParent(fogZones, false);
+            go.transform.position = center;
+            var zone = go.AddComponent<FogDensityZone>();
+            zone.size = size;
+            zone.weight = weight;
+            return zone;
+        }
+
+        // A lamp that keeps fog clear around it, with a matching 2D point light.
+        static FogLight FogLightAt(Room room, Vector2 position, float radius)
+        {
+            var go = new GameObject("Fog Light");
+            go.transform.SetParent(room.transform);
+            go.transform.position = position;
+            var light = go.AddComponent<Light2D>();
+            light.lightType = Light2D.LightType.Point;
+            light.color = new Color(1f, 0.85f, 0.6f);
+            light.intensity = 0.3f;
+            light.pointLightInnerRadius = 0f;
+            light.pointLightOuterRadius = radius;
+            var fogLight = go.AddComponent<FogLight>();
+            fogLight.radius = radius;
+            return fogLight;
         }
 
         static Health Dummy(Room room, int tileX, int footY)
@@ -428,14 +476,10 @@ namespace FogWorld.EditorTools
             w.fireCooldown = 0.2f;
             w.pellets = 1;
             w.spreadJitter = 1f;
-            w.damagePerPellet = 1;
-            w.range = 22f;
+            w.projectile = LoadOrCreate($"{WeaponDir}/Pistol Bullet.asset", CreatePistolBullet);
             w.recoilStrength = 7f;
             w.cancelOpposingVelocity = false;
-            w.fogClearPathRadius = 0.9f;
-            w.fogClearHitRadius = 1.8f;
             w.gunSize = new Vector2(0.6f, 0.16f);
-            w.tracerWidth = 0.06f;
             return w;
         }
 
@@ -451,15 +495,43 @@ namespace FogWorld.EditorTools
             w.pellets = 7;
             w.spreadAngle = 28f;
             w.spreadJitter = 3f;
-            w.damagePerPellet = 1;
-            w.range = 8f;
+            w.projectile = LoadOrCreate($"{WeaponDir}/Buckshot.asset", CreateBuckshot);
             w.recoilStrength = 16f;
             w.cancelOpposingVelocity = true;
-            w.fogClearPathRadius = 1.3f;
-            w.fogClearHitRadius = 2.5f;
             w.gunSize = new Vector2(0.85f, 0.24f);
-            w.tracerWidth = 0.05f;
             return w;
+        }
+
+        static ProjectileData CreatePistolBullet()
+        {
+            var p = ScriptableObject.CreateInstance<ProjectileData>();
+            p.speed = 40f;
+            p.range = 22f;
+            p.damage = 1;
+            p.knockback = 2f;
+            p.size = 0.12f;
+            p.fogLightRadius = 1.5f;
+            p.fogImpactRadius = 1.8f;
+            p.fogClearStrength = 1f;
+            p.sprite = circle;
+            p.trailTime = 0.06f;
+            return p;
+        }
+
+        static ProjectileData CreateBuckshot()
+        {
+            var p = ScriptableObject.CreateInstance<ProjectileData>();
+            p.speed = 32f;
+            p.range = 8f;
+            p.damage = 1;
+            p.knockback = 3f;
+            p.size = 0.08f;
+            p.fogLightRadius = 1.2f;
+            p.fogImpactRadius = 2.2f;
+            p.fogClearStrength = 1f;
+            p.sprite = circle;
+            p.trailTime = 0.04f;
+            return p;
         }
 
         static Sprite MakeSprite(string name, int size, int pixelsPerUnit, Func<int, int, int, float> alpha, FilterMode filter)
