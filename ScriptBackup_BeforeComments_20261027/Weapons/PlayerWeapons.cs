@@ -8,7 +8,8 @@ namespace FogWorld.Weapons
 {
     /// <summary>
     /// Owns the player's guns: aiming, firing projectiles, recoil and reloading.
-    /// Reloading only progresses while grounded and pauses in the air.
+    /// Reloading progresses while grounded and for a short grace period after leaving the ground
+    /// (reload coyote time), then pauses in the air until the player lands.
     /// </summary>
     [RequireComponent(typeof(PlayerController), typeof(PlayerInputReader))]
     public class PlayerWeapons : MonoBehaviour
@@ -24,6 +25,10 @@ namespace FogWorld.Weapons
         [Tooltip("Material for bullet trails.")]
         public Material tracerMaterial;
 
+        [Header("Reload")]
+        [Tooltip("Seconds reloading keeps progressing after leaving the ground (jumping, falling or recoil) before it pauses.")]
+        public float reloadCoyoteTime = 0.15f;
+
         readonly List<WeaponInstance> weapons = new List<WeaponInstance>();
         PlayerController controller;
         PlayerInputReader input;
@@ -35,6 +40,8 @@ namespace FogWorld.Weapons
         public Vector2 AimDirection { get; private set; } = Vector2.right;
         /// <summary>Set by the weapon wheel: no shooting or switching while true.</summary>
         public bool InputBlocked { get; set; }
+        /// <summary>True while reloads are allowed to progress (grounded or within the reload grace period).</summary>
+        public bool CanReload => controller.TimeSinceGrounded <= reloadCoyoteTime;
 
         /// <summary>Raised when weapons are added or the equipped weapon changes.</summary>
         public event Action Changed;
@@ -66,7 +73,7 @@ namespace FogWorld.Weapons
                     TryFire(current);
             }
 
-            if (controller.IsGrounded)
+            if (CanReload)
                 foreach (var w in weapons) w.TickReload(Time.deltaTime);
         }
 

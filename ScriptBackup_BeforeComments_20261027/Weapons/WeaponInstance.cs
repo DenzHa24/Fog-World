@@ -22,14 +22,17 @@ namespace FogWorld.Weapons
         public float ReloadFraction => data.reloadTime > 0f ? Mathf.Clamp01(ReloadProgress / data.reloadTime) : 1f;
         public bool CanFire => Ammo > 0 && Time.time >= lastFireTime + data.fireCooldown;
 
+        /// <summary>Uses one round. Does not touch reload progress: shooting never interrupts a reload.</summary>
         public void ConsumeShot()
         {
             Ammo--;
             lastFireTime = Time.time;
-            ReloadProgress = 0f;
         }
 
-        /// <summary>Advances reloading. Call only while the player is grounded (progress pauses in the air).</summary>
+        /// <summary>
+        /// Advances reloading whenever the magazine isn't full, including while shooting.
+        /// The caller decides when reloading is allowed (grounded / reload coyote time).
+        /// </summary>
         public void TickReload(float dt)
         {
             if (IsFull)
@@ -37,8 +40,6 @@ namespace FogWorld.Weapons
                 ReloadProgress = 0f;
                 return;
             }
-            // Don't start reloading in the middle of a burst.
-            if (Time.time < lastFireTime + data.fireCooldown) return;
 
             ReloadProgress += dt;
             if (ReloadProgress < data.reloadTime) return;
