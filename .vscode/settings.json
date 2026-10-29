@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Fog-World-2026-10-27-16-27-24.slnx"
+    "dotnet.defaultSolution": "Fog-World.slnx"
 }
