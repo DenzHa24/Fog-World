@@ -24,7 +24,9 @@ namespace FogWorld.Player
 
         [Header("Jump")]
         public float jumpHeight = 3.5f;
+        [Tooltip("Seconds after leaving a ledge during which a jump is still allowed.")]
         public float coyoteTime = 0.1f;
+        [Tooltip("Seconds a jump press is remembered before landing.")]
         public float jumpBufferTime = 0.12f;
         [Tooltip("Upward velocity is multiplied by this when jump is released early.")]
         [Range(0f, 1f)] public float jumpCutMultiplier = 0.5f;
@@ -42,12 +44,19 @@ namespace FogWorld.Player
 
         public bool IsGrounded { get; private set; }
         public Vector2 Velocity => rb.linearVelocity;
+        /// <summary>
+        /// Seconds since the player was last standing on the ground (0 while grounded).
+        /// Unlike the jump coyote timer this is not cleared by jumping or recoil,
+        /// so other systems (e.g. reloading) can give their own grace period.
+        /// </summary>
+        public float TimeSinceGrounded => IsGrounded ? 0f : Time.time - lastTouchedGroundTime;
         public event Action Landed;
 
         Rigidbody2D rb;
         BoxCollider2D col;
         PlayerInputReader input;
-        float lastGroundedTime = float.NegativeInfinity;
+        float lastGroundedTime = float.NegativeInfinity;      // jump coyote timer (cleared on jump/recoil)
+        float lastTouchedGroundTime = float.NegativeInfinity; // real ground contact (never cleared)
         float lastJumpPressedTime = float.NegativeInfinity;
         bool jumpRising;
         bool jumpCutRequested;
@@ -75,17 +84,19 @@ namespace FogWorld.Player
             if (IsGrounded)
             {
                 lastGroundedTime = Time.time;
+                lastTouchedGroundTime = Time.time;
                 jumpRising = false;
                 if (!wasGrounded) Landed?.Invoke();
             }
 
             v.x = HorizontalVelocity(v.x, input.Move.x, dt);
 
+            // Coyote time + jump buffer: jump if the press was recent AND we were grounded recently.
             if (Time.time - lastJumpPressedTime <= jumpBufferTime && Time.time - lastGroundedTime <= coyoteTime)
             {
                 v.y = Mathf.Sqrt(2f * Gravity * jumpHeight);
                 lastJumpPressedTime = float.NegativeInfinity;
-                lastGroundedTime = float.NegativeInfinity;
+                lastGroundedTime = float.NegativeInfinity; // consume coyote time so it can't double jump
                 IsGrounded = false;
                 jumpRising = true;
                 jumpCutRequested = false;

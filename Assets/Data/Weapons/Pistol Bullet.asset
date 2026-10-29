@@ -19,7 +19,7 @@ MonoBehaviour:
   damage: 1
   knockback: 2
   size: 0.12
-  fogLightRadius: 1.5
+  fogLightRadius: 2.5
   fogImpactRadius: 1.8
   fogClearStrength: 1
   sprite: {fileID: 21300000, guid: 8bb40aba04483c5d5bb952d3193c083f, type: 3}
