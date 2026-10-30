@@ -95,6 +95,8 @@ namespace FogWorld.Player
 
         bool jumpRising;        // In the upward part of a jump that can still be cut short.
         bool jumpCutRequested;  // Jump was released this step while rising.
+        // Frame on which a jump was performed early by ApplyRecoil, so Update doesn't buffer the same press again.
+        int jumpConsumedFrame = -1;
 
         void Awake()
         {
@@ -109,7 +111,7 @@ namespace FogWorld.Player
         // Fix: catch the input here in Update and store it; FixedUpdate consumes it later.
         void Update()
         {
-            if (input.JumpPressed) lastJumpPressedTime = Time.time;
+            if (input.JumpPressed && Time.frameCount != jumpConsumedFrame) lastJumpPressedTime = Time.time;
             if (jumpRising && !input.JumpHeld) jumpCutRequested = true;
         }
 
@@ -142,20 +144,7 @@ namespace FogWorld.Player
             // Coyote time + jump buffer: jump if the press was recent AND we were grounded recently.
             // Checking both windows means a press slightly before landing (buffer) and a press slightly
             // after walking off a ledge (coyote) both still work.
-            bool jumpBuffered = Time.time - lastJumpPressedTime <= jumpBufferTime;
-            bool withinCoyoteTime = Time.time - lastGroundedTime <= coyoteTime;
-            if (jumpBuffered && withinCoyoteTime)
-            {
-                // Kinematics: to reach height h under gravity g, the launch speed is v = sqrt(2 * g * h).
-                // Tuning by height instead of raw velocity keeps jumpHeight meaningful if gravity changes.
-                v.y = Mathf.Sqrt(2f * Gravity * jumpHeight);
-
-                lastJumpPressedTime = float.NegativeInfinity; // consume the buffered press
-                lastGroundedTime = float.NegativeInfinity;    // consume coyote time so it can't double jump
-                IsGrounded = false;
-                jumpRising = true;
-                jumpCutRequested = false;
-            }
+            if (JumpReady(includeThisFramePress: false)) PerformJump(ref v);
 
             // --- 4. Variable jump height ---
             // Releasing jump early cuts upward speed once, giving short hops for taps and full jumps for holds.
@@ -174,6 +163,33 @@ namespace FogWorld.Player
             v.y = Mathf.Max(v.y, -maxFallSpeed); // y is negative when falling, so Max caps the fall speed.
             rb.linearVelocity = v;
             lastAppliedVelocityX = v.x;
+        }
+
+        /// <summary>
+        /// True if a jump press is waiting (buffered) and the player is allowed to jump (coyote time).
+        /// <paramref name="includeThisFramePress"/> also counts a press from this very frame that Update may not
+        /// have recorded yet (script order between PlayerWeapons and this script isn't guaranteed).
+        /// </summary>
+        bool JumpReady(bool includeThisFramePress)
+        {
+            bool jumpBuffered = Time.time - lastJumpPressedTime <= jumpBufferTime ||
+                                (includeThisFramePress && input.JumpPressed);
+            bool withinCoyoteTime = Time.time - lastGroundedTime <= coyoteTime;
+            return jumpBuffered && withinCoyoteTime;
+        }
+
+        /// <summary>Launches the jump and consumes the buffered press and coyote time.</summary>
+        void PerformJump(ref Vector2 v)
+        {
+            // Kinematics: to reach height h under gravity g, the launch speed is v = sqrt(2 * g * h).
+            // Tuning by height instead of raw velocity keeps jumpHeight meaningful if gravity changes.
+            v.y = Mathf.Sqrt(2f * Gravity * jumpHeight);
+
+            lastJumpPressedTime = float.NegativeInfinity; // consume the buffered press
+            lastGroundedTime = float.NegativeInfinity;    // consume coyote time so it can't double jump
+            IsGrounded = false;
+            jumpRising = true;
+            jumpCutRequested = false;
         }
 
         /// <summary>
@@ -250,6 +266,15 @@ namespace FogWorld.Player
         {
             Vector2 impulse = direction.normalized * strength;
             Vector2 v = rb.linearVelocity;
+
+            // Jump has priority over shooting: if a jump is waiting, perform it BEFORE the recoil lands.
+            // Otherwise an upward recoil (e.g. shooting down) would consume coyote time below and the jump
+            // would be silently lost. The recoil then stacks on top of the jump.
+            if (JumpReady(includeThisFramePress: true))
+            {
+                PerformJump(ref v);
+                jumpConsumedFrame = Time.frameCount;
+            }
 
             // The part of the motion recoil is allowed to interact with: recoil sideways + everything vertical.
             Vector2 recoilMotion = new Vector2(recoilVelocityX, v.y);

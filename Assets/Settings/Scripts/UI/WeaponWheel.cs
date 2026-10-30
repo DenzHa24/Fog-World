@@ -34,8 +34,16 @@ namespace FogWorld.UI
         [Header("Size")]
         [Tooltip("Scales the whole wheel uniformly: slices, labels and text together. Can be tweaked live in Play mode.")]
         [Range(0.25f, 3f)] public float wheelScale = 1f;
-        [Tooltip("Wheel radius in pixels (before Wheel Scale). Spreads the slices out without changing the text size.")]
+        [Tooltip("Wheel radius in pixels (before Wheel Scale). Spreads the slices out without changing the text size. " +
+                 "This is the MINIMUM radius when Scale With Weapon Count is on.")]
         public float radius = 170f;
+        [Tooltip("Grow the wheel as more weapons are owned, so labels never crowd or overlap.")]
+        public bool scaleWithWeaponCount = true;
+        [Tooltip("Minimum distance in pixels (before Wheel Scale) between neighbouring labels' centers. " +
+                 "With Scale With Weapon Count on, the radius grows until this spacing fits.")]
+        public float minLabelSpacing = 130f;
+        [Tooltip("Upper limit for the grown radius in pixels (before Wheel Scale), so a huge arsenal can't fill the screen.")]
+        public float maxRadius = 400f;
 
         [Header("Order")]
         [Tooltip("Lay weapons out in reverse: the last weapon gets the first slot (starting at the top, going clockwise). " +
@@ -131,16 +139,31 @@ namespace FogWorld.UI
         /// </summary>
         int SlotToWeapon(int slot, int count) => reverseOrder ? count - 1 - slot : slot;
 
+        /// <summary>
+        /// Radius used for a wheel with <paramref name="count"/> weapons.
+        /// Labels sit on a circle of radius r * LabelRadiusFraction, so neighbouring labels are
+        /// (2 * PI * r * LabelRadiusFraction) / count apart along it. Solving that for r gives the
+        /// smallest radius at which minLabelSpacing fits; the wheel never shrinks below Radius.
+        /// </summary>
+        float RadiusFor(int count)
+        {
+            if (!scaleWithWeaponCount || count <= 1) return radius;
+            float needed = minLabelSpacing * count / (2f * Mathf.PI * LabelRadiusFraction);
+            return Mathf.Clamp(needed, radius, Mathf.Max(radius, maxRadius));
+        }
+
         void BuildSlices()
         {
             foreach (Transform child in root) Destroy(child.gameObject);
             slices.Clear();
             labels.Clear();
 
-            // The root's size follows the radius, so a changed Radius takes effect the next time the wheel opens.
-            root.sizeDelta = Vector2.one * radius * 2f;
-
             int count = weapons.Weapons.Count;
+            float wheelRadius = RadiusFor(count);
+
+            // The root's size follows the radius, so a changed Radius takes effect the next time the wheel opens.
+            root.sizeDelta = Vector2.one * wheelRadius * 2f;
+
             float segmentDegrees = 360f / count;
             bool hasGaps = count > 1; // A single weapon gets a full, gapless circle.
 
@@ -153,7 +176,7 @@ namespace FogWorld.UI
                 // Trick: each slice is a full circle image using "Radial360" fill, which draws only a
                 // pie-wedge of fillAmount * 360 degrees starting from the top and going clockwise.
                 // The wedge is then rotated into position.
-                var slice = UIFactory.Image(root, data.displayName + " Slice", circleSprite, sliceColor, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.one * radius * 2f);
+                var slice = UIFactory.Image(root, data.displayName + " Slice", circleSprite, sliceColor, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.one * wheelRadius * 2f);
                 slice.rectTransform.pivot = new Vector2(0.5f, 0.5f); // Rotate around the circle's center.
                 slice.type = Image.Type.Filled;
                 slice.fillMethod = Image.FillMethod.Radial360;
@@ -171,7 +194,7 @@ namespace FogWorld.UI
                 // --- Label at the middle of the segment ---
                 // (sin, cos) instead of the usual (cos, sin) because our 0 degrees is "up" and we go clockwise.
                 float midAngleRadians = (slot + 0.5f) * segmentDegrees * Mathf.Deg2Rad;
-                Vector2 labelPosition = new Vector2(Mathf.Sin(midAngleRadians), Mathf.Cos(midAngleRadians)) * radius * LabelRadiusFraction;
+                Vector2 labelPosition = new Vector2(Mathf.Sin(midAngleRadians), Mathf.Cos(midAngleRadians)) * wheelRadius * LabelRadiusFraction;
                 if (count == 1) labelPosition = Vector2.zero;
 
                 // The number is the weapon's hotkey, so it stays correct even when the wheel is reversed.
