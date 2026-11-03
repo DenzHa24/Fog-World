@@ -96,6 +96,10 @@ namespace FogWorld.UI
         }
 
         /// <summary>Creates every HUD element once. See UIFactory for how anchor/position/size work.</summary>
+        const int PromptFontSize = 24;
+        const float PromptPanelWidth = 1600f;
+        const float PromptPadding = 20f;
+
         void Build()
         {
             // --- Top-left: hearts, weapon name, ammo, reload bar, reload hint (stacked downward). ---
@@ -114,8 +118,12 @@ namespace FogWorld.UI
 
             // --- Top-center: tutorial prompt on a translucent panel. ---
             Vector2 top = new Vector2(0.5f, 1f);
-            promptPanel = UIFactory.Image(transform, "Prompt Panel", squareSprite, new Color(0f, 0f, 0f, 0.6f), top, new Vector2(0f, -16f), new Vector2(1100f, 120f));
-            promptText = UIFactory.Text(promptPanel.transform, "Prompt", "", 22, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1060f, 110f));
+            promptPanel = UIFactory.Image(transform, "Prompt Panel", squareSprite, new Color(0f, 0f, 0f, 0.6f), top, new Vector2(0f, -16f), new Vector2(PromptPanelWidth, 120f));
+            // Pixel font at 24 (3x its 8px grid) so every font pixel is the same size. Height is fitted to the text in RefreshPrompt.
+            promptText = UIFactory.Text(promptPanel.transform, "Prompt", "", PromptFontSize, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(PromptPanelWidth - 2f * PromptPadding, 100f), UIFactory.PixelFont);
+            promptText.lineSpacing = 1.5f; // The pixel font's lines sit tight; give them room to breathe.
+            var promptOutline = promptText.GetComponent<Outline>();
+            if (promptOutline != null) promptOutline.effectDistance = new Vector2(PromptFontSize / 8f, -PromptFontSize / 8f); // One font pixel, so the outline looks pixel-art too.
 
             // --- Screen center: big temporary messages (e.g. "Room cleared!"). ---
             messageText = UIFactory.Text(transform, "Message", "", 48, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0f, 60f), new Vector2(1200f, 80f));
@@ -222,6 +230,10 @@ namespace FogWorld.UI
             string text = pickupPromptOverride ?? (room != null ? room.CurrentPrompt : null);
 
             promptText.text = text ?? "";
+            // Grow/shrink the panel so wrapped lines always fit inside it.
+            float textHeight = Mathf.Ceil(promptText.preferredHeight);
+            promptText.rectTransform.sizeDelta = new Vector2(promptText.rectTransform.sizeDelta.x, textHeight);
+            promptPanel.rectTransform.sizeDelta = new Vector2(PromptPanelWidth, textHeight + 2f * PromptPadding);
             promptPanel.gameObject.SetActive(!string.IsNullOrEmpty(text)); // Hide the panel when there's nothing to say.
         }
 

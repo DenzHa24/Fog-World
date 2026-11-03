@@ -23,6 +23,6 @@ MonoBehaviour:
   pellets: 1
   spreadAngle: 0
   spreadJitter: 1
-  recoilStrength: 10
+  recoilStrength: 8
   cancelOpposingVelocity: 1
   gunSize: {x: 0.6, y: 0.16}

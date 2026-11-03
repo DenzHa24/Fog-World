@@ -21,7 +21,7 @@ MonoBehaviour:
   size: 0.12
   fogLightRadius: 2.5
   fogImpactRadius: 1.8
-  fogClearStrength: 1
+  fogClearStrength: 0.8
   sprite: {fileID: 21300000, guid: 8bb40aba04483c5d5bb952d3193c083f, type: 3}
   useWeaponColor: 1
   color: {r: 1, g: 1, b: 1, a: 1}
