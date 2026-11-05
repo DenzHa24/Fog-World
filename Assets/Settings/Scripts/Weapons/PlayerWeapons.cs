@@ -131,6 +131,20 @@ namespace FogWorld.Weapons
             Changed?.Invoke();
         }
 
+        /// <summary>
+        /// Replaces the owned guns with <paramref name="owned"/> (fresh, full ammo) and equips <paramref name="equipIndex"/>.
+        /// Only for ShadowRecorder's room reset, so a retake doesn't start with guns picked up on the failed attempt.
+        /// </summary>
+        public void SetLoadoutForRecording(IReadOnlyList<WeaponData> owned, int equipIndex)
+        {
+            weapons.Clear();
+            foreach (var data in owned)
+                if (data != null) weapons.Add(new WeaponInstance(data));
+            CurrentIndex = -1;
+            if (equipIndex >= 0 && equipIndex < weapons.Count) Equip(equipIndex);
+            else { UpdateGunVisual(); Changed?.Invoke(); }
+        }
+
         public void RefillAll()
         {
             foreach (var weapon in weapons) weapon.Refill();
