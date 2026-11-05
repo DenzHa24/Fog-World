@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using FogWorld.Core;
 using FogWorld.Fog;
+using FogWorld.Tutorial;
 using UnityEngine;
 
 namespace FogWorld.World
@@ -37,6 +38,21 @@ namespace FogWorld.World
         [Tooltip("Big center-screen message shown once when the room is cleared.")]
         public string clearedMessage;
 
+        [Header("Tutorial Shadow")]
+        [Tooltip("Show a shadow of the player replaying Shadow Clip in this room. Needs a clip; ticked without one logs a warning.")]
+        public bool tutorialShadow;
+        [Tooltip("The recorded run the shadow replays. Filled in automatically after recording with ShadowRecorder.")]
+        public ShadowClip shadowClip;
+
+        /// <summary>True when this room should play a shadow: opted in, with a playable clip and a spawn point to play it from.</summary>
+        public bool HasShadow => tutorialShadow && shadowClip != null && shadowClip.IsPlayable && spawnPoint != null;
+
+        /// <summary>
+        /// Every enabled room in every loaded scene. Rooms add themselves here so systems that span
+        /// sections (like the tutorial shadows) don't depend on one scene's RoomManager list.
+        /// </summary>
+        public static readonly List<Room> All = new List<Room>();
+
         public bool IsCleared { get; private set; }
         public event Action<Room> Cleared;
 
@@ -45,6 +61,13 @@ namespace FogWorld.World
         /// so we shift from the center (transform.position) by half the size.
         /// </summary>
         public Rect Bounds => new Rect((Vector2)transform.position - size * 0.5f, size);
+
+        // Prompt as authored, so a reset can undo a pickup having replaced it.
+        string startingPrompt;
+
+        void Awake() => startingPrompt = prompt;
+        void OnEnable() => All.Add(this);
+        void OnDisable() => All.Remove(this);
 
         void Start()
         {
@@ -76,6 +99,25 @@ namespace FogWorld.World
                 if (go != null) go.SetActive(false);
 
             Cleared?.Invoke(this);
+        }
+
+        /// <summary>
+        /// Puts the room back to how it started, for re-recording a tutorial shadow take (ShadowRecorder's reset key).
+        /// Revives enemies, closes gates and restores the prompt. The fog reveal can't be undone (FogOfWar reveals are
+        /// permanent), and restoring pickups is the recorder's job since they destroy themselves.
+        /// </summary>
+        public void ResetForRecording()
+        {
+            IsCleared = false;
+            prompt = startingPrompt;
+            foreach (var enemy in enemies)
+            {
+                if (enemy == null) continue;
+                enemy.gameObject.SetActive(true); // Target dummies deactivate themselves on death.
+                enemy.ResetHealth();
+            }
+            foreach (var go in openOnClear)
+                if (go != null) go.SetActive(true);
         }
 
         /// <summary>The prompt the HUD should show right now (cleared text once cleared, if any).</summary>
