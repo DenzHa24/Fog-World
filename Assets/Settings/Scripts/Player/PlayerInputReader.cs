@@ -23,7 +23,7 @@ namespace FogWorld.Player
         [Tooltip("Right-stick magnitude needed before gamepad aim overrides the last aim direction.")]
         [SerializeField] float stickAimDeadzone = 0.25f;
 
-        InputAction move, jump, fire, wheel, aimStick, weapon1, weapon2, nextWeapon, prevWeapon;
+        InputAction move, jump, fire, wheel, aimStick, weapon1, weapon2, weapon3, nextWeapon, prevWeapon;
         Vector2 lastAim = Vector2.right; // Kept when there's no fresh aim input (stick released, cursor on player).
         Camera cam;
 
@@ -50,7 +50,7 @@ namespace FogWorld.Player
         }
 
         /// <summary>Index of a weapon hotkey pressed this frame (0-based), or -1.</summary>
-        public int WeaponHotkey => weapon1.WasPressedThisFrame() ? 0 : weapon2.WasPressedThisFrame() ? 1 : -1;
+        public int WeaponHotkey => weapon1.WasPressedThisFrame() ? 0 : weapon2.WasPressedThisFrame() ? 1 : weapon3.WasPressedThisFrame() ? 2 : -1;
 
         void Awake()
         {
@@ -69,6 +69,7 @@ namespace FogWorld.Player
             wheel = Button("WeaponWheel", "<Mouse>/rightButton", "<Gamepad>/leftTrigger");
             weapon1 = Button("Weapon1", "<Keyboard>/1");
             weapon2 = Button("Weapon2", "<Keyboard>/2");
+            weapon3 = Button("Weapon3", "<Keyboard>/3");
             nextWeapon = Button("NextWeapon", "<Gamepad>/rightShoulder");
             prevWeapon = Button("PrevWeapon", "<Gamepad>/leftShoulder");
 
@@ -84,7 +85,7 @@ namespace FogWorld.Player
             return action;
         }
 
-        InputAction[] All => new[] { move, jump, fire, wheel, aimStick, weapon1, weapon2, nextWeapon, prevWeapon };
+        InputAction[] All => new[] { move, jump, fire, wheel, aimStick, weapon1, weapon2, weapon3, nextWeapon, prevWeapon };
 
         // Actions created in code must be enabled, disabled and disposed manually.
         void OnEnable() { foreach (var action in All) action.Enable(); }

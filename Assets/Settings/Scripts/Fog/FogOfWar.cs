@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using FogWorld.World;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 namespace FogWorld.Fog
 {
@@ -63,6 +65,10 @@ namespace FogWorld.Fog
         [Tooltip("Bottom-left corner of the fogged area, in world units. The fog pixel grid starts here.")]
         public Vector2 worldOrigin = Vector2.zero;
         public Vector2 worldSize = new Vector2(160f, 18f);
+        [Tooltip("At startup, grow the fog area to cover every room and every painted solid tile, plus Cover Margin all round, so the fog reaches everywhere the camera or background can show. World Origin / World Size then only set the minimum area.")]
+        public bool coverWholeLevel = true;
+        [Tooltip("How far past the level the fog extends on each side, in world units. At least a screen plus Load Margin keeps the fog's edge out of sight.")]
+        public Vector2 coverMargin = new Vector2(48f, 36f);
         [Tooltip("Size of each streamed chunk, in world units.")]
         public Vector2 chunkSize = new Vector2(16f, 9f);
         [Tooltip("Extra distance around the camera view to keep loaded, in world units.")]
@@ -291,6 +297,8 @@ namespace FogWorld.Fog
             if (Instance != null && Instance != this)
                 Debug.LogWarning("[Fog World] More than one FogOfWar in the scene; the newest one is used.", this);
             Instance = this;
+
+            if (coverWholeLevel) ExpandToCoverLevel();
 
             // Convert the world-unit settings into fog-pixel grid dimensions.
             // The "- 0.001f" guards against float error: 18 / 1 might compute as 18.0000001,
@@ -779,6 +787,55 @@ namespace FogWorld.Fog
             cx1 = Mathf.Min(chunksX - 1, Mathf.FloorToInt(maxPx.x / chunkW));
             cy1 = Mathf.Min(chunksY - 1, Mathf.FloorToInt(maxPx.y / chunkH));
             return cx0 <= cx1 && cy0 <= cy1;
+        }
+
+        /// <summary>
+        /// Grows worldOrigin / worldSize (this play session only) to cover all rooms and painted solid tiles plus
+        /// coverMargin. It grows in whole chunks, so the fog pixel grid stays lined up with the original origin.
+        /// Off-screen chunks cost nothing until something clears fog in them, so a generous area is cheap.
+        /// </summary>
+        void ExpandToCoverLevel()
+        {
+            if (chunkSize.x <= 0f || chunkSize.y <= 0f) return;
+
+            Rect area = new Rect(worldOrigin, worldSize);
+            bool foundLevel = false;
+            Rect level = default;
+            foreach (var room in FindObjectsByType<Room>(FindObjectsSortMode.None))
+                Encapsulate(ref level, ref foundLevel, room.Bounds);
+            foreach (var solid in FindObjectsByType<TilemapCollider2D>(FindObjectsSortMode.None))
+            {
+                var tilemap = solid.GetComponent<Tilemap>();
+                if (tilemap == null) continue;
+                tilemap.CompressBounds();
+                if (tilemap.GetUsedTilesCount() == 0) continue;
+                Vector3 min = tilemap.CellToWorld(tilemap.cellBounds.min);
+                Vector3 max = tilemap.CellToWorld(tilemap.cellBounds.max);
+                Encapsulate(ref level, ref foundLevel, Rect.MinMaxRect(min.x, min.y, max.x, max.y));
+            }
+            if (foundLevel)
+            {
+                level = Rect.MinMaxRect(level.xMin - coverMargin.x, level.yMin - coverMargin.y,
+                                        level.xMax + coverMargin.x, level.yMax + coverMargin.y);
+                bool started = true;
+                Encapsulate(ref area, ref started, level);
+            }
+
+            // How much to grow on each side, rounded UP to whole chunks.
+            float left = Mathf.Ceil((worldOrigin.x - area.xMin) / chunkSize.x) * chunkSize.x;
+            float bottom = Mathf.Ceil((worldOrigin.y - area.yMin) / chunkSize.y) * chunkSize.y;
+            float right = Mathf.Ceil((area.xMax - (worldOrigin.x + worldSize.x)) / chunkSize.x) * chunkSize.x;
+            float top = Mathf.Ceil((area.yMax - (worldOrigin.y + worldSize.y)) / chunkSize.y) * chunkSize.y;
+
+            worldOrigin -= new Vector2(Mathf.Max(0f, left), Mathf.Max(0f, bottom));
+            worldSize += new Vector2(Mathf.Max(0f, left) + Mathf.Max(0f, right), Mathf.Max(0f, bottom) + Mathf.Max(0f, top));
+        }
+
+        static void Encapsulate(ref Rect bounds, ref bool any, Rect add)
+        {
+            if (!any) { bounds = add; any = true; return; }
+            bounds = Rect.MinMaxRect(Mathf.Min(bounds.xMin, add.xMin), Mathf.Min(bounds.yMin, add.yMin),
+                                     Mathf.Max(bounds.xMax, add.xMax), Mathf.Max(bounds.yMax, add.yMax));
         }
 
         // Editor-only: outline of the fog area and its chunk grid when the Fog object is selected.

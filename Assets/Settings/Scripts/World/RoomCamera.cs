@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 namespace FogWorld.World
 {
@@ -36,6 +37,8 @@ namespace FogWorld.World
         public float followOrthoSize = 9f;
         [Tooltip("Keep the view inside the combined bounds of all rooms.")]
         public bool clampToLevel = true;
+        [Tooltip("Also count everything painted on solid (collider) tilemaps as part of the level, so the camera follows the player anywhere you've built, not only inside rooms. For levels built mostly with the tilemap.")]
+        public bool includePaintedTiles;
 
         [Header("Room Locked")]
         [Tooltip("Seconds to pan between rooms (and into a locked room).")]
@@ -51,6 +54,9 @@ namespace FogWorld.World
         Room lockedRoom;     // null = following the player.
         Vector3 lockFrom;    // Camera position when the pan started.
         float lockT = 1f;    // Pan progress 0..1 (1 = arrived).
+
+        // Area covered by painted solid tiles (see includePaintedTiles), worked out once at Start. Null = none.
+        Rect? paintedBounds;
 
         // SmoothDamp's internal velocities (one per smoothed value). Owned by SmoothDamp; don't set them manually
         // except to reset to zero.
@@ -68,6 +74,8 @@ namespace FogWorld.World
                 player = manager.player;
                 playerBody = player.GetComponent<Rigidbody2D>(); // For look-ahead (needs the player's velocity).
             }
+
+            if (includePaintedTiles) paintedBounds = PaintedTileBounds();
 
             // Snap into place on the first frame instead of sweeping in from wherever the camera was saved.
             lockedRoom = ActiveLockRoom();
@@ -158,24 +166,19 @@ namespace FogWorld.World
 
         /// <summary>
         /// Keeps the whole VIEW inside the level, not just its center point: the center must stay at least
-        /// half a screen away from every edge. The level is the bounding box of all rooms combined.
+        /// half a screen away from every edge. The level is the bounding box of all rooms combined, plus the
+        /// painted solid tiles when includePaintedTiles is on.
         /// </summary>
         Vector2 ClampToLevel(Vector2 center, float orthoSize)
         {
-            var manager = RoomManager.Instance;
-            if (manager == null || manager.rooms.Count == 0) return center;
-
             // Union of all room rectangles. Recomputed every frame; cheap for a handful of rooms.
             bool any = false;
             Rect level = default;
-            foreach (var room in manager.rooms)
-            {
-                if (room == null) continue;
-                Rect b = room.Bounds;
-                if (!any) { level = b; any = true; continue; }
-                level = Rect.MinMaxRect(Mathf.Min(level.xMin, b.xMin), Mathf.Min(level.yMin, b.yMin),
-                                        Mathf.Max(level.xMax, b.xMax), Mathf.Max(level.yMax, b.yMax));
-            }
+            var manager = RoomManager.Instance;
+            if (manager != null)
+                foreach (var room in manager.rooms)
+                    if (room != null) AddToBounds(ref level, ref any, room.Bounds);
+            if (paintedBounds.HasValue) AddToBounds(ref level, ref any, paintedBounds.Value);
             if (!any) return center;
 
             // Half the view size in world units. Width comes from height times the screen's aspect ratio (w / h).
@@ -187,6 +190,38 @@ namespace FogWorld.World
             center.x = level.width <= halfW * 2f ? level.center.x : Mathf.Clamp(center.x, level.xMin + halfW, level.xMax - halfW);
             center.y = level.height <= halfH * 2f ? level.center.y : Mathf.Clamp(center.y, level.yMin + halfH, level.yMax - halfH);
             return center;
+        }
+
+        /// <summary>Grows <paramref name="bounds"/> to also cover <paramref name="add"/> (or starts it, if it's the first).</summary>
+        static void AddToBounds(ref Rect bounds, ref bool any, Rect add)
+        {
+            if (!any) { bounds = add; any = true; return; }
+            bounds = Rect.MinMaxRect(Mathf.Min(bounds.xMin, add.xMin), Mathf.Min(bounds.yMin, add.yMin),
+                                     Mathf.Max(bounds.xMax, add.xMax), Mathf.Max(bounds.yMax, add.yMax));
+        }
+
+        /// <summary>
+        /// World-space box around every tile painted on a solid tilemap (one with a TilemapCollider2D).
+        /// Tilemaps keep their bounds from the largest area ever painted, so CompressBounds trims them to the tiles
+        /// actually there first.
+        /// </summary>
+        static Rect? PaintedTileBounds()
+        {
+            bool any = false;
+            Rect bounds = default;
+            foreach (var solid in FindObjectsByType<TilemapCollider2D>(FindObjectsSortMode.None))
+            {
+                var tilemap = solid.GetComponent<Tilemap>();
+                if (tilemap == null) continue;
+                tilemap.CompressBounds();
+                if (tilemap.GetUsedTilesCount() == 0) continue;
+
+                BoundsInt cells = tilemap.cellBounds;
+                Vector3 min = tilemap.CellToWorld(cells.min); // Bottom-left corner of the lowest, leftmost cell.
+                Vector3 max = tilemap.CellToWorld(cells.max); // cells.max is exclusive, so this is the far corner.
+                AddToBounds(ref bounds, ref any, Rect.MinMaxRect(min.x, min.y, max.x, max.y));
+            }
+            return any ? bounds : (Rect?)null;
         }
 
         Vector3 RoomCenter(Room room) =>
