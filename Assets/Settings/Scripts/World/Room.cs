@@ -26,6 +26,8 @@ namespace FogWorld.World
         public bool revealFogOnClear = true;
         [Tooltip("Size of that oval relative to the room. 1 touches the room's edges; above 1 spills past them (corners stay foggy until about 1.4).")]
         [Min(0.1f)] public float fogRevealScale = 1.25f;
+        [Tooltip("How thick the fog is inside this room. Higher = shots, the player and density-affected lights clear less. 1 = normal.")]
+        [Min(0.05f)] public float fogWeight = 1f;
         [Tooltip("Killing all of these clears the room. Leave empty for a room that can't be cleared by combat.")]
         public List<Health> enemies = new List<Health>();
         [Tooltip("Disabled when the room is cleared (e.g. locked gates).")]
@@ -49,12 +51,14 @@ namespace FogWorld.World
 
         /// <summary>
         /// Every enabled room in every loaded scene. Rooms add themselves here so systems that span
-        /// sections (like the tutorial shadows) don't depend on one scene's RoomManager list.
+        /// sections (like the tutorial shadows and RoomStreamManager) work with rooms streamed in from other scenes.
         /// </summary>
         public static readonly List<Room> All = new List<Room>();
 
         public bool IsCleared { get; private set; }
         public event Action<Room> Cleared;
+        /// <summary>Raised when any room is cleared, so listeners don't need a reference to each (streamed) room.</summary>
+        public static event Action<Room> AnyCleared;
 
         /// <summary>
         /// World-space rectangle of the room. Unity's Rect is built from its bottom-left corner plus size,
@@ -99,6 +103,7 @@ namespace FogWorld.World
                 if (go != null) go.SetActive(false);
 
             Cleared?.Invoke(this);
+            AnyCleared?.Invoke(this);
         }
 
         /// <summary>

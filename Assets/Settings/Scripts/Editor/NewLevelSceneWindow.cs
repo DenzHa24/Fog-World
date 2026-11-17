@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.IO;
-using FogWorld.Fog;
 using FogWorld.Player;
 using FogWorld.Weapons;
 using FogWorld.World;
@@ -15,13 +14,13 @@ namespace FogWorld.EditorTools
     /// <summary>
     /// Dev tool: Fog World > New Level Scene... makes a new gameplay scene ready for tilemap painting.
     ///
-    /// It copies a template scene (FirstScene by default), so the player, camera, HUD, fog, room manager and
+    /// It copies a template scene (FirstScene by default), so the player, camera, HUD, fog, room stream manager and
     /// parallax background keep all their wiring. Then it strips out the template's level: every room (with everything
-    /// inside it: enemies, hazards, pickups, gates), every fog density zone, every tilemap, and any other solid level
+    /// inside it: enemies, hazards, pickups, gates), every tilemap, and any other solid level
     /// shapes. In their place it builds:
     ///  - Level/Grid with three tilemaps: Background Decor (behind), Ground (solid, Ground layer), Foreground Decor (in front)
     ///  - Room 1 with a spawn point standing on a small floating platform painted into the Ground tilemap
-    ///  - the Room Manager pointed at Room 1, the player on the spawn point, and the starting weapons you pick
+    ///  - the player on the spawn point, and the starting weapons you pick
     ///
     /// Level geometry and collision come only from the Ground tilemap. The platform is the only thing painted for you;
     /// everything else is yours to paint. (Hardcoded rectangles belong in test scenes like GrappleTest, not here.)
@@ -194,7 +193,6 @@ namespace FogWorld.EditorTools
 
             Vector2 spawnPosition = PaintStartingPlatform(ground, left, middle, right);
             Room room = CreateRoom(level, "Room 1", RoomSize * 0.5f, spawnPosition);
-            CreateFogZone(scene, room);
 
             var warnings = new List<string>();
             WireSystems(scene, room, weapons, warnings);
@@ -222,7 +220,6 @@ namespace FogWorld.EditorTools
         {
             // Rooms own their content (enemies, hazards, pickups, gates, lights), so removing a room removes all of it.
             foreach (var room in FindAll<Room>(scene)) DestroyImmediate(room.gameObject);
-            foreach (var zone in FindAll<FogDensityZone>(scene)) DestroyImmediate(zone.gameObject);
             // Tilemaps are rebuilt from scratch so every new level starts with the same clean layers.
             foreach (var tilemap in FindAll<Tilemap>(scene)) DestroyImmediate(tilemap.gameObject);
 
@@ -287,34 +284,11 @@ namespace FogWorld.EditorTools
             return room;
         }
 
-        static void CreateFogZone(Scene scene, Room room)
-        {
-            FogOfWar fog = FindFirst<FogOfWar>(scene);
-            if (fog == null) return; // Template has no fog: nothing to set up.
-
-            Transform zones = fog.transform.Find("Density Zones");
-            if (zones == null)
-            {
-                zones = new GameObject("Density Zones").transform;
-                zones.SetParent(fog.transform, false);
-            }
-
-            var zone = new GameObject($"Fog Zone - {room.name}").AddComponent<FogDensityZone>();
-            zone.transform.SetParent(zones, false);
-            zone.transform.position = room.transform.position;
-            zone.size = room.size;
-        }
-
-        /// <summary>Points the kept systems at the new room: room list, player spawn and weapons, camera start.</summary>
+        /// <summary>Points the kept systems at the new room: player spawn and weapons, camera start.</summary>
         static void WireSystems(Scene scene, Room room, IList<WeaponData> weapons, List<string> warnings)
         {
-            var manager = FindFirst<RoomManager>(scene);
-            if (manager != null)
-            {
-                manager.rooms = new List<Room> { room };
-                EditorUtility.SetDirty(manager);
-            }
-            else warnings.Add("the template has no RoomManager, so Room 1 isn't tracked (respawning and room prompts won't work).");
+            if (FindFirst<RoomStreamManager>(scene) == null)
+                warnings.Add("the template has no RoomStreamManager, so rooms aren't tracked (respawning and room prompts won't work).");
 
             var player = FindFirst<PlayerController>(scene);
             if (player != null)
@@ -341,8 +315,6 @@ namespace FogWorld.EditorTools
             {
                 Vector2 center = room.transform.position;
                 camera.transform.position = new Vector3(center.x, center.y, CameraZ);
-                // These levels are built by painting tiles, often past the rooms, so let the camera follow onto them.
-                camera.includePaintedTiles = true;
                 EditorUtility.SetDirty(camera);
             }
         }

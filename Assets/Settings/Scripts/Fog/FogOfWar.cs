@@ -1,22 +1,21 @@
 using System.Collections.Generic;
 using FogWorld.World;
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 namespace FogWorld.Fog
 {
     /// <summary>
-    /// One pixelated fog of war layer over the whole level, independent of rooms.
+    /// One pixelated fog of war layer with no edges, independent of rooms (so it also covers rooms streamed in later).
     /// - Fog pixels are pixelSize world units wide, on a grid anchored at worldOrigin (line it up with your art there).
     /// - Every fog pixel is either fully fog or fully clear. Soft edges are drawn with an ordered dither instead of
     ///   transparency, so edges and room-clear fades all share the same dither pattern.
     /// - A stepped noise tint varies the fog color without changing how much it hides.
-    /// - The level is split into chunks. Only chunks the camera can see (plus loadMargin) get a texture and renderer;
+    /// - The world is split into chunks, in every direction. Only chunks the camera can see (plus loadMargin) get a texture and renderer;
     ///   off-screen chunks keep just their cleared mask, and only once something has cleared fog in them.
     /// - The player and shots clear fog (ClearCircleEverywhere / ClearLineEverywhere). Both follow the same rules:
     ///   cleared fog creeps back after regrowDelay unless regrow is off. FogLights keep circles clear while enabled.
     /// - RevealEllipse() / RevealArea() grow an oval clearing out from a center (rooms call it when cleared).
-    /// - FogDensityZones set weight, which only scales clear radii (radius / weight).
+    /// - Each Room's fogWeight sets how thick the fog is inside it, which only scales clear radii (radius / weight).
     ///
     /// ===================================================================== READ THIS FIRST
     ///
@@ -64,11 +63,6 @@ namespace FogWorld.Fog
         [Header("Area")]
         [Tooltip("Bottom-left corner of the fogged area, in world units. The fog pixel grid starts here.")]
         public Vector2 worldOrigin = Vector2.zero;
-        public Vector2 worldSize = new Vector2(160f, 18f);
-        [Tooltip("At startup, grow the fog area to cover every room and every painted solid tile, plus Cover Margin all round, so the fog reaches everywhere the camera or background can show. World Origin / World Size then only set the minimum area.")]
-        public bool coverWholeLevel = true;
-        [Tooltip("How far past the level the fog extends on each side, in world units. At least a screen plus Load Margin keeps the fog's edge out of sight.")]
-        public Vector2 coverMargin = new Vector2(48f, 36f);
         [Tooltip("Size of each streamed chunk, in world units.")]
         public Vector2 chunkSize = new Vector2(16f, 9f);
         [Tooltip("Extra distance around the camera view to keep loaded, in world units.")]
@@ -104,7 +98,7 @@ namespace FogWorld.Fog
         public float noiseFrameRate = 6f;
 
         [Header("Thickness")]
-        [Tooltip("Fog weight anywhere outside every FogDensityZone.")]
+        [Tooltip("Fog weight anywhere outside every room.")]
         [Min(MinWeight)] public float defaultWeight = 1f;
 
         [Header("Clearing")]
@@ -177,7 +171,7 @@ namespace FogWorld.Fog
         float regrowTimer;
 
         float ppu;   // fog pixels per world unit
-        int worldW, worldH, chunkW, chunkH, chunksX, chunksY; // All in fog pixels / chunk counts.
+        int chunkW, chunkH; // In fog pixels.
         float[] scratch; // Reused working buffer for Redraw.
         Material runtimeMaterial;
         Vector2 noiseOffset;
@@ -217,23 +211,23 @@ namespace FogWorld.Fog
         public static void RevealArea(Rect worldRect, float scale = 1.25f) =>
             RevealEllipse(worldRect.center, worldRect.size * 0.5f * scale);
 
-        /// <summary>Fog weight at a point: the smallest zone containing it, else defaultWeight.</summary>
+        /// <summary>Fog weight at a point: the fogWeight of the smallest room containing it, else defaultWeight.</summary>
         public float SampleWeight(Vector2 point)
         {
-            // Linear scan for the smallest-area zone containing the point. Fine for a handful of zones.
-            FogDensityZone best = null;
+            // Linear scan for the smallest-area room containing the point (so a nested room wins). Fine for a handful of rooms.
+            Room best = null;
             float bestArea = float.MaxValue;
-            foreach (var zone in FogDensityZone.All)
+            foreach (var room in Room.All)
             {
-                if (!zone.Bounds.Contains(point)) continue;
-                float area = zone.size.x * zone.size.y;
+                if (!room.Bounds.Contains(point)) continue;
+                float area = room.size.x * room.size.y;
                 if (area < bestArea)
                 {
-                    best = zone;
+                    best = room;
                     bestArea = area;
                 }
             }
-            return Mathf.Max(MinWeight, best != null ? best.weight : defaultWeight);
+            return Mathf.Max(MinWeight, best != null ? best.fogWeight : defaultWeight);
         }
 
         public void ClearCircle(Vector2 worldPos, float radius, float strength = 1f) =>
@@ -246,7 +240,7 @@ namespace FogWorld.Fog
             float rPx = radius * ppu;
             Vector2 center = ToPx(worldPos);
 
-            // Find which chunks the circle's bounding box overlaps; bail if it's entirely outside the fog area.
+            // Find which chunks the circle's bounding box overlaps.
             if (!ChunkRange(center - Vector2.one * rPx, center + Vector2.one * rPx, out int cx0, out int cy0, out int cx1, out int cy1))
                 return;
 
@@ -296,18 +290,12 @@ namespace FogWorld.Fog
                 Debug.LogWarning("[Fog World] More than one FogOfWar in the scene; the newest one is used.", this);
             Instance = this;
 
-            if (coverWholeLevel) ExpandToCoverLevel();
-
             // Convert the world-unit settings into fog-pixel grid dimensions.
             // The "- 0.001f" guards against float error: 18 / 1 might compute as 18.0000001,
             // which CeilToInt would round up to 19 and add a phantom row of pixels.
             ppu = 1f / Mathf.Max(0.01f, pixelSize);
-            worldW = Mathf.CeilToInt(worldSize.x * ppu - 0.001f);
-            worldH = Mathf.CeilToInt(worldSize.y * ppu - 0.001f);
             chunkW = Mathf.Max(1, Mathf.CeilToInt(chunkSize.x * ppu - 0.001f));
             chunkH = Mathf.Max(1, Mathf.CeilToInt(chunkSize.y * ppu - 0.001f));
-            chunksX = Mathf.CeilToInt((float)worldW / chunkW); // (float) cast forces real division before rounding up.
-            chunksY = Mathf.CeilToInt((float)worldH / chunkH);
 
             if (fogMaterial == null)
             {
@@ -388,8 +376,7 @@ namespace FogWorld.Fog
             chunk = new Chunk
             {
                 coord = coord,
-                // Min() trims the last row/column of chunks, which may be smaller than a full chunk.
-                rect = new RectInt(x, y, Mathf.Min(chunkW, worldW - x), Mathf.Min(chunkH, worldH - y))
+                rect = new RectInt(x, y, chunkW, chunkH)
             };
             chunks.Add(coord, chunk);
             return chunk;
@@ -654,7 +641,7 @@ namespace FogWorld.Fog
                             v = Mathf.Min(v, RevealFog(reveal, world));
 
                     // Ordered dither: fog stays only where its value beats this pixel's threshold.
-                    // (n & 3) == n % 4 for non-negative n; it picks this pixel's cell in the repeating 4x4 tile.
+                    // (n & 3) picks this pixel's cell in the repeating 4x4 tile; unlike n % 4 it stays 0..3 for negative n.
                     // Using GLOBAL coordinates keeps the pattern continuous across chunk borders.
                     // (+0.5) / 16 maps thresholds 0..15 to the middle of 16 equal bands in 0..1.
                     float threshold = (Bayer[(gy & 3) * 4 + (gx & 3)] + 0.5f) / 16f;
@@ -775,78 +762,16 @@ namespace FogWorld.Fog
         }
 
         /// <summary>
-        /// Converts a fog-pixel rectangle into an inclusive range of chunk coordinates, clamped to the level.
-        /// Returns false if the rectangle lies entirely outside the fog area.
+        /// Converts a fog-pixel rectangle into an inclusive range of chunk coordinates (negative below/left of worldOrigin).
+        /// Returns false if the rectangle is empty.
         /// </summary>
         bool ChunkRange(Vector2 minPx, Vector2 maxPx, out int cx0, out int cy0, out int cx1, out int cy1)
         {
-            cx0 = Mathf.Max(0, Mathf.FloorToInt(minPx.x / chunkW));
-            cy0 = Mathf.Max(0, Mathf.FloorToInt(minPx.y / chunkH));
-            cx1 = Mathf.Min(chunksX - 1, Mathf.FloorToInt(maxPx.x / chunkW));
-            cy1 = Mathf.Min(chunksY - 1, Mathf.FloorToInt(maxPx.y / chunkH));
+            cx0 = Mathf.FloorToInt(minPx.x / chunkW);
+            cy0 = Mathf.FloorToInt(minPx.y / chunkH);
+            cx1 = Mathf.FloorToInt(maxPx.x / chunkW);
+            cy1 = Mathf.FloorToInt(maxPx.y / chunkH);
             return cx0 <= cx1 && cy0 <= cy1;
-        }
-
-        /// <summary>
-        /// Grows worldOrigin / worldSize (this play session only) to cover all rooms and painted solid tiles plus
-        /// coverMargin. It grows in whole chunks, so the fog pixel grid stays lined up with the original origin.
-        /// Off-screen chunks cost nothing until something clears fog in them, so a generous area is cheap.
-        /// </summary>
-        void ExpandToCoverLevel()
-        {
-            if (chunkSize.x <= 0f || chunkSize.y <= 0f) return;
-
-            Rect area = new Rect(worldOrigin, worldSize);
-            bool foundLevel = false;
-            Rect level = default;
-            foreach (var room in FindObjectsByType<Room>(FindObjectsSortMode.None))
-                Encapsulate(ref level, ref foundLevel, room.Bounds);
-            foreach (var solid in FindObjectsByType<TilemapCollider2D>(FindObjectsSortMode.None))
-            {
-                var tilemap = solid.GetComponent<Tilemap>();
-                if (tilemap == null) continue;
-                tilemap.CompressBounds();
-                if (tilemap.GetUsedTilesCount() == 0) continue;
-                Vector3 min = tilemap.CellToWorld(tilemap.cellBounds.min);
-                Vector3 max = tilemap.CellToWorld(tilemap.cellBounds.max);
-                Encapsulate(ref level, ref foundLevel, Rect.MinMaxRect(min.x, min.y, max.x, max.y));
-            }
-            if (foundLevel)
-            {
-                level = Rect.MinMaxRect(level.xMin - coverMargin.x, level.yMin - coverMargin.y,
-                                        level.xMax + coverMargin.x, level.yMax + coverMargin.y);
-                bool started = true;
-                Encapsulate(ref area, ref started, level);
-            }
-
-            // How much to grow on each side, rounded UP to whole chunks.
-            float left = Mathf.Ceil((worldOrigin.x - area.xMin) / chunkSize.x) * chunkSize.x;
-            float bottom = Mathf.Ceil((worldOrigin.y - area.yMin) / chunkSize.y) * chunkSize.y;
-            float right = Mathf.Ceil((area.xMax - (worldOrigin.x + worldSize.x)) / chunkSize.x) * chunkSize.x;
-            float top = Mathf.Ceil((area.yMax - (worldOrigin.y + worldSize.y)) / chunkSize.y) * chunkSize.y;
-
-            worldOrigin -= new Vector2(Mathf.Max(0f, left), Mathf.Max(0f, bottom));
-            worldSize += new Vector2(Mathf.Max(0f, left) + Mathf.Max(0f, right), Mathf.Max(0f, bottom) + Mathf.Max(0f, top));
-        }
-
-        static void Encapsulate(ref Rect bounds, ref bool any, Rect add)
-        {
-            if (!any) { bounds = add; any = true; return; }
-            bounds = Rect.MinMaxRect(Mathf.Min(bounds.xMin, add.xMin), Mathf.Min(bounds.yMin, add.yMin),
-                                     Mathf.Max(bounds.xMax, add.xMax), Mathf.Max(bounds.yMax, add.yMax));
-        }
-
-        // Editor-only: outline of the fog area and its chunk grid when the Fog object is selected.
-        void OnDrawGizmosSelected()
-        {
-            Gizmos.color = new Color(0.5f, 0.5f, 0.6f, 0.6f);
-            Gizmos.DrawWireCube(worldOrigin + worldSize * 0.5f, worldSize);
-            if (chunkSize.x <= 0f || chunkSize.y <= 0f) return;
-            Gizmos.color = new Color(0.5f, 0.5f, 0.6f, 0.2f);
-            for (float x = chunkSize.x; x < worldSize.x; x += chunkSize.x)
-                Gizmos.DrawLine(worldOrigin + new Vector2(x, 0f), worldOrigin + new Vector2(x, worldSize.y));
-            for (float y = chunkSize.y; y < worldSize.y; y += chunkSize.y)
-                Gizmos.DrawLine(worldOrigin + new Vector2(0f, y), worldOrigin + new Vector2(worldSize.x, y));
         }
     }
 }

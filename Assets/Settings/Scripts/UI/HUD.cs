@@ -54,7 +54,7 @@ namespace FogWorld.UI
             Build();
         }
 
-        // Subscriptions happen in Start (not Awake) so RoomManager.Instance and the player's
+        // Subscriptions happen in Start (not Awake) so RoomStreamManager.Instance and the player's
         // weapons have already been set up in their own Awake.
         void Start()
         {
@@ -67,14 +67,10 @@ namespace FogWorld.UI
             if (weapons != null) weapons.Changed += RebuildAmmoPips;
             RebuildAmmoPips();
 
-            var rooms = RoomManager.Instance;
-            if (rooms != null)
-            {
-                rooms.RoomChanged += OnRoomChanged;
-                rooms.RoomCleared += OnRoomCleared;
-            }
+            if (RoomStreamManager.Instance != null) RoomStreamManager.Instance.RoomChanged += OnRoomChanged;
 
-            // Static event: any pickup in the scene can notify us without a direct reference.
+            // Static events: any room or pickup in the scene can notify us without a direct reference.
+            Room.AnyCleared += OnRoomCleared;
             WeaponPickup.Collected += OnPickup;
             RefreshPrompt();
         }
@@ -85,11 +81,8 @@ namespace FogWorld.UI
         {
             if (player != null) player.Health.Changed -= RefreshHearts;
             if (weapons != null) weapons.Changed -= RebuildAmmoPips;
-            if (RoomManager.Instance != null)
-            {
-                RoomManager.Instance.RoomChanged -= OnRoomChanged;
-                RoomManager.Instance.RoomCleared -= OnRoomCleared;
-            }
+            if (RoomStreamManager.Instance != null) RoomStreamManager.Instance.RoomChanged -= OnRoomChanged;
+            Room.AnyCleared -= OnRoomCleared;
             WeaponPickup.Collected -= OnPickup;
         }
 
@@ -205,7 +198,7 @@ namespace FogWorld.UI
             if (!string.IsNullOrEmpty(room.clearedMessage)) ShowMessage(room.clearedMessage);
 
             // The room's prompt may have switched to its "cleared" text.
-            if (RoomManager.Instance != null && room == RoomManager.Instance.CurrentRoom) RefreshPrompt();
+            if (RoomStreamManager.Instance != null && room == RoomStreamManager.Instance.CurrentRoom) RefreshPrompt();
         }
 
         // The pickup has already written its message into its room's prompt.
@@ -213,7 +206,7 @@ namespace FogWorld.UI
 
         void RefreshPrompt()
         {
-            Room room = RoomManager.Instance != null ? RoomManager.Instance.CurrentRoom : null;
+            Room room = RoomStreamManager.Instance != null ? RoomStreamManager.Instance.CurrentRoom : null;
 
             string text = room != null ? room.CurrentPrompt : null;
 

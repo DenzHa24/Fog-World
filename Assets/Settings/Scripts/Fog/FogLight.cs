@@ -16,7 +16,7 @@ namespace FogWorld.Fog
     [ExecuteAlways]
     public class FogLight : MonoBehaviour
     {
-        // Registry of active lights, read by FogOfWar (same pattern as FogDensityZone.All).
+        // Registry of active lights, read by FogOfWar (same pattern as Room.All).
         internal static readonly List<FogLight> All = new List<FogLight>();
 
         [Tooltip("Radius of fog kept clear, in world units (includes the dithered edge).")]

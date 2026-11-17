@@ -139,7 +139,7 @@ namespace FogWorld.Tutorial
             if (restartAfterDeath)
             {
                 restartAfterDeath = false;
-                Room respawnRoom = RoomManager.Instance != null ? RoomManager.Instance.CurrentRoom : null;
+                Room respawnRoom = RoomStreamManager.Instance != null ? RoomStreamManager.Instance.CurrentRoom : null;
                 if (respawnRoom != null && FindTake(respawnRoom) != null) RestartTake(respawnRoom, resetRoom: false);
             }
 
@@ -312,7 +312,7 @@ namespace FogWorld.Tutorial
         {
             for (int i = takes.Count - 1; i >= 0; i--)
                 if (takes[i].exitTime < 0f) return takes[i].room;
-            Room current = RoomManager.Instance != null ? RoomManager.Instance.CurrentRoom : null;
+            Room current = RoomStreamManager.Instance != null ? RoomStreamManager.Instance.CurrentRoom : null;
             return current != null && current.spawnPoint != null && (current.tutorialShadow || current == startRoom) ? current : null;
         }
 

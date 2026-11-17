@@ -59,7 +59,7 @@ namespace FogWorld.Player
         /// <summary>Moves the player back to the current room's checkpoint without healing.</summary>
         public void ReturnToCheckpoint()
         {
-            Room room = RoomManager.Instance != null ? RoomManager.Instance.CurrentRoom : null;
+            Room room = RoomStreamManager.Instance != null ? RoomStreamManager.Instance.CurrentRoom : null;
             bool roomHasSpawn = room != null && room.spawnPoint != null;
             Vector2 spawnPosition = roomHasSpawn ? (Vector2)room.spawnPoint.position : fallbackSpawn;
             controller.TeleportTo(spawnPosition);

@@ -153,6 +153,7 @@ MonoBehaviour:
   lockCamera: 0
   revealFogOnClear: 1
   fogRevealScale: 1.4
+  fogWeight: 1
   enemies: []
   openOnClear: []
   prompt: The wall is too tall to jump. Hook the ceiling above it, swing, and let go to fly over.
@@ -536,40 +537,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &275570003
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 275570004}
-  m_Layer: 0
-  m_Name: Density Zones
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &275570004
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 275570003}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 315760271}
-  - {fileID: 848088480}
-  - {fileID: 1777961088}
-  m_Father: {fileID: 585051707}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &303438619
 GameObject:
   m_ObjectHideFlags: 0
@@ -601,52 +568,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 23137940}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &315760270
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 315760271}
-  - component: {fileID: 315760272}
-  m_Layer: 0
-  m_Name: Fog Zone - Room 1 - Empty
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &315760271
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 315760270}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16, y: 9, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 275570004}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &315760272
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 315760270}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2101fe6103b67b1c9a6cd30348310f52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FogWorld.Fog.FogDensityZone
-  size: {x: 32, y: 18}
-  weight: 1
 --- !u!1 &340401486
 GameObject:
   m_ObjectHideFlags: 0
@@ -656,31 +577,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 340401488}
-  - component: {fileID: 340401487}
+  - component: {fileID: 340401489}
   m_Layer: 0
-  m_Name: Room Manager
+  m_Name: Room Stream Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &340401487
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 340401486}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d8a85a58b7fde4479e9b65838c113a3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FogWorld.World.RoomManager
-  player: {fileID: 3451198167986106958}
-  rooms:
-  - {fileID: 1848464205}
-  - {fileID: 1637071513}
-  - {fileID: 23137939}
 --- !u!4 &340401488
 Transform:
   m_ObjectHideFlags: 0
@@ -696,6 +600,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &340401489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 340401486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 349442f79b07789458b1dcd137c94d03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomStreamManager
+  startingRoomNode: {fileID: 0}
+  player: {fileID: 3451198167986106958}
 --- !u!1 &384122835
 GameObject:
   m_ObjectHideFlags: 0
@@ -7253,9 +7171,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.Fog.FogOfWar
   worldOrigin: {x: 0, y: 0}
-  worldSize: {x: 96, y: 18}
-  coverWholeLevel: 1
-  coverMargin: {x: 48, y: 36}
   chunkSize: {x: 16, y: 9}
   loadMargin: 2
   viewCamera: {fileID: 1099757212}
@@ -7292,8 +7207,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 275570004}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &585457851
@@ -8110,52 +8024,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &848088479
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 848088480}
-  - component: {fileID: 848088481}
-  m_Layer: 0
-  m_Name: Fog Zone - Room 2 - Flying Enemies
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &848088480
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 848088479}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 48, y: 9, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 275570004}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &848088481
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 848088479}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2101fe6103b67b1c9a6cd30348310f52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FogWorld.Fog.FogDensityZone
-  size: {x: 32, y: 18}
-  weight: 0.6
 --- !u!1 &854917997
 GameObject:
   m_ObjectHideFlags: 0
@@ -8482,17 +8350,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10520ac05d75514b496857d6e070dd75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.World.RoomCamera
-  mode: 0
-  followSmoothTime: 0.15
-  followOffset: {x: 0, y: 1}
-  lookAheadDistance: 2.5
-  lookAheadSmoothTime: 0.5
-  lookAheadMinSpeed: 1
-  followOrthoSize: 9
-  clampToLevel: 1
-  includePaintedTiles: 0
-  transitionTime: 0.35
-  zoomSmoothTime: 0.25
+  target: {fileID: 0}
+  smoothTime: 0.2
+  offset: {x: 0, y: 1}
 --- !u!114 &1099757215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8985,6 +8845,7 @@ MonoBehaviour:
   lockCamera: 0
   revealFogOnClear: 1
   fogRevealScale: 1.4
+  fogWeight: 0.6
   enemies:
   - {fileID: 138103983}
   - {fileID: 566846993}
@@ -9077,52 +8938,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1848464204}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1777961087
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1777961088}
-  - component: {fileID: 1777961089}
-  m_Layer: 0
-  m_Name: Fog Zone - Room 3 - Wall & Ceiling
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1777961088
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1777961087}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 80, y: 9, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 275570004}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1777961089
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1777961087}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2101fe6103b67b1c9a6cd30348310f52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FogWorld.Fog.FogDensityZone
-  size: {x: 32, y: 18}
-  weight: 1
 --- !u!1 &1848464203
 GameObject:
   m_ObjectHideFlags: 0
@@ -9174,6 +8989,7 @@ MonoBehaviour:
   lockCamera: 0
   revealFogOnClear: 1
   fogRevealScale: 1.4
+  fogWeight: 1
   enemies: []
   openOnClear: []
   prompt: 'Grappling hook: HOLD fire to hook, HOLD JUMP to reel in, let go of fire to release.
