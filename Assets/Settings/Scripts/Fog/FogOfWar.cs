@@ -183,8 +183,6 @@ namespace FogWorld.Fog
         Vector2 noiseOffset;
         float noiseTimer;
 
-        public int LoadedChunkCount => loaded.Count;
-
         // ---------------------------------------------------------------- Public API
 
         /// <summary>Clears fog in a circle. strength 1 = fully clear, lower = only thins it (fewer dither pixels).</summary>

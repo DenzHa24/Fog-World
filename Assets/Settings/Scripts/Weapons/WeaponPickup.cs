@@ -21,7 +21,11 @@ namespace FogWorld.Weapons
 
         Vector3 basePosition; // Resting position the bob oscillates around.
 
-        void Start() => basePosition = transform.position;
+        /// <summary>Where the pickup rests, without the current bob offset.</summary>
+        public Vector3 RestPosition => basePosition;
+
+        // Awake, not Start: a copy made with Instantiate(…, RestPosition, …) must capture that position, not a bobbed one.
+        void Awake() => basePosition = transform.position;
 
         void Update()
         {

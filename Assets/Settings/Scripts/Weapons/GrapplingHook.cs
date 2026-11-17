@@ -71,6 +71,9 @@ namespace FogWorld.Weapons
         LineRenderer rope;
         SpriteRenderer head;
 
+        /// <summary>World position of the hook's head (follows what it's stuck to). Only meaningful while State isn't Idle.</summary>
+        public Vector2 HeadPosition => State == HookState.Attached && target != null ? AnchorPosition : headPosition;
+
         /// <summary>True when hooked to a creature (detach on touching it) rather than a block (detach at the hook point).</summary>
         bool HookedToEntity => targetEntity != null || targetHealth != null;
         /// <summary>World position of the hook point. Follows the target if it moves.</summary>

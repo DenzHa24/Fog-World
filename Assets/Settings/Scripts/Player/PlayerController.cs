@@ -80,18 +80,12 @@ namespace FogWorld.Player
         /// so the swing keeps its momentum; left/right only nudges it.
         /// </summary>
         public bool IsSwinging { get; private set; }
-        public Vector2 Velocity => rb.linearVelocity;
-        /// <summary>Horizontal speed currently coming from recoil (separate from running).</summary>
-        public float RecoilVelocityX => recoilVelocityX;
-        /// <summary>Horizontal speed currently coming from the player's run input.</summary>
-        public float RunVelocityX => runVelocityX;
         /// <summary>
         /// Seconds since the player was last standing on the ground (0 while grounded).
         /// Unlike the jump coyote timer this is not cleared by jumping or recoil,
         /// so other systems (e.g. reloading) can give their own grace period.
         /// </summary>
         public float TimeSinceGrounded => IsGrounded ? 0f : Time.time - lastTouchedGroundTime;
-        public event Action Landed;
         /// <summary>Raised after TeleportTo moves the player (respawns, checkpoint returns).</summary>
         public event Action Teleported;
 
@@ -143,14 +137,12 @@ namespace FogWorld.Player
             AbsorbCollisions(v.x);
 
             // --- 1. Ground check ---
-            bool wasGrounded = IsGrounded;
             IsGrounded = v.y <= MaxUpwardSpeedWhenGrounded && CheckGround();
             if (IsGrounded)
             {
                 lastGroundedTime = Time.time;
                 lastTouchedGroundTime = Time.time;
                 jumpRising = false;
-                if (!wasGrounded) Landed?.Invoke(); // Only on the step we touch down.
             }
 
             // --- 2. Horizontal ---

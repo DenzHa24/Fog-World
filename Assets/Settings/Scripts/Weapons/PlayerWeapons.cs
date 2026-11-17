@@ -125,8 +125,6 @@ namespace FogWorld.Weapons
                 foreach (var weapon in weapons) weapon.TickReload(Time.deltaTime);
         }
 
-        public bool HasWeapon(WeaponData data) => weapons.Exists(w => w.data == data);
-
         /// <summary>Adds the weapon if it isn't owned yet. Picking up a gun you already have just (optionally) equips it.</summary>
         public void AddWeapon(WeaponData data, bool equip)
         {
@@ -181,9 +179,7 @@ namespace FogWorld.Weapons
 
             for (int i = 0; i < stats.pellets; i++)
             {
-                // Spread pellets evenly across the cone (centered in each slice), then add random jitter.
-                float angle = stats.pellets > 1 ? Mathf.Lerp(-stats.spreadAngle * 0.5f, stats.spreadAngle * 0.5f, (i + 0.5f) / stats.pellets) : 0f;
-                angle += UnityEngine.Random.Range(-stats.spreadJitter, stats.spreadJitter);
+                float angle = stats.PelletAngle(i) + UnityEngine.Random.Range(-stats.spreadJitter, stats.spreadJitter);
                 Vector2 pelletDirection = Quaternion.Euler(0f, 0f, angle) * aim;
                 FirePellet(stats, muzzlePosition, pelletDirection);
             }

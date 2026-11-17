@@ -13,6 +13,7 @@ namespace FogWorld.Tutorial
     /// Drawn unlit (the 2D lights would darken it into the background) with a thin lighter outline so it reads
     /// against dark art. It has no collider, Rigidbody2D or Health, lives on the Ignore Raycast layer and sorts below
     /// the fog, so it can't touch anything and the fog hides it where it's thick.
+    /// While the recorded player had the grappling hook out, a rope is drawn from the shadow's gun to the hook's head.
     /// Spawned and removed by ShadowDirector; one per room, each independent.
     /// </summary>
     public class TutorialShadow : MonoBehaviour
@@ -95,6 +96,9 @@ namespace FogWorld.Tutorial
         Part body;
         Part gun;
         Transform gunPivot;
+        LineRenderer rope;              // Grappling rope, shown while the recorded hook was out.
+        GrapplingHookData hookData;     // The clip's grappling hook (rope width and color), or null if it never had one.
+        float muzzleDistance;           // Pivot to muzzle, same as the player's, so the rope leaves the gun's tip.
         Material spriteMaterial;  // Unlit material shared by the shadow's sprites and bullets.
         Material trailMaterial;   // The player's tracer material, for bullet trails.
         int shotSortingOrder;
@@ -141,8 +145,28 @@ namespace FogWorld.Tutorial
                 gunPivot.localPosition = playerWeapons.gunPivot.localPosition;
             gun = CreatePart("Gun", gunPivot, playerWeapons != null ? playerWeapons.gunRenderer : null, material, baseOrder + 3);
 
+            muzzleDistance = playerWeapons != null ? playerWeapons.muzzleDistance : 0f;
+            foreach (var weapon in clip.weapons)
+                if (weapon is GrapplingHookData hookWeapon) hookData = hookWeapon;
+            rope = CreateRope(trailMaterial != null ? trailMaterial : material, body.main.sortingLayerID, baseOrder + 2);
+
             UpdateOutlineOffsets(body);
             BeginLoop();
+        }
+
+        LineRenderer CreateRope(Material material, int sortingLayerID, int order)
+        {
+            var ropeGo = new GameObject("Rope") { layer = ShadowLayer };
+            ropeGo.transform.SetParent(transform, false);
+            var line = ropeGo.AddComponent<LineRenderer>();
+            line.useWorldSpace = true;
+            line.positionCount = 2;
+            line.numCapVertices = 2;
+            if (material != null) line.sharedMaterial = material;
+            line.sortingLayerID = sortingLayerID;
+            line.sortingOrder = Mathf.Min(order, MaxSortingOrder);
+            line.enabled = false;
+            return line;
         }
 
         static Material FallbackMaterial()
@@ -317,6 +341,7 @@ namespace FogWorld.Tutorial
             var a = frames[frameIndex];
             Vector2 position = a.position;
             float aim = a.aimAngle;
+            Vector2 hookHead = a.hookHead;
             if (frameIndex < frames.Count - 1)
             {
                 var b = frames[frameIndex + 1];
@@ -324,11 +349,23 @@ namespace FogWorld.Tutorial
                 float k = span > 0f ? (time - a.time) / span : 0f;
                 position = Vector2.Lerp(a.position, b.position, k);
                 aim = Mathf.LerpAngle(a.aimAngle, b.aimAngle, k);
+                if (b.hookOut) hookHead = Vector2.Lerp(a.hookHead, b.hookHead, k); // Not the frame it went back in.
             }
 
-            transform.position = (Vector2)Room.spawnPoint.position + position;
+            Vector2 origin = Room.spawnPoint.position;
+            transform.position = origin + position;
             SetFlip(body, a.flipX);
             ApplyGun(a.weapon, aim);
+            ApplyRope(a.hookOut, origin + hookHead);
+        }
+
+        void ApplyRope(bool hookOut, Vector2 head)
+        {
+            rope.enabled = visible && hookOut && hookData != null;
+            if (!rope.enabled) return;
+            rope.startWidth = rope.endWidth = hookData.ropeWidth;
+            rope.SetPosition(0, gunPivot.position + gunPivot.right * muzzleDistance);
+            rope.SetPosition(1, head);
         }
 
         /// <summary>Fires every recorded shot whose time has been reached this loop.</summary>
@@ -353,8 +390,7 @@ namespace FogWorld.Tutorial
             Vector2 aim = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
             for (int i = 0; i < data.pellets; i++)
             {
-                float angle = data.pellets > 1 ? Mathf.Lerp(-data.spreadAngle * 0.5f, data.spreadAngle * 0.5f, (i + 0.5f) / data.pellets) : 0f;
-                Vector2 direction = Quaternion.Euler(0f, 0f, angle) * aim;
+                Vector2 direction = Quaternion.Euler(0f, 0f, data.PelletAngle(i)) * aim;
                 ShadowShot.Spawn(this, data.projectile, origin, direction, settings, spriteMaterial, trailMaterial, shotSortingOrder);
             }
         }
@@ -401,6 +437,12 @@ namespace FogWorld.Tutorial
 
             SetColors(body, bodyColor, outlineColor);
             SetColors(gun, gunColor, outlineColor);
+
+            if (hookData != null)
+            {
+                Color ropeRgb = Color.Lerp(tint, hookData.color, settings.weaponColorAmount);
+                rope.startColor = rope.endColor = new Color(ropeRgb.r, ropeRgb.g, ropeRgb.b, tint.a * fade);
+            }
         }
 
         void SetColors(Part part, Color main, Color outline)
@@ -420,6 +462,7 @@ namespace FogWorld.Tutorial
             visible = show;
             SetPartEnabled(body, show);
             SetPartEnabled(gun, show && Weapon(currentWeapon) != null);
+            if (!show) rope.enabled = false;
         }
 
         void SetPartEnabled(Part part, bool enabled)

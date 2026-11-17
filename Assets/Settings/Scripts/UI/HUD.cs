@@ -43,8 +43,6 @@ namespace FogWorld.UI
 
         // Which weapon the current ammo pips were built for, so they're only rebuilt when the weapon changes.
         WeaponData pipsBuiltFor;
-        // Set when a pickup is collected; replaces the room prompt until the player changes room.
-        string pickupPromptOverride;
         float messageUntil; // Time.unscaledTime when the center message should disappear.
 
         void Awake()
@@ -161,7 +159,7 @@ namespace FogWorld.UI
 
             foreach (var pip in ammoPips) Destroy(pip.gameObject);
             ammoPips.Clear();
-            if (data == null) return;
+            if (data == null || data is GrapplingHookData) return; // The hook has no ammo to show.
 
             for (int i = 0; i < data.magazineSize; i++)
                 ammoPips.Add(UIFactory.Image(ammoRow, "Pip", squareSprite, data.color, new Vector2(0f, 0.5f), new Vector2(i * AmmoPipSpacing, 0f), new Vector2(14f, 18f)));
@@ -200,11 +198,7 @@ namespace FogWorld.UI
             if (messageText.text.Length > 0 && Time.unscaledTime > messageUntil) messageText.text = "";
         }
 
-        void OnRoomChanged(Room room)
-        {
-            pickupPromptOverride = null; // Pickup text only applies to the room it was picked up in.
-            RefreshPrompt();
-        }
+        void OnRoomChanged(Room room) => RefreshPrompt();
 
         void OnRoomCleared(Room room)
         {
@@ -214,27 +208,21 @@ namespace FogWorld.UI
             if (RoomManager.Instance != null && room == RoomManager.Instance.CurrentRoom) RefreshPrompt();
         }
 
-        void OnPickup(string message)
-        {
-            if (string.IsNullOrEmpty(message)) return;
-            pickupPromptOverride = message;
-            RefreshPrompt();
-        }
+        // The pickup has already written its message into its room's prompt.
+        void OnPickup(string message) => RefreshPrompt();
 
         void RefreshPrompt()
         {
             Room room = RoomManager.Instance != null ? RoomManager.Instance.CurrentRoom : null;
 
-            // Priority: pickup message > current room's prompt > nothing.
-            // (?? returns the left side unless it's null, then the right side.)
-            string text = pickupPromptOverride ?? (room != null ? room.CurrentPrompt : null);
+            string text = room != null ? room.CurrentPrompt : null;
 
             promptText.text = text ?? "";
             // Grow/shrink the panel so wrapped lines always fit inside it.
             float textHeight = Mathf.Ceil(promptText.preferredHeight);
             promptText.rectTransform.sizeDelta = new Vector2(promptText.rectTransform.sizeDelta.x, textHeight);
             promptPanel.rectTransform.sizeDelta = new Vector2(PromptPanelWidth, textHeight + 2f * PromptPadding);
-            promptPanel.gameObject.SetActive(!string.IsNullOrEmpty(text)); // Hide the panel when there's nothing to say.
+            promptPanel.gameObject.SetActive(!string.IsNullOrWhiteSpace(text)); // Hide the panel when there's nothing to say (a blank " " prompt counts).
         }
 
         public void ShowMessage(string message)
