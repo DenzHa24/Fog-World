@@ -12,7 +12,11 @@ public class ParallaxLayer : MonoBehaviour
     private Vector3 startPosition;
     private Vector3 startCameraPosition;
 
-    void Start()
+    // Awake, not Start: every layer must measure from the SAME camera position. RoomCamera snaps to the player in
+    // its own Start, and Start order between objects isn't fixed, so recording in Start let some layers see the
+    // camera before the snap and some after, leaving layers (and stacked copies) misaligned. All Awakes run before
+    // any Start, so here every layer sees the camera where it was saved in the scene.
+    void Awake()
     {
         if (mainCamera == null)
         {

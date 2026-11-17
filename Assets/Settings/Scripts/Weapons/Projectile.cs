@@ -32,9 +32,6 @@ namespace FogWorld.Weapons
         SpriteRenderer spriteRenderer;
         TrailRenderer trail;
 
-        public ProjectileData Data => data;
-        public Vector2 Velocity => velocity;
-
         /// <summary>
         /// Creates a bullet GameObject and sets it flying.
         /// </summary>

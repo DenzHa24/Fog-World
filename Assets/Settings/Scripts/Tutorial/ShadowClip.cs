@@ -28,6 +28,10 @@ namespace FogWorld.Tutorial
             public float aimAngle;
             [Tooltip("Index into Weapons of the gun held, or -1 for none.")]
             public int weapon;
+            [Tooltip("Grappling hook out (flying, attached or coming back) at this moment.")]
+            public bool hookOut;
+            [Tooltip("Hook head position relative to the room's Spawn Point. Only used when Hook Out is ticked.")]
+            public Vector2 hookHead;
         }
 
         /// <summary>One recorded trigger pull (all pellets of a shotgun blast share one Shot).</summary>

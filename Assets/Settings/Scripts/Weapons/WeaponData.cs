@@ -45,5 +45,12 @@ namespace FogWorld.Weapons
         [Header("Placeholder Visuals")]
         [Tooltip("Length (x) and thickness (y) of the gun sprite, in world units.")]
         public Vector2 gunSize = new Vector2(0.7f, 0.18f);
+
+        /// <summary>
+        /// Angle in degrees of pellet <paramref name="index"/> relative to the aim, spread evenly across Spread Angle
+        /// (each pellet centered in its slice). No jitter: the caller adds that, so recorded shots replay the same.
+        /// </summary>
+        public float PelletAngle(int index) =>
+            pellets > 1 ? Mathf.Lerp(-spreadAngle * 0.5f, spreadAngle * 0.5f, (index + 0.5f) / pellets) : 0f;
     }
 }

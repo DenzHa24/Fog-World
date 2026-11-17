@@ -63,19 +63,31 @@ namespace FogWorld.Player
         [Tooltip("How far below the collider to look for ground.")]
         public float groundCheckDistance = 0.08f;
 
+        [Header("Grapple Swing")]
+        [Tooltip("How hard left/right pushes the swing while hanging from the grappling hook (units/s per second).")]
+        public float swingAcceleration = 20f;
+        [Tooltip("Left/right can speed a swing up to this horizontal speed. Faster swings keep their speed; input can only slow them.")]
+        public float swingInputMaxSpeed = 10f;
+
         public bool IsGrounded { get; private set; }
-        public Vector2 Velocity => rb.linearVelocity;
-        /// <summary>Horizontal speed currently coming from recoil (separate from running).</summary>
-        public float RecoilVelocityX => recoilVelocityX;
-        /// <summary>Horizontal speed currently coming from the player's run input.</summary>
-        public float RunVelocityX => runVelocityX;
+        /// <summary>
+        /// Set by GrapplingHook while the rope is pulling the player. Called at the end of every physics step with the
+        /// velocity the controller wants, and returns it with the rope's length limit applied. Null = no rope.
+        /// </summary>
+        public Func<Vector2, Vector2> RopeConstraint { get; set; }
+        /// <summary>
+        /// True while hanging from the rope in the air. Run acceleration and air drag are switched off then,
+        /// so the swing keeps its momentum; left/right only nudges it.
+        /// </summary>
+        public bool IsSwinging { get; private set; }
         /// <summary>
         /// Seconds since the player was last standing on the ground (0 while grounded).
         /// Unlike the jump coyote timer this is not cleared by jumping or recoil,
         /// so other systems (e.g. reloading) can give their own grace period.
         /// </summary>
         public float TimeSinceGrounded => IsGrounded ? 0f : Time.time - lastTouchedGroundTime;
-        public event Action Landed;
+        /// <summary>Raised after TeleportTo moves the player (respawns, checkpoint returns).</summary>
+        public event Action Teleported;
 
         Rigidbody2D rb;
         BoxCollider2D col;
@@ -125,20 +137,32 @@ namespace FogWorld.Player
             AbsorbCollisions(v.x);
 
             // --- 1. Ground check ---
-            bool wasGrounded = IsGrounded;
             IsGrounded = v.y <= MaxUpwardSpeedWhenGrounded && CheckGround();
             if (IsGrounded)
             {
                 lastGroundedTime = Time.time;
                 lastTouchedGroundTime = Time.time;
                 jumpRising = false;
-                if (!wasGrounded) Landed?.Invoke(); // Only on the step we touch down.
             }
 
-            // --- 2. Horizontal: update each channel on its own, then add them ---
-            runVelocityX = RunVelocity(runVelocityX, input.Move.x, dt);
-            recoilVelocityX = FadeRecoil(recoilVelocityX, dt);
-            v.x = runVelocityX + recoilVelocityX;
+            // --- 2. Horizontal ---
+            bool wasSwinging = IsSwinging;
+            IsSwinging = RopeConstraint != null && !IsGrounded;
+            if (IsSwinging)
+            {
+                // Hanging from the hook: keep the speed physics left us with (no air drag); input just nudges the swing.
+                v.x = SwingVelocityX(v.x, input.Move.x, dt);
+            }
+            else
+            {
+                // Just let go or landed: hand the swing's speed back to the channels so it carries on instead of resetting.
+                if (wasSwinging) ReleaseSwingMomentum(v.x);
+
+                // Update each channel on its own, then add them.
+                runVelocityX = RunVelocity(runVelocityX, input.Move.x, dt);
+                recoilVelocityX = FadeRecoil(recoilVelocityX, dt);
+                v.x = runVelocityX + recoilVelocityX;
+            }
 
             // --- 3. Jump ---
             // Coyote time + jump buffer: jump if the press was recent AND we were grounded recently.
@@ -161,6 +185,7 @@ namespace FogWorld.Player
 
             // --- 5. Terminal velocity, then hand the result back to physics ---
             v.y = Mathf.Max(v.y, -maxFallSpeed); // y is negative when falling, so Max caps the fall speed.
+            if (RopeConstraint != null) v = RopeConstraint(v); // The rope has the final say on how far we can go.
             rb.linearVelocity = v;
             lastAppliedVelocityX = v.x;
         }
@@ -207,6 +232,33 @@ namespace FogWorld.Player
 
             // MoveTowards changes runX by at most accel * dt and never overshoots the target.
             return Mathf.MoveTowards(runX, target, accel * dt);
+        }
+
+        /// <summary>
+        /// Swing input: pushes toward the stick but can't push the swing past swingInputMaxSpeed.
+        /// With no input the speed is left alone, so a swing doesn't die out on its own.
+        /// </summary>
+        float SwingVelocityX(float vx, float moveX, float dt)
+        {
+            if (Mathf.Abs(moveX) <= MoveInputDeadzone) return vx;
+
+            float pushed = vx + moveX * swingAcceleration * dt;
+            bool speedingUp = Mathf.Abs(pushed) > Mathf.Abs(vx);
+            if (!speedingUp || Mathf.Abs(pushed) <= swingInputMaxSpeed) return pushed;
+
+            // Already at or over the cap: input can't add more. Just under it: stop exactly at the cap.
+            return Mathf.Abs(vx) >= swingInputMaxSpeed ? vx : Mathf.Sign(pushed) * swingInputMaxSpeed;
+        }
+
+        /// <summary>
+        /// Leaving a swing: its horizontal speed becomes recoil-channel speed, exactly like a gunshot push.
+        /// That way it fades slowly in the air (a long fling) and quickly on the ground, and running adds on top,
+        /// following the same rules as recoil.
+        /// </summary>
+        void ReleaseSwingMomentum(float vx)
+        {
+            runVelocityX = 0f;
+            recoilVelocityX = vx;
         }
 
         /// <summary>
@@ -332,6 +384,7 @@ namespace FogWorld.Player
             recoilVelocityX = 0f;
             lastAppliedVelocityX = 0f;
             jumpRising = false;
+            Teleported?.Invoke();
         }
     }
 }

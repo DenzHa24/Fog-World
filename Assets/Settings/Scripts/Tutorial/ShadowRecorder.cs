@@ -75,6 +75,7 @@ namespace FogWorld.Tutorial
         PlayerController controller;
         PlayerWeapons weapons;
         Health health;
+        GrapplingHook hook;       // Added by PlayerWeapons in its Awake, so fetched in Start.
         bool restartAfterDeath;   // Set by Died; handled in Update after PlayerLife has respawned the player.
         Room startRoom;           // Room the Record button asked to start in, if any.
 
@@ -114,6 +115,7 @@ namespace FogWorld.Tutorial
 
         void Start()
         {
+            hook = GetComponent<GrapplingHook>();
 #if UNITY_EDITOR
             string request = SessionState.GetString(RecordRoomKey, "");
             if (!string.IsNullOrEmpty(request))
@@ -228,13 +230,16 @@ namespace FogWorld.Tutorial
         void Sample(Take take)
         {
             var current = weapons.Current;
+            bool hookOut = hook != null && hook.State != GrapplingHook.HookState.Idle;
             take.frames.Add(new ShadowClip.Frame
             {
                 time = take.time,
                 position = (Vector2)transform.position - take.origin,
                 flipX = body != null && body.flipX,
                 aimAngle = AimAngle(),
-                weapon = current != null ? PaletteIndex(take, current.data) : -1
+                weapon = current != null ? PaletteIndex(take, current.data) : -1,
+                hookOut = hookOut,
+                hookHead = hookOut ? hook.HeadPosition - take.origin : Vector2.zero
             });
         }
 
@@ -337,7 +342,8 @@ namespace FogWorld.Tutorial
         {
             foreach (var pickup in take.room.GetComponentsInChildren<WeaponPickup>())
             {
-                var copy = Instantiate(pickup.gameObject, pickup.transform.parent);
+                // At the rest position, or every reset would shift the pickup by wherever it was mid-bob.
+                var copy = Instantiate(pickup.gameObject, pickup.RestPosition, pickup.transform.rotation, pickup.transform.parent);
                 copy.name = pickup.gameObject.name;
                 copy.SetActive(false);
                 take.pickupBackups.Add(copy);

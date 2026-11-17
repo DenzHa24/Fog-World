@@ -41,6 +41,7 @@ namespace FogWorld.Weapons
         PlayerController controller;
         PlayerInputReader input;
         Health ownHealth; // Passed to bullets so the player can't shoot themselves.
+        GrapplingHook grapplingHook; // Takes over firing while a grappling hook is equipped.
 
         // Fire buffer, same idea as the jump buffer in PlayerController: remember WHEN fire was pressed,
         // and treat it as still pressed for fireBufferTime seconds. Cleared once a shot actually fires.
@@ -51,6 +52,8 @@ namespace FogWorld.Weapons
         public int CurrentIndex { get; private set; } = -1;
         public WeaponInstance Current => CurrentIndex >= 0 && CurrentIndex < weapons.Count ? weapons[CurrentIndex] : null;
         public Vector2 AimDirection { get; private set; } = Vector2.right;
+        /// <summary>Where shots (and the grappling hook) leave the gun.</summary>
+        public Vector2 MuzzlePosition => (Vector2)gunPivot.position + AimDirection * muzzleDistance;
         /// <summary>Set by the weapon wheel: no shooting or switching while true.</summary>
         public bool InputBlocked { get; set; }
         /// <summary>True while reloads are allowed to progress (grounded or within the reload grace period).</summary>
@@ -65,6 +68,9 @@ namespace FogWorld.Weapons
             controller = GetComponent<PlayerController>();
             input = GetComponent<PlayerInputReader>();
             ownHealth = GetComponent<Health>();
+            grapplingHook = GetComponent<GrapplingHook>();
+            // Added on demand so a grappling hook weapon works on any player, even one set up before the hook existed.
+            if (grapplingHook == null) grapplingHook = gameObject.AddComponent<GrapplingHook>();
 
             // Give every starting weapon; the first valid one is equipped.
             foreach (var weaponData in startingWeapons)
@@ -92,23 +98,32 @@ namespace FogWorld.Weapons
                 if (current != null)
                 {
                     bool fireBuffered = Time.time - lastFirePressedTime <= fireBufferTime;
-                    bool triggerPulled = current.data.automatic ? input.FireHeld : fireBuffered;
-                    if (triggerPulled && TryFire(current))
-                        lastFirePressedTime = float.NegativeInfinity; // One click = one shot.
+                    if (current.data is GrapplingHookData hookData)
+                    {
+                        // The hook is held rather than clicked: it handles press, hold and release itself.
+                        if (grapplingHook.Tick(hookData, fireBuffered, input.FireHeld))
+                            lastFirePressedTime = float.NegativeInfinity;
+                    }
+                    else
+                    {
+                        bool triggerPulled = current.data.automatic ? input.FireHeld : fireBuffered;
+                        if (triggerPulled && TryFire(current))
+                            lastFirePressedTime = float.NegativeInfinity; // One click = one shot.
+                    }
                 }
             }
             else
             {
                 // Don't let a click made while the weapon wheel is open fire the moment it closes.
                 lastFirePressedTime = float.NegativeInfinity;
+                // Letting go of fire still lets go of the hook.
+                if (!input.FireHeld) grapplingHook.Release();
             }
 
             // Every owned gun reloads, not just the equipped one.
             if (CanReload)
                 foreach (var weapon in weapons) weapon.TickReload(Time.deltaTime);
         }
-
-        public bool HasWeapon(WeaponData data) => weapons.Exists(w => w.data == data);
 
         /// <summary>Adds the weapon if it isn't owned yet. Picking up a gun you already have just (optionally) equips it.</summary>
         public void AddWeapon(WeaponData data, bool equip)
@@ -127,6 +142,8 @@ namespace FogWorld.Weapons
         {
             if (index < 0 || index >= weapons.Count) return;
             CurrentIndex = index;
+            // Switching away from the hook lets go of it.
+            if (!(Current?.data is GrapplingHookData)) grapplingHook.Release();
             UpdateGunVisual();
             Changed?.Invoke();
         }
@@ -158,13 +175,11 @@ namespace FogWorld.Weapons
 
             WeaponData stats = weapon.data;
             Vector2 aim = AimDirection;
-            Vector2 muzzlePosition = (Vector2)gunPivot.position + aim * muzzleDistance;
+            Vector2 muzzlePosition = MuzzlePosition;
 
             for (int i = 0; i < stats.pellets; i++)
             {
-                // Spread pellets evenly across the cone (centered in each slice), then add random jitter.
-                float angle = stats.pellets > 1 ? Mathf.Lerp(-stats.spreadAngle * 0.5f, stats.spreadAngle * 0.5f, (i + 0.5f) / stats.pellets) : 0f;
-                angle += UnityEngine.Random.Range(-stats.spreadJitter, stats.spreadJitter);
+                float angle = stats.PelletAngle(i) + UnityEngine.Random.Range(-stats.spreadJitter, stats.spreadJitter);
                 Vector2 pelletDirection = Quaternion.Euler(0f, 0f, angle) * aim;
                 FirePellet(stats, muzzlePosition, pelletDirection);
             }
