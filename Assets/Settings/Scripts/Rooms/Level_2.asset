@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: effb959cc58440644bceb90245118269, type: 3}
+  m_Name: Level_2
+  m_EditorClassIdentifier: Assembly-CSharp::RoomNode
+  roomId: Level_2
+  sceneName: Level_2
+  roomLeft: {fileID: 11400000, guid: e94457b07514cf147acae8f9e9ba07a9, type: 2}
+  roomRight: {fileID: 11400000, guid: c014c6744e4d30d409a0e4cbc698d477, type: 2}
+  roomAbove: {fileID: 0}
+  roomBelow: {fileID: 0}
