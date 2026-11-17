@@ -39,26 +39,55 @@ public class RoomStreamManager : MonoBehaviour
     }
 
     public void UpdateActiveRoom(RoomSceneRoot newRoom)
-    {
-        if (newRoom == currentRoom)
-            return;
+{
+    if (newRoom == null)
+        return;
 
-        currentRoom = newRoom;
+    if (newRoom == currentRoom)
+        return;
 
-        Debug.Log($"Entered room: {newRoom.roomData.roomId}");
+    Debug.Log($"Entered room: {newRoom.roomData.roomId}");
+    
+    currentRoom = newRoom;
 
-        StreamAroundRoom(newRoom.roomData);
-    }
+    StreamAroundRoom(newRoom.roomData);
+
+}
 
     private void StreamAroundRoom(RoomNode centerRoom)
-    {
-        LoadRoom(centerRoom);
+{
+    HashSet<RoomNode> wantedRooms = new();
 
-        LoadRoom(centerRoom.roomLeft);
-        LoadRoom(centerRoom.roomRight);
-        LoadRoom(centerRoom.roomAbove);
-        LoadRoom(centerRoom.roomBelow);
+    wantedRooms.Add(centerRoom);
+
+    if (centerRoom.roomLeft != null)
+        wantedRooms.Add(centerRoom.roomLeft);
+
+    if (centerRoom.roomRight != null)
+        wantedRooms.Add(centerRoom.roomRight);
+
+    if (centerRoom.roomAbove != null)
+        wantedRooms.Add(centerRoom.roomAbove);
+
+    if (centerRoom.roomBelow != null)
+        wantedRooms.Add(centerRoom.roomBelow);
+
+    // Load anything missing
+    foreach (RoomNode room in wantedRooms)
+        LoadRoom(room);
+
+    // Unload anything no longer needed
+    List<RoomNode> toUnload = new();
+
+    foreach (RoomNode room in loadedRooms)
+    {
+        if (!wantedRooms.Contains(room))
+            toUnload.Add(room);
     }
+
+    foreach (RoomNode room in toUnload)
+        UnloadRoom(room);
+}
 
     private void LoadRoom(RoomNode room)
 {
@@ -78,12 +107,14 @@ public class RoomStreamManager : MonoBehaviour
 }
 
     private void UnloadRoom(RoomNode room)
-    {
-        if (room == null)
-            return;
+{
+    if (room == null)
+        return;
 
-        loadedRooms.Remove(room);
+    loadedRooms.Remove(room);
 
-        Debug.Log($"Unloading room {room.roomId}");
-    }
+    SceneManager.UnloadSceneAsync(room.sceneName);
+
+    Debug.Log($"Unloading room {room.roomId}");
+}
 }

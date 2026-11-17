@@ -14,7 +14,7 @@ public class RoomSceneRoot : MonoBehaviour
         roomBounds = GetComponent<BoxCollider2D>();
         detectedRoomSize = new Vector2(roomBounds.size.x, roomBounds.size.y);
     }
-
+    
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
