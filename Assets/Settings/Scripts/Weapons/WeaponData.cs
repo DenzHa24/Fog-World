@@ -42,6 +42,14 @@ namespace FogWorld.Weapons
         [Tooltip("Remove velocity fighting the recoil first, so it acts like a dash.")]
         public bool cancelOpposingVelocity;
 
+        [Header("Audio")]
+        [Tooltip("Sound played when this weapon fires.")]
+        public AudioClip fireSound;
+        [Tooltip("Sound played when trying to fire while empty.")]
+        public AudioClip emptySound;
+        [Tooltip("Sound played when this weapon finishes reloading (or loads a shell).")]
+        public AudioClip reloadSound;
+
         [Header("Placeholder Visuals")]
         [Tooltip("Length (x) and thickness (y) of the gun sprite, in world units.")]
         public Vector2 gunSize = new Vector2(0.7f, 0.18f);

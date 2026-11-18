@@ -37,6 +37,9 @@ namespace FogWorld.Weapons
         [Tooltip("Seconds reloading keeps progressing after leaving the ground (jumping, falling or recoil) before it pauses.")]
         public float reloadCoyoteTime = 0.15f;
 
+        [Header("Audio")]
+        [SerializeField] AudioSource audioSource;
+
         readonly List<WeaponInstance> weapons = new List<WeaponInstance>();
         PlayerController controller;
         PlayerInputReader input;
@@ -72,6 +75,10 @@ namespace FogWorld.Weapons
             // Added on demand so a grappling hook weapon works on any player, even one set up before the hook existed.
             if (grapplingHook == null) grapplingHook = gameObject.AddComponent<GrapplingHook>();
 
+            if (audioSource == null) audioSource = GetComponent<AudioSource>();
+            if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+
             // Give every starting weapon; the first valid one is equipped.
             foreach (var weaponData in startingWeapons)
                 if (weaponData != null) AddWeapon(weaponData, equip: CurrentIndex < 0);
@@ -106,6 +113,9 @@ namespace FogWorld.Weapons
                     }
                     else
                     {
+                        if (input.FirePressed && current.Ammo <= 0)
+                            PlayWeaponSound(current.data.emptySound);
+
                         bool triggerPulled = current.data.automatic ? input.FireHeld : fireBuffered;
                         if (triggerPulled && TryFire(current))
                             lastFirePressedTime = float.NegativeInfinity; // One click = one shot.
@@ -122,7 +132,13 @@ namespace FogWorld.Weapons
 
             // Every owned gun reloads, not just the equipped one.
             if (CanReload)
-                foreach (var weapon in weapons) weapon.TickReload(Time.deltaTime);
+            {
+                foreach (var weapon in weapons)
+                {
+                    if (weapon.TickReload(Time.deltaTime) && weapon == Current)
+                        PlayWeaponSound(weapon.data.reloadSound);
+                }
+            }
         }
 
         /// <summary>Adds the weapon if it isn't owned yet. Picking up a gun you already have just (optionally) equips it.</summary>
@@ -174,6 +190,7 @@ namespace FogWorld.Weapons
             weapon.ConsumeShot();
 
             WeaponData stats = weapon.data;
+            PlayWeaponSound(stats.fireSound);
             Vector2 aim = AimDirection;
             Vector2 muzzlePosition = MuzzlePosition;
 
@@ -188,6 +205,12 @@ namespace FogWorld.Weapons
             controller.ApplyRecoil(-aim, stats.recoilStrength, stats.cancelOpposingVelocity);
             Fired?.Invoke(weapon);
             return true;
+        }
+
+        void PlayWeaponSound(AudioClip clip)
+        {
+            if (clip != null && audioSource != null)
+                audioSource.PlayOneShot(clip);
         }
 
         void FirePellet(WeaponData stats, Vector2 origin, Vector2 direction)

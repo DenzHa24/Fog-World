@@ -44,17 +44,18 @@ namespace FogWorld.Weapons
         /// <summary>
         /// Advances reloading whenever the magazine isn't full, including while shooting.
         /// The caller decides when reloading is allowed (grounded / reload coyote time).
+        /// Returns true if a round (or the magazine) finished loading on this tick.
         /// </summary>
-        public void TickReload(float dt)
+        public bool TickReload(float dt)
         {
             if (IsFull)
             {
                 ReloadProgress = 0f; // So the next reload starts from scratch.
-                return;
+                return false;
             }
 
             ReloadProgress += dt;
-            if (ReloadProgress < data.reloadTime) return; // Current step not finished yet.
+            if (ReloadProgress < data.reloadTime) return false; // Current step not finished yet.
 
             if (data.reloadOneAtATime)
             {
@@ -69,6 +70,7 @@ namespace FogWorld.Weapons
                 Ammo = data.magazineSize;
                 ReloadProgress = 0f;
             }
+            return true;
         }
 
         /// <summary>Instantly fills the magazine (used on respawn).</summary>
