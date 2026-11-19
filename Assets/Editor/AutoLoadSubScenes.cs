@@ -7,7 +7,11 @@ using UnityEngine.SceneManagement;
 public static class AutoLoadLevelScenes
 {
     private const string MainSceneName = "Test main";
-    private const string LevelPrefix = "Level_";
+
+    private static readonly string[] LevelPrefixes =
+    {
+        "Level_"
+    };
 
     static AutoLoadLevelScenes()
     {
@@ -17,23 +21,28 @@ public static class AutoLoadLevelScenes
     private static void OnSceneOpened(Scene scene, OpenSceneMode mode)
     {
         // Trigger only when "Test Main" is opened as a single scene
-        if (scene.name == MainSceneName && mode == OpenSceneMode.Single)
-        {
-            // Find all scene assets in the project whose name starts with "Level"
-            string[] sceneGuids = AssetDatabase.FindAssets($"{LevelPrefix} t:Scene");
+        if (scene.name != MainSceneName || mode != OpenSceneMode.Single)
+            return;
 
-            var levelPaths = sceneGuids
-                .Select(AssetDatabase.GUIDToAssetPath)
-                .Where(path => System.IO.Path.GetFileNameWithoutExtension(path).StartsWith(LevelPrefix))
-                .OrderBy(path => path); // Ensures Level_1 loads before Level_2, etc.
+        string[] sceneGuids = AssetDatabase.FindAssets("t:Scene");
 
-            foreach (string path in levelPaths)
+        var levelPaths = sceneGuids
+            .Select(AssetDatabase.GUIDToAssetPath)
+            .Where(path =>
             {
-                EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
-            }
+                string sceneName = System.IO.Path.GetFileNameWithoutExtension(path);
 
-            // Keep "Test Main" as the Active Scene for lighting and navmesh settings
-            EditorSceneManager.SetActiveScene(scene);
+                return LevelPrefixes.Any(prefix =>
+                    sceneName.StartsWith(prefix));
+            })
+            .OrderBy(path => path);
+
+        foreach (string path in levelPaths)
+        {
+            EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
         }
+
+        // Keep "Test Main" as the Active Scene
+        EditorSceneManager.SetActiveScene(scene);
     }
 }

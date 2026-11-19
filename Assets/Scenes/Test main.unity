@@ -672,7 +672,7 @@ MonoBehaviour:
   noiseDrift: {x: 0.4, y: 0.15}
   noiseFrameRate: 6
   defaultWeight: 1
-  player: {fileID: 0}
+  player: {fileID: 3451198167986106958}
   playerClearRadius: 3.5
   revealFadeTime: 1.5
   revealEdge: 5
