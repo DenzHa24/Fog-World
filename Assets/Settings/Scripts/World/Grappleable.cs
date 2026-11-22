@@ -15,6 +15,9 @@ namespace FogWorld.World
         /// <summary>Weight from the enemy type. With no type it can't be moved, so it behaves like a block.</summary>
         public float Weight => type != null ? type.weight : float.PositiveInfinity;
 
+        /// <summary>True while the player's grappling hook is stuck in this. Enemies pause their AI while hooked.</summary>
+        public bool IsHooked { get; internal set; }
+
         void Awake()
         {
             if (type == null)

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 093feda6b35fda59dbfd473556aabe71, type: 3}
-  m_Name: HeavyFlyer
+  m_Name: Flying Shooter
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.World.EnemyType
-  displayName: Heavy Flyer
+  displayName: Flying Shooter
   weight: 3

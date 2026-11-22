@@ -80,6 +80,29 @@ namespace FogWorld.World
                 if (enemy != null) enemy.Died += CheckCleared;
         }
 
+        /// <summary>Adds an enemy at runtime (e.g. a Splitter's halves) so the room isn't cleared until it dies too.</summary>
+        public void AddEnemy(Health enemy)
+        {
+            if (enemy == null || enemies.Contains(enemy)) return;
+            enemies.Add(enemy);
+            enemy.Died += CheckCleared;
+        }
+
+        /// <summary>Undoes AddEnemy (the enemy is being destroyed).</summary>
+        public void RemoveEnemy(Health enemy)
+        {
+            if (enemy == null || !enemies.Remove(enemy)) return;
+            enemy.Died -= CheckCleared;
+        }
+
+        /// <summary>The room whose Enemies list holds this enemy, or null.</summary>
+        public static Room Holding(Health enemy)
+        {
+            foreach (var room in All)
+                if (room.enemies.Contains(enemy)) return room;
+            return null;
+        }
+
         void CheckCleared()
         {
             // enemies.Count == 0 guard: a room with no enemies never clears itself by "vacuous truth".
