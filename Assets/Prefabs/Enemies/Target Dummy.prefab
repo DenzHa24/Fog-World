@@ -168,7 +168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73033b37f8e7b513b973b1fe5f31e380, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.Core.DamageFlash
-  target: {fileID: 0}
+  target: {fileID: 1525826743158256046}
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashTime: 0.08
   blinkWhileInvulnerable: 0
@@ -184,3 +184,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7560b5a5461bce8da8bb875b936ce5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.World.TargetDummy
+  group: {fileID: 11400000, guid: 248017130b3c83e468cd28e84c2ed685, type: 2}
+  wakeRadius: 10
+  giveUpRadius: 16
+  fogBlocksView: 0
+  sightBlockers:
+    serializedVersion: 2
+    m_Bits: 0
+  contactDamage: 0
+  contactDamageAmount: 1
+  stunTime: 0.2
+  resetOnPlayerDeath: 1

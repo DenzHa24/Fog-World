@@ -1,19 +1,14 @@
-using FogWorld.Core;
-using UnityEngine;
+using FogWorld.Enemies;
 
 namespace FogWorld.World
 {
-    /// <summary>Stationary practice enemy: takes hits and disappears when its health runs out.</summary>
-    [RequireComponent(typeof(Health))]
-    public class TargetDummy : MonoBehaviour
+    /// <summary>
+    /// Stationary practice enemy: takes hits and disappears when its health runs out. Does nothing else.
+    /// The simplest Enemy, so it shares their death, reset and group rules.
+    /// </summary>
+    public class TargetDummy : Enemy
     {
-        Health health;
-
-        void Awake() => health = GetComponent<Health>();
-        void OnEnable() => health.Died += OnDied;
-        void OnDisable() => health.Died -= OnDied;
-
-        // Deactivated rather than destroyed, so Room can still check its Health to see if the room is cleared.
-        void OnDied() => gameObject.SetActive(false);
+        protected override bool ReactsToPlayer => false;
+        protected override void Tick(float dt) { }
     }
 }

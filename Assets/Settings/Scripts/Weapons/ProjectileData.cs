@@ -27,6 +27,17 @@ namespace FogWorld.Weapons
         [Tooltip("Bullet radius in world units, used for both collision and the sprite.")]
         [Min(0f)] public float size = 0.1f;
 
+        [Header("Explosion")]
+        [Tooltip("Explodes on contact, dealing Damage to everything within this radius (once each) instead of a single hit. 0 = no explosion.")]
+        [Min(0f)] public float explosionRadius = 0f;
+        [Tooltip("Impulse pushing physics objects away from the blast centre.")]
+        public float explosionKnockback = 8f;
+        [Tooltip("Sprite of the blast flash, scaled to the radius. Empty = no flash.")]
+        public Sprite explosionSprite;
+        public Color explosionColor = new Color(1f, 0.55f, 0.15f, 0.85f);
+        [Tooltip("Sound played at the blast. Empty = silent.")]
+        public AudioClip explosionSound;
+
         [Header("Fog")]
         [Tooltip("Radius of the light the bullet carries, clearing fog around it as it flies. Refills behind it like all fog. 0 = none.")]
         [Min(0f)] public float fogLightRadius = 1.5f;

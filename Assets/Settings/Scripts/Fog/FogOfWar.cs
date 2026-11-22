@@ -230,6 +230,50 @@ namespace FogWorld.Fog
             return Mathf.Max(MinWeight, best != null ? best.fogWeight : defaultWeight);
         }
 
+        /// <summary>
+        /// How foggy a point is right now: 0 = clear, 1 = full fog. Combines shot clearings, lights and room reveals,
+        /// the same sources the fog is drawn from (before dithering). Used by enemies whose view the fog blocks.
+        /// </summary>
+        public float FogAt(Vector2 world)
+        {
+            Vector2 px = ToPx(world);
+            int gx = Mathf.FloorToInt(px.x), gy = Mathf.FloorToInt(px.y);
+            float fog = 1f;
+
+            // 1. The persistent mask (shots, the player's own circle). Chunks never cleared are full fog.
+            var coord = new Vector2Int(Mathf.FloorToInt((float)gx / chunkW), Mathf.FloorToInt((float)gy / chunkH));
+            if (chunks.TryGetValue(coord, out var chunk) && chunk.cleared != null)
+            {
+                int x = gx - chunk.rect.x, y = gy - chunk.rect.y;
+                if (x >= 0 && y >= 0 && x < chunk.rect.width && y < chunk.rect.height)
+                    fog = chunk.cleared[y * chunk.rect.width + x];
+            }
+
+            // 2. Lights: same radial profile as Stamp (clear middle, linear ramp across the edge band).
+            float edge = ditherEdge;
+            foreach (var light in FogLight.All)
+            {
+                if (fog <= 0f) break;
+                if (!light.tracked) continue;
+                float r = light.trackedRadius;
+                float d = Vector2.Distance(world, light.trackedPos);
+                if (d > r) continue;
+                float band = Mathf.Max(0.01f, Mathf.Min(edge, r * 0.5f));
+                fog = Mathf.Min(fog, Mathf.Clamp01((d - (r - band)) / band));
+            }
+
+            // 3. Room reveals.
+            foreach (var reveal in reveals)
+            {
+                if (fog <= 0f) break;
+                if (reveal.progress > 0f) fog = Mathf.Min(fog, RevealFog(reveal, world));
+            }
+            return fog;
+        }
+
+        /// <summary>FogAt on the scene's fog, or 0 (clear) when there is no fog.</summary>
+        public static float FogAtEverywhere(Vector2 world) => Instance != null ? Instance.FogAt(world) : 0f;
+
         public void ClearCircle(Vector2 worldPos, float radius, float strength = 1f) =>
             StampCleared(worldPos, radius / SampleWeight(worldPos), strength);
 

@@ -193,6 +193,7 @@ namespace FogWorld.Weapons
             targetEntity = hit.collider.GetComponentInParent<Grappleable>();
             targetHealth = hit.collider.GetComponentInParent<Health>();
             targetBody = targetEntity != null ? targetEntity.GetComponent<Rigidbody2D>() : null;
+            if (targetEntity != null) targetEntity.IsHooked = true;
             headPosition = hit.point;
             ClearFogAlongPath();
             if (data.fogImpactRadius > 0f)
@@ -200,7 +201,9 @@ namespace FogWorld.Weapons
 
             // The hook hits like a bullet: damage what it sticks into, with knockback away from the player.
             // If that kills it, the enemy switches off and FixedUpdate retracts the hook on the next step.
-            if (data.impactDamage > 0 && targetHealth != null && targetHealth != ownHealth)
+            // A shield takes the hit for whoever carries it.
+            bool shielded = hit.collider.GetComponent<FogWorld.Enemies.Shield>() != null;
+            if (data.impactDamage > 0 && !shielded && targetHealth != null && targetHealth != ownHealth)
                 targetHealth.TakeDamage(data.impactDamage, body.position);
 
             // Blocks, and anything without a type, are immovable (infinite weight).
@@ -364,6 +367,7 @@ namespace FogWorld.Weapons
                 controller.RopeConstraint = null;
             target = null;
             targetCollider = null;
+            if (targetEntity != null) targetEntity.IsHooked = false;
             targetEntity = null;
             targetHealth = null;
             targetBody = null;

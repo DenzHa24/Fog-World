@@ -19,6 +19,9 @@ namespace FogWorld.Player
 
         public Health Health => health;
 
+        /// <summary>Raised after the player dies and respawns (not on kill-zone checkpoint returns). Enemies reset on it.</summary>
+        public static event System.Action Respawned;
+
         void Awake()
         {
             health = GetComponent<Health>();
@@ -54,6 +57,7 @@ namespace FogWorld.Player
             ReturnToCheckpoint();
             health.ResetHealth();
             if (weapons != null) weapons.RefillAll();
+            Respawned?.Invoke();
         }
 
         /// <summary>Moves the player back to the current room's checkpoint without healing.</summary>
