@@ -392,7 +392,8 @@ MonoBehaviour:
   resetOnPlayerDeath: 1
   shield: {fileID: 1917676840816358286}
   shieldDistance: 0.65
-  turnTime: 0.25
+  reactionTime: 0.6
+  flipSpeed: 1.5
 --- !u!1 &8444087944523805354
 GameObject:
   m_ObjectHideFlags: 0

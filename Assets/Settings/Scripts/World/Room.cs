@@ -78,6 +78,17 @@ namespace FogWorld.World
             // Every enemy death triggers a re-check of whether ALL enemies are now dead.
             foreach (var enemy in enemies)
                 if (enemy != null) enemy.Died += CheckCleared;
+
+            // Cleared on an earlier visit (its scene was streamed out and back in): come back cleared, quietly.
+            // The fog reveal isn't redone: FogOfWar lives in the main scene and still has it.
+            if (UsedOnce.IsUsed(this))
+            {
+                IsCleared = true;
+                foreach (var enemy in enemies)
+                    if (enemy != null) enemy.gameObject.SetActive(false);
+                foreach (var go in openOnClear)
+                    if (go != null) go.SetActive(false);
+            }
         }
 
         /// <summary>Adds an enemy at runtime (e.g. a Splitter's halves) so the room isn't cleared until it dies too.</summary>
@@ -120,6 +131,7 @@ namespace FogWorld.World
         {
             if (IsCleared) return;
             IsCleared = true;
+            UsedOnce.MarkUsed(this);
 
             if (revealFogOnClear) FogOfWar.RevealArea(Bounds, fogRevealScale);
             foreach (var go in openOnClear)

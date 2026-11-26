@@ -1,3 +1,4 @@
+using System.Reflection;
 using FogWorld.Core;
 using FogWorld.Fog;
 using FogWorld.Player;
@@ -102,6 +103,35 @@ namespace FogWorld.Tests
             Assert.IsFalse(room.IsCleared, "the late addition is still alive");
             late.TakeDamage(1, Vector2.zero);
             Assert.IsTrue(room.IsCleared);
+        }
+
+        [Test]
+        public void ClearedRoomComesBackQuietlyClearedWhenItsSceneLoadsAgain()
+        {
+            // First visit: cleared, then the room's scene unloads.
+            roomObject = new GameObject("Room Reload Test");
+            roomObject.AddComponent<Room>().Clear();
+            Object.DestroyImmediate(roomObject);
+
+            // Streamed back in: same scene and hierarchy path, so UsedOnce recognises it.
+            roomObject = new GameObject("Room Reload Test");
+            var room = roomObject.AddComponent<Room>();
+            Health enemy = MakeEnemy();
+            room.enemies.Add(enemy);
+            var gate = new GameObject("Gate");
+            gate.transform.SetParent(roomObject.transform);
+            room.openOnClear.Add(gate);
+
+            bool announced = false;
+            System.Action<Room> onCleared = _ => announced = true;
+            Room.AnyCleared += onCleared;
+            try { typeof(Room).GetMethod("Start", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(room, null); } // Start doesn't run in edit mode.
+            finally { Room.AnyCleared -= onCleared; }
+
+            Assert.IsTrue(room.IsCleared);
+            Assert.IsFalse(enemy.gameObject.activeSelf, "its enemies stay gone");
+            Assert.IsFalse(gate.activeSelf, "its gates stay open");
+            Assert.IsFalse(announced, "no second 'room cleared' message");
         }
 
         // --- Light shapes (cone pointing along +x) ---
