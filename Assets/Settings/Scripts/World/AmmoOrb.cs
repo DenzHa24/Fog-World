@@ -59,7 +59,8 @@ namespace FogWorld.World
             else DrawRing(1f - (readyAt - Time.time) / Mathf.Max(0.01f, cooldown));
         }
 
-        void OnTriggerEnter2D(Collider2D other)
+        // Stay, not Enter, so a player touching it with a full gun gets refilled as soon as they shoot while still inside.
+        void OnTriggerStay2D(Collider2D other)
         {
             var weapons = other.GetComponentInParent<PlayerWeapons>();
             if (weapons == null || !Ready || !TryRefill(weapons.Current)) return;

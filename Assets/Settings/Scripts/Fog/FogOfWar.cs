@@ -236,7 +236,7 @@ namespace FogWorld.Fog
         }
 
         /// <summary>
-        /// How foggy a point is right now: 0 = clear, 1 = full fog. Combines shot clearings, lights and room reveals,
+        /// How foggy a point is right now: 0 = clear, 1 = full fog. Combines shot clearings, lights, room reveals and fog machines,
         /// the same sources the fog is drawn from (before dithering). Used by enemies whose view the fog blocks.
         /// </summary>
         public float FogAt(Vector2 world)
@@ -267,6 +267,10 @@ namespace FogWorld.Fog
                 if (fog <= 0f) break;
                 if (reveal.progress > 0f) fog = Mathf.Min(fog, RevealFog(reveal, world));
             }
+
+            // 4. Fog machines push fog back into partly clear edges, as Redraw does.
+            foreach (var machine in FogMachine.All)
+                fog = FogMachine.Push(fog, machine.PushAt(world, machineTime, ditherEdge));
             return fog;
         }
 

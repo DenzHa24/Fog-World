@@ -29,6 +29,12 @@ namespace FogWorld.Core
         {
             health = GetComponent<Health>();
             if (target == null) target = GetComponentInChildren<SpriteRenderer>();
+            if (target == null)
+            {
+                Debug.LogWarning($"[Fog World] {name} has a DamageFlash but no SpriteRenderer to flash.", this);
+                enabled = false; // Never enabled, so OnEnable doesn't subscribe and LateUpdate doesn't run.
+                return;
+            }
             baseColor = target.color;
         }
 

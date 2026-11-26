@@ -42,6 +42,6 @@ MonoBehaviour:
   breakDistance: 3
   fogLightRadius: 1
   fogImpactRadius: 1.25
-  fogClearStrength: 1
+  fogClearStrength: 0.35
   ropeWidth: 0.06
   headSize: 0.3

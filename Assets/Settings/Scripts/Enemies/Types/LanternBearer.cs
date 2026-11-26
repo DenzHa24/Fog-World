@@ -32,8 +32,10 @@ namespace FogWorld.Enemies
         /// <summary>True if any living lantern lights up this point.</summary>
         public static bool Lights(Vector2 point)
         {
+            // The light's drawn shape (cone, walls, strength), so enemies see exactly what the player sees lit.
+            float edge = FogOfWar.Instance != null ? FogOfWar.Instance.ditherEdge : 0f;
             foreach (var bearer in active)
-                if (bearer.lantern != null && Vector2.Distance(bearer.lantern.transform.position, point) <= bearer.lantern.radius)
+                if (bearer.lantern != null && bearer.lantern.tracked && bearer.lantern.FogAt(point, edge) <= FogBlockThreshold)
                     return true;
             return false;
         }

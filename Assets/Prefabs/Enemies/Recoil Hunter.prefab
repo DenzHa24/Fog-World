@@ -516,7 +516,7 @@ MonoBehaviour:
   launchInterval: 0.9
   upwardBias: 0.45
   closeRange: 1.5
-  windUpTime: 0.25
+  jumpToFireDelay: 0.2
 --- !u!1 &6062560622390755711
 GameObject:
   m_ObjectHideFlags: 0

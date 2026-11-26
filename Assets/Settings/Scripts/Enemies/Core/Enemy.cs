@@ -22,7 +22,7 @@ namespace FogWorld.Enemies
         // Spacing of fog samples along a sight line, in world units.
         const float FogSampleSpacing = 0.5f;
         // Fog thicker than this at any sample point hides the player.
-        const float FogBlockThreshold = 0.5f;
+        protected const float FogBlockThreshold = 0.5f;
         // Weight used when the enemy has no type (or a zero weight), so impulses never divide by zero.
         const float MinWeight = 0.1f;
 
@@ -262,12 +262,10 @@ namespace FogWorld.Enemies
         {
             if (!resetOnPlayerDeath) return;
 
-            // Enemies of a cleared room stay dead, or clearing it would be undone.
-            if (Health.IsDead)
-            {
-                Room room = Room.Holding(Health);
-                if (room != null && room.IsCleared) return;
-            }
+            // Enemies of a cleared room stay dead, or clearing it would be undone. Not just dead ones: a room
+            // restored as cleared after streaming back in switches its enemies off without killing them.
+            Room room = Room.Holding(Health);
+            if (room != null && room.IsCleared) return;
             ResetEnemy();
         }
 
