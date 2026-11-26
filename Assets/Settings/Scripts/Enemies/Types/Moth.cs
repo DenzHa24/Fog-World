@@ -26,6 +26,10 @@ namespace FogWorld.Enemies
         static Vector2 lastShotPosition;
         static float lastShotTime = float.NegativeInfinity;
 
+        // Statics survive leaving Play mode when domain reload is off, and Time.time restarts at 0; forget old shots.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetForPlayMode() => lastShotTime = float.NegativeInfinity;
+
         // Moths don't wake up to the player; they react to light instead.
         protected override bool ReactsToPlayer => false;
 

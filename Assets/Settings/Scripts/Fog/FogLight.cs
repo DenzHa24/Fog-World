@@ -47,6 +47,7 @@ namespace FogWorld.Fog
         internal Vector2 trackedPos;
         internal float trackedRadius;
         internal float trackedAngle;  // Direction the cone points, in degrees (0 = right).
+        internal Vector2 trackedDir;  // The same direction as a unit vector, so FogAt needs no trig per pixel.
         internal float[] reach;       // Walled lights: distance to the wall along each ray, spread evenly across the cone.
 
         Light2D light2D;
@@ -90,8 +91,12 @@ namespace FogWorld.Fog
                 float a = (pointing - angle * 0.5f + angle * i / (count - 1)) * Mathf.Deg2Rad;
                 RaycastHit2D hit = Physics2D.Raycast(pos, new Vector2(Mathf.Cos(a), Mathf.Sin(a)), radius, wallMask);
                 float distance = hit.collider != null ? hit.distance : radius;
-                if (Mathf.Abs(distance - reach[i]) > minChange) changed = true;
-                reach[i] = distance;
+                // Only store real changes, so slow drift adds up against the drawn value instead of hiding frame to frame.
+                if (Mathf.Abs(distance - reach[i]) > minChange)
+                {
+                    changed = true;
+                    reach[i] = distance;
+                }
             }
             Physics2D.queriesStartInColliders = startInColliders;
             return changed;
@@ -103,8 +108,7 @@ namespace FogWorld.Fog
             Vector2 offset = world - trackedPos;
             if (offset.sqrMagnitude > trackedRadius * trackedRadius) return 1f; // Cheap early out before the rotation.
             // Rotate so the cone points along +x.
-            float a = -trackedAngle * Mathf.Deg2Rad;
-            Vector2 local = new Vector2(offset.x * Mathf.Cos(a) - offset.y * Mathf.Sin(a), offset.x * Mathf.Sin(a) + offset.y * Mathf.Cos(a));
+            Vector2 local = new Vector2(offset.x * trackedDir.x + offset.y * trackedDir.y, offset.y * trackedDir.x - offset.x * trackedDir.y);
             return ShapeFog(local, trackedRadius, edge, angle, strength, reach);
         }
 

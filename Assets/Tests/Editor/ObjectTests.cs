@@ -1,3 +1,4 @@
+using FogWorld.Core;
 using FogWorld.Fog;
 using FogWorld.Player;
 using FogWorld.Weapons;
@@ -7,7 +8,7 @@ using UnityEngine;
 
 namespace FogWorld.Tests
 {
-    /// <summary>EditMode tests for the level objects: ammo orb, keys, light shapes and the fog machine.</summary>
+    /// <summary>EditMode tests for the level objects: ammo orb, keys, room clearing, light shapes and the fog machine.</summary>
     public class ObjectTests
     {
         const float Edge = 1f;
@@ -16,11 +17,12 @@ namespace FogWorld.Tests
         GrapplingHookData hook;
         KeyType red, blue;
         GameObject playerObject;
+        GameObject roomObject;
 
         [TearDown]
         public void TearDown()
         {
-            foreach (Object o in new Object[] { weapon, hook, red, blue, playerObject })
+            foreach (Object o in new Object[] { weapon, hook, red, blue, playerObject, roomObject })
                 if (o != null) Object.DestroyImmediate(o);
         }
 
@@ -71,6 +73,35 @@ namespace FogWorld.Tests
             Assert.IsTrue(keys.TryUse(red));
             Assert.IsFalse(keys.TryUse(red));
             Assert.AreEqual(4, changes); // Two adds, two uses; failed uses don't notify.
+        }
+
+        // --- Room clearing ---
+
+        Health MakeEnemy()
+        {
+            var health = new GameObject("Enemy").AddComponent<Health>();
+            health.transform.SetParent(roomObject.transform); // Destroyed with the room.
+            health.maxHealth = 1;
+            health.ResetHealth(); // Awake doesn't run in edit mode.
+            return health;
+        }
+
+        [Test]
+        public void RoomClearsOnlyOnceEveryEnemyIsDeadIncludingLateAdditions()
+        {
+            roomObject = new GameObject("Room Test");
+            var room = roomObject.AddComponent<Room>();
+            Health a = MakeEnemy(), b = MakeEnemy(), late = MakeEnemy();
+            room.AddEnemy(a); // AddEnemy subscribes like Start does (Start doesn't run in edit mode).
+            room.AddEnemy(b);
+
+            a.TakeDamage(1, Vector2.zero);
+            Assert.IsFalse(room.IsCleared, "one enemy still alive");
+            room.AddEnemy(late); // Like a Splitter's halves, added before the last original dies.
+            b.TakeDamage(1, Vector2.zero);
+            Assert.IsFalse(room.IsCleared, "the late addition is still alive");
+            late.TakeDamage(1, Vector2.zero);
+            Assert.IsTrue(room.IsCleared);
         }
 
         // --- Light shapes (cone pointing along +x) ---

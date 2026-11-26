@@ -24,6 +24,8 @@ public class RoomStreamManager : MonoBehaviour
     public event Action<Room> RoomChanged;
 
     private readonly HashSet<RoomNode> loadedRooms = new();
+    // Latest load of each room, so an unload that comes before the load finishes can wait for it.
+    private readonly Dictionary<RoomNode, AsyncOperation> loads = new();
 
     private void Awake()
     {
@@ -60,7 +62,6 @@ public class RoomStreamManager : MonoBehaviour
 
     private void Start()
     {
-        Debug.Log("RoomStreamManager Start");
         LoadInitialRooms();
     }
 
@@ -85,8 +86,6 @@ public class RoomStreamManager : MonoBehaviour
     if (newRoom == currentRoom)
         return;
 
-    Debug.Log($"Entered room: {newRoom.roomData.roomId}");
-    
     currentRoom = newRoom;
 
     StreamAroundRoom(newRoom.roomData);
@@ -138,11 +137,23 @@ public class RoomStreamManager : MonoBehaviour
 
     loadedRooms.Add(room);
 
-    SceneManager.LoadSceneAsync(
+    // Still loading from before (unloaded and wanted again mid-load): that load is enough, don't load a second copy.
+    if (loads.TryGetValue(room, out AsyncOperation pending) && !pending.isDone)
+        return;
+
+    AsyncOperation load = SceneManager.LoadSceneAsync(
         room.sceneName,
         LoadSceneMode.Additive);
+    if (load == null)
+        return; // Scene missing from Build Settings; Unity has already logged it.
 
-    Debug.Log($"Loading room {room.roomId}");
+    loads[room] = load;
+    // If the room stopped being wanted while it loaded, unload it now that it can be.
+    load.completed += _ =>
+    {
+        if (!loadedRooms.Contains(room))
+            SceneManager.UnloadSceneAsync(room.sceneName);
+    };
 }
 
     private void UnloadRoom(RoomNode room)
@@ -152,8 +163,10 @@ public class RoomStreamManager : MonoBehaviour
 
     loadedRooms.Remove(room);
 
-    SceneManager.UnloadSceneAsync(room.sceneName);
+    // A scene can't be unloaded before it has loaded; the load's completed callback unloads it instead.
+    if (loads.TryGetValue(room, out AsyncOperation pending) && !pending.isDone)
+        return;
 
-    Debug.Log($"Unloading room {room.roomId}");
+    SceneManager.UnloadSceneAsync(room.sceneName);
 }
 }
