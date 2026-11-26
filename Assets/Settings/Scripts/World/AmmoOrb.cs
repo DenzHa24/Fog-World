@@ -25,7 +25,7 @@ namespace FogWorld.World
         [Tooltip("Material for the ring's line. Empty = the default sprite material.")]
         public Material ringMaterial;
 
-        [Tooltip("Hidden while on cooldown. Empty = every renderer on this object except the ring.")]
+        [Tooltip("Hidden, with its children, while on cooldown. Empty = the first sprite found on this object or its children.")]
         public SpriteRenderer orbSprite;
 
         Collider2D trigger;
@@ -47,7 +47,12 @@ namespace FogWorld.World
         {
             bool ready = Ready;
             trigger.enabled = ready;
-            if (orbSprite != null) orbSprite.enabled = ready;
+            if (orbSprite != null)
+            {
+                // Hide the sprite's children too (the core), but never deactivate this object or Update would stop.
+                if (orbSprite.gameObject == gameObject) orbSprite.enabled = ready;
+                else orbSprite.gameObject.SetActive(ready);
+            }
             ring.enabled = !ready;
 
             if (ready) transform.position = basePosition + Vector3.up * (Mathf.Sin(Time.time * bobSpeed) * bobHeight);

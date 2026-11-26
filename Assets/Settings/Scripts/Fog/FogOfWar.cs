@@ -585,6 +585,7 @@ namespace FogWorld.Fog
                 light.trackedPos = pos;
                 light.trackedRadius = radius;
                 light.trackedAngle = pointing;
+                light.trackedDir = up;
                 light.tracked = true;
                 MarkDirtyCircle(pos, radius);                                               // New area: cleared.
             }
