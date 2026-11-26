@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace FogWorld.UI
 {
     /// <summary>
-    /// Placeholder HUD built at runtime: hearts, current weapon + ammo + reload bar,
+    /// Placeholder HUD built at runtime: hearts, current weapon + ammo + reload bar, keys carried (top-right),
     /// the tutorial prompt for the current room, and big center messages.
     ///
     /// Update strategy: hearts and the prompt are event-driven (only redrawn when something changes),
@@ -22,6 +22,9 @@ namespace FogWorld.UI
         const float HeartSpacing = 36f;
         const float HeartSize = 28f;
         const float AmmoPipSpacing = 20f;
+        // Keys stack downward from the top-right corner, clear of the centered prompt panel.
+        const float KeySize = 28f;
+        const float KeySpacing = 36f;
 
         [Tooltip("Plain square sprite used for hearts, ammo pips, the reload bar and the prompt panel.")]
         public Sprite squareSprite;
@@ -34,10 +37,12 @@ namespace FogWorld.UI
         PlayerLife player;
         PlayerWeapons weapons;
         PlayerController controller;
+        PlayerKeys keys;
 
         readonly List<Image> hearts = new List<Image>();
         readonly List<Image> ammoPips = new List<Image>();
-        RectTransform heartRow, ammoRow;
+        readonly List<GameObject> keyIcons = new List<GameObject>();
+        RectTransform heartRow, ammoRow, keyColumn;
         Text weaponName, reloadHint, promptText, messageText;
         Image reloadBar, promptPanel;
 
@@ -51,6 +56,7 @@ namespace FogWorld.UI
             player = FindAnyObjectByType<PlayerLife>();
             weapons = player != null ? player.GetComponent<PlayerWeapons>() : null;
             controller = player != null ? player.GetComponent<PlayerController>() : null;
+            keys = player != null ? PlayerKeys.Of(player) : null;
             Build();
         }
 
@@ -67,6 +73,9 @@ namespace FogWorld.UI
             if (weapons != null) weapons.Changed += RebuildAmmoPips;
             RebuildAmmoPips();
 
+            if (keys != null) keys.Changed += RebuildKeys;
+            RebuildKeys();
+
             if (RoomStreamManager.Instance != null) RoomStreamManager.Instance.RoomChanged += OnRoomChanged;
 
             // Static events: any room or pickup in the scene can notify us without a direct reference.
@@ -81,6 +90,7 @@ namespace FogWorld.UI
         {
             if (player != null) player.Health.Changed -= RefreshHearts;
             if (weapons != null) weapons.Changed -= RebuildAmmoPips;
+            if (keys != null) keys.Changed -= RebuildKeys;
             if (RoomStreamManager.Instance != null) RoomStreamManager.Instance.RoomChanged -= OnRoomChanged;
             Room.AnyCleared -= OnRoomCleared;
             WeaponPickup.Collected -= OnPickup;
@@ -106,6 +116,10 @@ namespace FogWorld.UI
             reloadBar.fillMethod = Image.FillMethod.Horizontal;
 
             reloadHint = UIFactory.Text(transform, "Reload Hint", "", 16, TextAnchor.MiddleLeft, topLeft, new Vector2(LeftMargin, -140f), new Vector2(400f, 22f));
+
+            // --- Top-right: keys carried. ---
+            Vector2 topRight = new Vector2(1f, 1f);
+            keyColumn = UIFactory.Rect(transform, "Keys", topRight, new Vector2(-LeftMargin, -24f), new Vector2(KeySize, 400f));
 
             // --- Top-center: tutorial prompt on a translucent panel. ---
             Vector2 top = new Vector2(0.5f, 1f);
@@ -156,6 +170,25 @@ namespace FogWorld.UI
 
             for (int i = 0; i < data.magazineSize; i++)
                 ammoPips.Add(UIFactory.Image(ammoRow, "Pip", squareSprite, data.color, new Vector2(0f, 0.5f), new Vector2(i * AmmoPipSpacing, 0f), new Vector2(14f, 18f)));
+        }
+
+        /// <summary>One icon per key carried: the key colour's tinted layer, with its untinted detail on top.</summary>
+        void RebuildKeys()
+        {
+            foreach (var icon in keyIcons) Destroy(icon);
+            keyIcons.Clear();
+            if (keys == null) return;
+
+            Vector2 top = new Vector2(0.5f, 1f);
+            for (int i = 0; i < keys.Keys.Count; i++)
+            {
+                KeyType key = keys.Keys[i];
+                Sprite tint = key.iconTint != null ? key.iconTint : squareSprite;
+                var icon = UIFactory.Image(keyColumn, key.displayName, tint, key.color, top, new Vector2(0f, -i * KeySpacing), new Vector2(KeySize, KeySize));
+                if (key.iconDetail != null)
+                    UIFactory.Image(icon.transform, "Detail", key.iconDetail, Color.white, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(KeySize, KeySize));
+                keyIcons.Add(icon.gameObject);
+            }
         }
 
         void Update()

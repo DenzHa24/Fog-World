@@ -1,9 +1,11 @@
+using System.Collections.Generic;
+using FogWorld.Core;
 using FogWorld.Player;
 using UnityEngine;
 
 namespace FogWorld.World
 {
-    /// <summary>Damages the player on contact (spikes). Knockback comes from the player's i-frame response.</summary>
+    /// <summary>Damages the player on contact (spikes, sawblades). Knockback comes from the player's i-frame response.</summary>
     [RequireComponent(typeof(Collider2D))]
     public class Hazard : MonoBehaviour
     {
@@ -11,6 +13,13 @@ namespace FogWorld.World
         const float KnockbackSourceDrop = 0.5f;
 
         public int damage = 1;
+        [Tooltip("Also damage enemies that touch it.")]
+        public bool hurtsEnemies;
+        [Tooltip("Seconds before the same enemy can be hit again. Enemies usually have no i-frames, so without this they'd be hit every physics step.")]
+        [Min(0f)] public float enemyHitCooldown = 0.5f;
+
+        // When each enemy may next be hit.
+        readonly Dictionary<Health, float> enemyNextHit = new Dictionary<Health, float>();
 
         // "Stay" rather than "Enter" so a player standing in the hazard is hurt again as soon as their i-frames end.
         // Handles both trigger and solid colliders.
@@ -20,12 +29,25 @@ namespace FogWorld.World
         void TryHurt(Collider2D other)
         {
             var playerLife = other.GetComponentInParent<PlayerLife>();
-            if (playerLife == null) return; // Not the player.
+            if (playerLife != null)
+            {
+                playerLife.Health.TakeDamage(damage, KnockbackSource(other));
+                return;
+            }
 
-            // Knock the player away from the closest point on the hazard (usually upward off spikes).
-            Vector2 knockbackSource = GetComponent<Collider2D>().ClosestPoint(other.transform.position);
-            knockbackSource.y -= KnockbackSourceDrop;
-            playerLife.Health.TakeDamage(damage, knockbackSource);
+            if (!hurtsEnemies) return;
+            var health = other.GetComponentInParent<Health>();
+            if (health == null) return; // Not something that can be hurt (a wall, a box).
+            if (enemyNextHit.TryGetValue(health, out float nextHit) && Time.time < nextHit) return;
+            if (health.TakeDamage(damage, KnockbackSource(other))) enemyNextHit[health] = Time.time + enemyHitCooldown;
+        }
+
+        // Knock away from the closest point on the hazard (usually upward off spikes).
+        Vector2 KnockbackSource(Collider2D other)
+        {
+            Vector2 source = GetComponent<Collider2D>().ClosestPoint(other.transform.position);
+            source.y -= KnockbackSourceDrop;
+            return source;
         }
     }
 }

@@ -13,7 +13,9 @@ namespace FogWorld.Fog
     /// - The world is split into chunks, in every direction. Only chunks the camera can see (plus loadMargin) get a texture and renderer;
     ///   off-screen chunks keep just their cleared mask, and only once something has cleared fog in them.
     /// - The player and shots clear fog (ClearCircleEverywhere / ClearLineEverywhere). Both follow the same rules:
-    ///   cleared fog creeps back after regrowDelay unless regrow is off. FogLights keep circles clear while enabled.
+    ///   cleared fog creeps back after regrowDelay unless regrow is off. FogLights keep circles (or cones) clear while enabled.
+    /// - FogMachines refill cleared fog around them (like a fast local regrowth, so shots still punch holes briefly),
+    ///   and push extra fog into the edges of the player's circle and lights (which still win).
     /// - RevealEllipse() / RevealArea() grow an oval clearing out from a center (rooms call it when cleared).
     /// - Each Room's fogWeight sets how thick the fog is inside it, which only scales clear radii (radius / weight).
     ///
@@ -31,7 +33,8 @@ namespace FogWorld.Fog
     /// ONE FRAME, IN ORDER (see LateUpdate):
     ///   1. Load/unload chunks around the camera.
     ///   2. Advance room reveal animations.
-    ///   3. The player stamps a clear circle into the mask.
+    ///   3. Fog machines refill the mask around them (before the player, so the player's circle wins).
+    ///   3b. The player stamps a clear circle into the mask.
     ///   4. Lights that moved mark their area for redraw.
     ///   5. Noise drift marks everything visible for redraw (a few times per second).
     ///   6. Regrowth raises old cleared values back toward fog.
@@ -167,6 +170,7 @@ namespace FogWorld.Fog
         // Reused per-Redraw lists (kept as fields so Redraw doesn't allocate garbage every call).
         readonly List<Reveal> chunkReveals = new List<Reveal>();
         readonly List<FogLight> chunkLights = new List<FogLight>();
+        readonly List<FogMachine> chunkMachines = new List<FogMachine>();
         readonly List<Chunk> regrowingChunks = new List<Chunk>();    // Chunks with any cleared pixels left.
         float regrowTimer;
 
@@ -176,6 +180,7 @@ namespace FogWorld.Fog
         Material runtimeMaterial;
         Vector2 noiseOffset;
         float noiseTimer;
+        float machineTime; // Machine churn time, stepped at noiseFrameRate for a pixel-art look.
 
         // ---------------------------------------------------------------- Public API
 
@@ -249,17 +254,11 @@ namespace FogWorld.Fog
                     fog = chunk.cleared[y * chunk.rect.width + x];
             }
 
-            // 2. Lights: same radial profile as Stamp (clear middle, linear ramp across the edge band).
-            float edge = ditherEdge;
+            // 2. Lights: the same shape Redraw draws (circle or cone, stopped by walls).
             foreach (var light in FogLight.All)
             {
                 if (fog <= 0f) break;
-                if (!light.tracked) continue;
-                float r = light.trackedRadius;
-                float d = Vector2.Distance(world, light.trackedPos);
-                if (d > r) continue;
-                float band = Mathf.Max(0.01f, Mathf.Min(edge, r * 0.5f));
-                fog = Mathf.Min(fog, Mathf.Clamp01((d - (r - band)) / band));
+                if (light.tracked) fog = Mathf.Min(fog, light.FogAt(world, ditherEdge));
             }
 
             // 3. Room reveals.
@@ -366,6 +365,7 @@ namespace FogWorld.Fog
         {
             UpdateLoadedChunks();
             UpdateReveals();
+            UpdateMachines();
             UpdatePlayerClear();
             UpdateLights();
             UpdateNoise();
@@ -528,8 +528,40 @@ namespace FogWorld.Fog
             StampCleared(pos, playerClearRadius / SampleWeight(pos));
         }
 
+        // Fog machines refill the mask around them, like fast regrowth. Only chunks with cleared fog can need it.
+        void UpdateMachines()
+        {
+            if (FogMachine.All.Count == 0) return;
+
+            // The churn only moves at noiseFrameRate; redraw the machines' areas when it steps.
+            float rate = noiseFrameRate > 0f ? noiseFrameRate : 6f;
+            float stepped = Mathf.Floor(Time.time * rate) / rate;
+            bool churnStepped = stepped != machineTime;
+            machineTime = stepped;
+
+            float edgePx = EdgePx;
+            foreach (var machine in FogMachine.All)
+            {
+                Vector2 pos = machine.transform.position;
+                if (churnStepped) MarkDirtyCircle(pos, machine.radius);
+
+                float rPx = machine.radius * ppu;
+                float step = Time.deltaTime / Mathf.Max(0.01f, machine.refillTime);
+                float clearedBefore = Time.time - machine.refillDelay;
+                Vector2 center = ToPx(pos);
+                if (!ChunkRange(center - Vector2.one * rPx, center + Vector2.one * rPx, out int cx0, out int cy0, out int cx1, out int cy1))
+                    continue;
+                for (int cy = cy0; cy <= cy1; cy++)
+                    for (int cx = cx0; cx <= cx1; cx++)
+                        if (chunks.TryGetValue(new Vector2Int(cx, cy), out var chunk) && chunk.cleared != null
+                            && Refill(chunk.cleared, chunk.clearedAt, chunk.rect, center, rPx, edgePx, step, clearedBefore) && chunk.view != null)
+                            chunk.dirty = true;
+            }
+        }
+
         // Lights aren't written into the mask (they'd then regrow); they're re-applied fresh in every Redraw.
-        // So here we only need to notice when a light moved or resized and redraw both its old and new areas.
+        // So here we only need to notice when a light moved, resized, turned or its wall shadows changed, and redraw
+        // both its old and new areas.
         void UpdateLights()
         {
             foreach (var light in FogLight.All)
@@ -537,15 +569,22 @@ namespace FogWorld.Fog
                 Vector2 pos = light.transform.position;
                 float radius = Mathf.Max(0f, light.radius);
                 if (light.affectedByDensity) radius /= SampleWeight(pos);
+                Vector2 up = light.transform.up;
+                float pointing = Mathf.Atan2(up.y, up.x) * Mathf.Rad2Deg;
 
-                // Unchanged since last time (within 0.05 units of movement and 0.01 of radius): skip.
+                // Rays are recast every frame (walls can move, like boxes); a change of over half a fog pixel counts.
+                bool shadowsChanged = light.CastRays(pos, radius, pointing, pixelSize * 0.5f);
+
+                // Unchanged since last time (within 0.05 units of movement, 0.01 of radius, 0.5 degrees of turn): skip.
                 // 0.0025 is 0.05 squared; comparing squared distances avoids a square root.
-                if (light.tracked && (pos - light.trackedPos).sqrMagnitude <= 0.0025f && Mathf.Abs(radius - light.trackedRadius) <= 0.01f)
+                if (light.tracked && !shadowsChanged && (pos - light.trackedPos).sqrMagnitude <= 0.0025f && Mathf.Abs(radius - light.trackedRadius) <= 0.01f
+                    && Mathf.Abs(Mathf.DeltaAngle(pointing, light.trackedAngle)) <= 0.5f)
                     continue;
 
                 if (light.tracked) MarkDirtyCircle(light.trackedPos, light.trackedRadius); // Old area: fog returns.
                 light.trackedPos = pos;
                 light.trackedRadius = radius;
+                light.trackedAngle = pointing;
                 light.tracked = true;
                 MarkDirtyCircle(pos, radius);                                               // New area: cleared.
             }
@@ -632,8 +671,8 @@ namespace FogWorld.Fog
         /// <summary>
         /// Rebuilds a chunk's texture from scratch:
         ///   1. Start from the persistent mask (or all-fog if the chunk was never cleared).
-        ///   2. Subtract every light overlapping the chunk (temporary, so done on a copy).
-        ///   3. Per pixel: subtract room reveals, dither to on/off, tint with noise.
+        ///   2. Find the lights and fog machines overlapping the chunk.
+        ///   3. Per pixel: subtract lights and room reveals, add machine churn, dither to on/off, tint with noise.
         ///   4. Upload to the GPU.
         /// </summary>
         void Redraw(Chunk chunk)
@@ -642,17 +681,19 @@ namespace FogWorld.Fog
             var view = chunk.view;
             var r = chunk.rect;
             int n = r.width * r.height;
-            float edgePx = EdgePx;
 
-            // 1. Copy into the scratch buffer so lights don't permanently modify the mask.
+            // 1. Copy the mask into the scratch buffer (all fog if the chunk was never cleared).
             if (scratch == null || scratch.Length < n) scratch = new float[n];
             if (chunk.cleared != null) System.Array.Copy(chunk.cleared, scratch, n);
             else for (int i = 0; i < n; i++) scratch[i] = 1f;
 
-            // 2. Lights.
+            // 2. Pre-filter lights and machines to the ones overlapping this chunk; they're applied per pixel below.
+            chunkLights.Clear();
             foreach (var light in FogLight.All)
-                if (light.tracked && CircleTouches(r, light.trackedPos, light.trackedRadius))
-                    Stamp(scratch, r, ToPx(light.trackedPos), light.trackedRadius * ppu, edgePx);
+                if (light.tracked && CircleTouches(r, light.trackedPos, light.trackedRadius)) chunkLights.Add(light);
+            chunkMachines.Clear();
+            foreach (var machine in FogMachine.All)
+                if (CircleTouches(r, machine.transform.position, machine.radius)) chunkMachines.Add(machine);
 
             // Pre-filter reveals to the ones overlapping this chunk (AABB test), so the per-pixel loop stays short.
             chunkReveals.Clear();
@@ -680,9 +721,17 @@ namespace FogWorld.Fog
 
                     // Combine all fog sources by taking the minimum (any one of them clearing = cleared).
                     float v = scratch[i];
+                    foreach (var light in chunkLights)
+                    {
+                        if (v <= 0f) break;
+                        v = Mathf.Min(v, light.FogAt(world, ditherEdge));
+                    }
                     if (v > 0f)
                         foreach (var reveal in chunkReveals)
                             v = Mathf.Min(v, RevealFog(reveal, world));
+                    // Machines push into whatever is only partly clear (edges), never into fully clear pixels.
+                    foreach (var machine in chunkMachines)
+                        v = FogMachine.Push(v, machine.PushAt(world, machineTime, ditherEdge));
 
                     // Ordered dither: fog stays only where its value beats this pixel's threshold.
                     // (n & 3) picks this pixel's cell in the repeating 4x4 tile; unlike n % 4 it stays 0..3 for negative n.
@@ -768,6 +817,42 @@ namespace FogWorld.Fog
                 }
             }
             return lowered;
+        }
+
+        // Raises fog values inside a circle back toward full by 'step', fading across the outer edgePx (the inverse of
+        // Stamp's profile). Pixels cleared after 'clearedBefore' are skipped: a shot's hole, or the player's circle,
+        // which is re-cleared every frame and so never refills. Returns true if any value went up.
+        static bool Refill(float[] target, float[] stampTimes, RectInt area, Vector2 centerPx, float rPx, float edgePx, float step, float clearedBefore)
+        {
+            int xMin = Mathf.Max(area.xMin, Mathf.FloorToInt(centerPx.x - rPx));
+            int xMax = Mathf.Min(area.xMax - 1, Mathf.CeilToInt(centerPx.x + rPx));
+            int yMin = Mathf.Max(area.yMin, Mathf.FloorToInt(centerPx.y - rPx));
+            int yMax = Mathf.Min(area.yMax - 1, Mathf.CeilToInt(centerPx.y + rPx));
+            edgePx = Mathf.Max(0.01f, Mathf.Min(edgePx, rPx * 0.5f));
+            float inner = rPx - edgePx;
+            bool raised = false;
+
+            for (int y = yMin; y <= yMax; y++)
+            {
+                float dy = y + 0.5f - centerPx.y;
+                for (int x = xMin; x <= xMax; x++)
+                {
+                    float dx = x + 0.5f - centerPx.x;
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);
+                    if (d > rPx) continue;
+
+                    int i = (y - area.yMin) * area.width + (x - area.xMin);
+                    if (stampTimes[i] > clearedBefore) continue;
+                    float full = 1f - Mathf.Clamp01((d - inner) / edgePx);
+                    float value = FogMachine.Refilled(target[i], full, step);
+                    if (value > target[i])
+                    {
+                        target[i] = value;
+                        raised = true;
+                    }
+                }
+            }
+            return raised;
         }
 
         // Fog left by an oval clearing at a point: 0 inside, ramping to 1 across a dithered edge at its rim.
