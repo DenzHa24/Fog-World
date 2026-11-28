@@ -374,7 +374,7 @@ namespace FogWorld.Weapons
             PullsPlayer = false;
         }
 
-        // --- Visuals: a line from the muzzle to a small square head. ---
+        // --- Visuals: a line from the muzzle to the hook's head (its Hook Sprite, or a small square). ---
 
         void CreateVisuals()
         {
@@ -390,7 +390,7 @@ namespace FogWorld.Weapons
             var headObject = new GameObject("Grapple Head");
             headObject.transform.SetParent(ropeObject.transform, false);
             head = headObject.AddComponent<SpriteRenderer>();
-            head.sprite = weapons.PlaceholderGunSprite; // Plain shape, not whichever gun art happens to be equipped.
+            head.sprite = weapons.PlaceholderGunSprite; // Plain square unless the hook has its own Hook Sprite.
             head.sortingOrder = RopeSortingOrder + 1;
 
             SetVisualsVisible(false);
@@ -412,14 +412,11 @@ namespace FogWorld.Weapons
             if (State == HookState.Attached && target != null) headPosition = AnchorPosition;
 
             rope.startWidth = rope.endWidth = data.ropeWidth;
-            rope.startColor = rope.endColor = data.color;
+            rope.startColor = rope.endColor = data.hookColor;
             rope.SetPosition(0, weapons.MuzzlePosition);
             rope.SetPosition(1, headPosition);
 
-            head.color = data.color;
-            head.transform.position = headPosition;
-            head.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(flyDirection.y, flyDirection.x) * Mathf.Rad2Deg);
-            head.transform.localScale = Vector3.one * data.headSize;
+            data.ApplyHookVisual(head, weapons.PlaceholderGunSprite, headPosition, flyDirection);
         }
     }
 }

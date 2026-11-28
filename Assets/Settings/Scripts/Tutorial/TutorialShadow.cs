@@ -444,7 +444,7 @@ namespace FogWorld.Tutorial
 
             if (hookData != null)
             {
-                Color ropeRgb = Color.Lerp(tint, hookData.color, settings.weaponColorAmount);
+                Color ropeRgb = Color.Lerp(tint, hookData.hookColor, settings.weaponColorAmount);
                 rope.startColor = rope.endColor = new Color(ropeRgb.r, ropeRgb.g, ropeRgb.b, tint.a * fade);
             }
         }
