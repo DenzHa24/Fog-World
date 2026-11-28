@@ -279,6 +279,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 320
   groundCheckDistance: 0.08
+  swingAcceleration: 20
+  swingInputMaxSpeed: 10
 --- !u!114 &1632344191468832809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -345,6 +347,7 @@ MonoBehaviour:
   tracerMaterial: {fileID: 2100000, guid: 2828a2cc5224ad4dc94ffcabd4f1ab95, type: 2}
   fireBufferTime: 0.15
   reloadCoyoteTime: 0.15
+  audioSource: {fileID: 0}
 --- !u!1 &7281159250405771836
 GameObject:
   m_ObjectHideFlags: 0
