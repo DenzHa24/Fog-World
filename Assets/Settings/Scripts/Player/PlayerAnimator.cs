@@ -9,6 +9,7 @@ namespace FogWorld.Player
     public class PlayerAnimator : MonoBehaviour
     {
         static readonly int IsWalkingHash = Animator.StringToHash("IsWalking");
+        static readonly int IsGroundedHash = Animator.StringToHash("IsGrounded");
 
         [SerializeField] Animator animator;
         [SerializeField] SpriteRenderer bodyRenderer;
@@ -40,7 +41,10 @@ namespace FogWorld.Player
                 && Mathf.Abs(velX) > walkSpeedThreshold;
 
             if (animator != null)
+            {
+                animator.SetBool(IsGroundedHash, controller.IsGrounded);
                 animator.SetBool(IsWalkingHash, isWalking);
+            }
 
             // Flip sprite via flipX so Gun Pivot and physics aren't affected.
             if (bodyRenderer != null && Mathf.Abs(moveX) > 0.01f)
