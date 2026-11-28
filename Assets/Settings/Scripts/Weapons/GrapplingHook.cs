@@ -390,7 +390,7 @@ namespace FogWorld.Weapons
             var headObject = new GameObject("Grapple Head");
             headObject.transform.SetParent(ropeObject.transform, false);
             head = headObject.AddComponent<SpriteRenderer>();
-            head.sprite = weapons.gunRenderer != null ? weapons.gunRenderer.sprite : null;
+            head.sprite = weapons.PlaceholderGunSprite; // Plain shape, not whichever gun art happens to be equipped.
             head.sortingOrder = RopeSortingOrder + 1;
 
             SetVisualsVisible(false);

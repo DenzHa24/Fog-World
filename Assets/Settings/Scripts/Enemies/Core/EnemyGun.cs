@@ -12,7 +12,7 @@ namespace FogWorld.Enemies
     /// (leading its movement) plus some random spread. Recoil pushes the holder, less the heavier it is.
     /// If the enemy has an AimLaser, a red aiming line is also drawn while telegraphing (turrets).
     /// </summary>
-    public class EnemyGun : MonoBehaviour
+    public class EnemyGun : MonoBehaviour, IGunPreview
     {
         // Small gap between the pivot's end of the gun sprite and the pivot (same look as the player's gun).
         const float GunHoldOffset = 0.15f;
@@ -48,6 +48,9 @@ namespace FogWorld.Enemies
         [Tooltip("Rotates to face the aim; the gun sprite is its child.")]
         public Transform pivot;
         public SpriteRenderer gunRenderer;
+        [Tooltip("Plain sprite drawn (sized and colored) for weapons without their own Gun Sprite. " +
+                 "Filled in automatically from the Gun Renderer.")]
+        [SerializeField] Sprite placeholderGunSprite;
         [Tooltip("Red overlay shown while telegraphing. Drawn above the fog so warnings are always visible.")]
         public SpriteRenderer warningRenderer;
         [Tooltip("Distance from the pivot to where bullets spawn.")]
@@ -83,8 +86,23 @@ namespace FogWorld.Enemies
             ownerHealth = GetComponentInParent<Health>();
             laser = GetComponentInParent<AimLaser>();
             if (audioSource == null) audioSource = GetComponentInParent<AudioSource>();
+            if (placeholderGunSprite == null && gunRenderer != null) placeholderGunSprite = gunRenderer.sprite;
             SetWeapon(weapon);
             if (warningRenderer != null) warningRenderer.enabled = false;
+        }
+
+        void OnValidate() => WeaponData.ScheduleGunPreview(this);
+
+        /// <summary>Edit mode: shows this gun's weapon.</summary>
+        public void RefreshGunPreview()
+        {
+            if (gunRenderer == null) return;
+            // Remember the plain sprite before it's ever swapped for art.
+            if (placeholderGunSprite == null && (weapon == null || gunRenderer.sprite != weapon.gunSprite))
+                placeholderGunSprite = gunRenderer.sprite;
+            if (weapon == null) return;
+            gunRenderer.color = weapon.GunTint;
+            weapon.ApplyGunVisual(gunRenderer, placeholderGunSprite, GunHoldOffset);
         }
 
         /// <summary>Swaps the gun (fully loaded).</summary>
@@ -118,7 +136,7 @@ namespace FogWorld.Enemies
                     laserShownByGun = false;
                 }
             }
-            if (gunRenderer != null && weapon != null) gunRenderer.color = Warning ? Color.red : weapon.color;
+            if (gunRenderer != null && weapon != null) gunRenderer.color = Warning ? Color.red : weapon.GunTint;
         }
 
         /// <summary>Points the gun (visual only).</summary>
@@ -274,8 +292,7 @@ namespace FogWorld.Enemies
             if (gunRenderer == null) return;
             gunRenderer.enabled = weapon != null;
             if (weapon == null) return;
-            gunRenderer.transform.localScale = new Vector3(weapon.gunSize.x, weapon.gunSize.y, 1f);
-            gunRenderer.transform.localPosition = new Vector3(weapon.gunSize.x * 0.5f + GunHoldOffset, 0f, 0f);
+            weapon.ApplyGunVisual(gunRenderer, placeholderGunSprite, GunHoldOffset);
         }
 
         void OnDrawGizmosSelected()

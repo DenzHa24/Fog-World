@@ -28,4 +28,7 @@ MonoBehaviour:
   fireSound: {fileID: 8300000, guid: cd5bb2b77b5f6464fa2d9cb8737fc0b2, type: 3}
   emptySound: {fileID: 8300000, guid: 84be235862a96fa40a48980a1408e549, type: 3}
   reloadSound: {fileID: 8300000, guid: d8e0bc66fc0fda74a850da0ff29a67bb, type: 3}
+  gunSprite: {fileID: -4854829337826818713, guid: e5168551dd7492d4ca90de9352e8ee82, type: 3}
+  tintGunSprite: 0
   gunSize: {x: 0.6, y: 0.16}
+  gunOffset: {x: 0, y: 0}

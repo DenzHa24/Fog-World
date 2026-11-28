@@ -12,9 +12,9 @@ namespace FogWorld.Weapons
     /// (reload coyote time), then pauses in the air until the player lands.
     /// </summary>
     [RequireComponent(typeof(PlayerController), typeof(PlayerInputReader))]
-    public class PlayerWeapons : MonoBehaviour
+    public class PlayerWeapons : MonoBehaviour, IGunPreview
     {
-        // Small gap between the pivot's end of the gun sprite and the player's center.
+        // Small gap between the back end of the gun sprite and the pivot (player's center).
         const float GunHoldOffset = 0.15f;
 
         public List<WeaponData> startingWeapons = new List<WeaponData>();
@@ -23,6 +23,9 @@ namespace FogWorld.Weapons
         [Tooltip("Rotates to face the aim direction; the gun sprite is its child.")]
         public Transform gunPivot;
         public SpriteRenderer gunRenderer;
+        [Tooltip("Plain sprite drawn (sized and colored) for guns without their own Gun Sprite. " +
+                 "Filled in automatically from the Gun Renderer.")]
+        [SerializeField] Sprite placeholderGunSprite;
         [Tooltip("Distance from the pivot to where bullets spawn.")]
         public float muzzleDistance = 0.75f;
         [Tooltip("Material for bullet trails.")]
@@ -66,11 +69,16 @@ namespace FogWorld.Weapons
         public event Action Changed;
         public event Action<WeaponInstance> Fired;
 
+        /// <summary>The plain sprite drawn for guns with no Gun Sprite (and reused for the grapple head and tutorial shadow).</summary>
+        public Sprite PlaceholderGunSprite =>
+            placeholderGunSprite != null ? placeholderGunSprite : gunRenderer != null ? gunRenderer.sprite : null;
+
         void Awake()
         {
             controller = GetComponent<PlayerController>();
             input = GetComponent<PlayerInputReader>();
             ownHealth = GetComponent<Health>();
+            if (placeholderGunSprite == null && gunRenderer != null) placeholderGunSprite = gunRenderer.sprite;
             grapplingHook = GetComponent<GrapplingHook>();
             // Added on demand so a grappling hook weapon works on any player, even one set up before the hook existed.
             if (grapplingHook == null) grapplingHook = gameObject.AddComponent<GrapplingHook>();
@@ -223,7 +231,22 @@ namespace FogWorld.Weapons
             Projectile.Spawn(stats.projectile, origin, direction, hitMask, ownHealth, stats.color, tracerMaterial);
         }
 
-        /// <summary>Points the gun at the aim direction and sizes/colors it for the equipped weapon.</summary>
+        void OnValidate() => WeaponData.ScheduleGunPreview(this);
+
+        /// <summary>Edit mode: shows the first starting weapon in the player's hand.</summary>
+        public void RefreshGunPreview()
+        {
+            if (gunRenderer == null) return;
+            WeaponData preview = startingWeapons.Find(w => w != null);
+            // Remember the plain sprite before it's ever swapped for art.
+            if (placeholderGunSprite == null && (preview == null || gunRenderer.sprite != preview.gunSprite))
+                placeholderGunSprite = gunRenderer.sprite;
+            if (preview == null) return;
+            gunRenderer.color = preview.GunTint;
+            preview.ApplyGunVisual(gunRenderer, PlaceholderGunSprite, GunHoldOffset);
+        }
+
+        /// <summary>Points the gun at the aim direction and shows the equipped weapon's sprite (or the sized, colored placeholder).</summary>
         void UpdateGunVisual()
         {
             if (gunPivot == null) return;
@@ -236,10 +259,8 @@ namespace FogWorld.Weapons
             var current = Current;
             gunRenderer.enabled = current != null; // Hide the gun when nothing is equipped.
             if (current == null) return;
-            gunRenderer.color = current.data.color;
-            gunRenderer.transform.localScale = new Vector3(current.data.gunSize.x, current.data.gunSize.y, 1f);
-            // Shift the sprite forward so its back end sits at the pivot instead of its center.
-            gunRenderer.transform.localPosition = new Vector3(current.data.gunSize.x * 0.5f + GunHoldOffset, 0f, 0f);
+            gunRenderer.color = current.data.GunTint;
+            current.data.ApplyGunVisual(gunRenderer, PlaceholderGunSprite, GunHoldOffset);
         }
     }
 }

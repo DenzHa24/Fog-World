@@ -96,6 +96,7 @@ namespace FogWorld.Tutorial
         Part body;
         Part gun;
         Transform gunPivot;
+        Sprite placeholderGunSprite;    // The player's plain gun sprite, for weapons without their own Gun Sprite.
         LineRenderer rope;              // Grappling rope, shown while the recorded hook was out.
         GrapplingHookData hookData;     // The clip's grappling hook (rope width and color), or null if it never had one.
         float muzzleDistance;           // Pivot to muzzle, same as the player's, so the rope leaves the gun's tip.
@@ -144,6 +145,7 @@ namespace FogWorld.Tutorial
             if (playerWeapons != null && playerWeapons.gunPivot != null)
                 gunPivot.localPosition = playerWeapons.gunPivot.localPosition;
             gun = CreatePart("Gun", gunPivot, playerWeapons != null ? playerWeapons.gunRenderer : null, material, baseOrder + 3);
+            placeholderGunSprite = playerWeapons != null ? playerWeapons.PlaceholderGunSprite : null;
 
             muzzleDistance = playerWeapons != null ? playerWeapons.muzzleDistance : 0f;
             foreach (var weapon in clip.weapons)
@@ -404,7 +406,7 @@ namespace FogWorld.Tutorial
             part.mask.transform.localScale = new Vector3(flipX ? -1f : 1f, 1f, 1f);
         }
 
-        /// <summary>Mirrors PlayerWeapons.UpdateGunVisual: rotate to the aim, keep upright when aiming left, size per weapon.</summary>
+        /// <summary>Mirrors PlayerWeapons.UpdateGunVisual: rotate to the aim, keep upright when aiming left, sprite and size per weapon.</summary>
         void ApplyGun(int weaponIndex, float aimAngle)
         {
             gunPivot.rotation = Quaternion.Euler(0f, 0f, aimAngle);
@@ -416,8 +418,10 @@ namespace FogWorld.Tutorial
             WeaponData data = Weapon(weaponIndex);
             SetPartEnabled(gun, visible && data != null);
             if (data == null) return;
-            gun.main.transform.localScale = new Vector3(data.gunSize.x, data.gunSize.y, 1f);
-            gun.main.transform.localPosition = new Vector3(data.gunSize.x * 0.5f + GunHoldOffset, 0f, 0f);
+            data.ApplyGunVisual(gun.main, placeholderGunSprite, GunHoldOffset);
+            // The outline copies and mask take the gun's shape too.
+            foreach (var outline in gun.outline) outline.sprite = gun.main.sprite;
+            gun.mask.sprite = gun.main.sprite;
             UpdateOutlineOffsets(gun);
         }
 
