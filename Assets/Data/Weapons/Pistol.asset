@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Pistol
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.Weapons.WeaponData
   displayName: Pistol
-  color: {r: 1, g: 0.85, b: 0.3, a: 1}
+  color: {r: 1, g: 1, b: 1, a: 1}
   magazineSize: 6
   reloadTime: 1
   reloadOneAtATime: 0

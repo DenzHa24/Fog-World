@@ -8168,9 +8168,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2088487944}
     m_Modifications:
+    - target: {fileID: 3909385326425616332, guid: 245910af64b0e335d86cdb01caccb0d2, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5140023505523906588, guid: 245910af64b0e335d86cdb01caccb0d2, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5376316954638105730, guid: 245910af64b0e335d86cdb01caccb0d2, type: 3}
       propertyPath: m_Name
       value: Grappling Hook Pickup
+      objectReference: {fileID: 0}
+    - target: {fileID: 8090917004736763916, guid: 245910af64b0e335d86cdb01caccb0d2, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8454297348734767647, guid: 245910af64b0e335d86cdb01caccb0d2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8214,7 +8226,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8454297348734767647, guid: 245910af64b0e335d86cdb01caccb0d2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2011281848}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 245910af64b0e335d86cdb01caccb0d2, type: 3}
 --- !u!4 &547143088 stripped
@@ -8726,8 +8741,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.UI.HUD
   squareSprite: {fileID: 21300000, guid: bdd08e62ca2c9167495c96b00f2b4b16, type: 3}
-  heartColor: {r: 0.9, g: 0.2, b: 0.25, a: 1}
   emptyColor: {r: 0.2, g: 0.2, b: 0.22, a: 0.8}
+  heartSprite: {fileID: 4606908045521496030, guid: cbf61d16e9d24014385588a4bea3b378, type: 3}
+  emptyHeartSprite: {fileID: 0}
+  heartColor: {r: 0.9, g: 0.2, b: 0.25, a: 1}
+  ammoSprite: {fileID: 0}
+  emptyAmmoSprite: {fileID: 0}
   messageDuration: 4
 --- !u!114 &637758290
 MonoBehaviour:
@@ -16069,6 +16088,98 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &2011281847
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2011281848}
+  - component: {fileID: 2011281849}
+  m_Layer: 0
+  m_Name: Gun
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2011281848
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011281847}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.015745163, y: 0.0000009536743, z: 0}
+  m_LocalScale: {x: 0.25265992, y: 0.25265992, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 547143088}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &2011281849
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011281847}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 4
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: fec1c570a740d3e429f63bc3704e78b7, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 3.2, y: 3.2}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &2025918626
 GameObject:
   m_ObjectHideFlags: 0
@@ -16561,9 +16672,49 @@ PrefabInstance:
       propertyPath: coyoteTime
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 3177793661301121685, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: flashTime
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3177793661301121685, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: flashColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3177793661301121685, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: flashColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3177793661301121685, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: flashColor.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6981806046765236927, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 7604724832616593366, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.1764706
+      objectReference: {fileID: 0}
+    - target: {fileID: 7604724832616593366, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.1764706
+      objectReference: {fileID: 0}
+    - target: {fileID: 7604724832616593366, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.45000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 8512924744187542131, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -4854829337826818713, guid: e5168551dd7492d4ca90de9352e8ee82, type: 3}
+    - target: {fileID: 8512924744187542131, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8512924744187542131, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: m_Color.g
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
