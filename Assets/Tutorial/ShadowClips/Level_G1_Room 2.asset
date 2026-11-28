@@ -1,0 +1,1156 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c027fd06e561e237a512e153d066eaf, type: 3}
+  m_Name: Level_G1_Room 2
+  m_EditorClassIdentifier: Assembly-CSharp::FogWorld.Tutorial.ShadowClip
+  scenePath: Assets/Scenes/Level_G1.unity
+  roomName: Room 2
+  sampleRate: 30
+  exitTime: 3.987135
+  weapons:
+  - {fileID: 11400000, guid: 919aa6e45010144cda250826af5a991c, type: 2}
+  frames:
+  - time: 0
+    position: {x: 0.3239994, y: 1.163434}
+    flipX: 0
+    aimAngle: -3.9156253
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.038084302
+    position: {x: 0.5543213, y: 1.1124372}
+    flipX: 0
+    aimAngle: -2.1601698
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.067099705
+    position: {x: 0.7864418, y: 1.0377989}
+    flipX: 0
+    aimAngle: -0.34580025
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.10120951
+    position: {x: 1.0593224, y: 0.91743183}
+    flipX: 0
+    aimAngle: 1.7740006
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.1365692
+    position: {x: 1.3421993, y: 0.7548094}
+    flipX: 0
+    aimAngle: 4.135189
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.17142048
+    position: {x: 1.6210098, y: 0.5545149}
+    flipX: 0
+    aimAngle: 6.5447927
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.2020911
+    position: {x: 1.8663731, y: 0.34689713}
+    flipX: 0
+    aimAngle: 8.688576
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.2340647
+    position: {x: 2.1221619, y: 0.100429535}
+    flipX: 0
+    aimAngle: 10.870943
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.27280492
+    position: {x: 2.432085, y: -0.08232403}
+    flipX: 0
+    aimAngle: 12.549788
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.30482
+    position: {x: 2.6882057, y: -0.08232403}
+    flipX: 0
+    aimAngle: 11.536345
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.33596098
+    position: {x: 2.9369946, y: -0.081318855}
+    flipX: 0
+    aimAngle: 10.547056
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.36793017
+    position: {x: 3.1806183, y: -0.029921532}
+    flipX: 0
+    aimAngle: 9.118444
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.40228128
+    position: {x: 3.4554253, y: -0.0089969635}
+    flipX: 0
+    aimAngle: 7.8313847
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.437039
+    position: {x: 3.733488, y: -0.024634361}
+    flipX: 0
+    aimAngle: 7.145512
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.46726727
+    position: {x: 3.9717598, y: -0.07094097}
+    flipX: 0
+    aimAngle: 7.0322475
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.501017
+    position: {x: 4.181717, y: -0.08552647}
+    flipX: 0
+    aimAngle: 6.6986465
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.53779465
+    position: {x: 4.315693, y: -0.08509827}
+    flipX: 0
+    aimAngle: 6.0530357
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.57001644
+    position: {x: 4.49341, y: -0.08502483}
+    flipX: 0
+    aimAngle: 5.581909
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.6045579
+    position: {x: 4.7616386, y: -0.08500767}
+    flipX: 0
+    aimAngle: 5.278812
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.6353433
+    position: {x: 4.9760437, y: -0.08500385}
+    flipX: 0
+    aimAngle: 5.0459466
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.67122877
+    position: {x: 5.1231174, y: -0.0850029}
+    flipX: 0
+    aimAngle: 4.752881
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.70132834
+    position: {x: 5.168522, y: -0.0850029}
+    flipX: 0
+    aimAngle: 4.514272
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.7408725
+    position: {x: 5.168524, y: -0.0850029}
+    flipX: 0
+    aimAngle: 4.2072797
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.7688667
+    position: {x: 5.168524, y: -0.0850029}
+    flipX: 0
+    aimAngle: 3.9886131
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.804459
+    position: {x: 5.168524, y: -0.0850029}
+    flipX: 0
+    aimAngle: 3.8278685
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.8354959
+    position: {x: 5.168524, y: -0.0850029}
+    flipX: 0
+    aimAngle: 3.7094433
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.8679409
+    position: {x: 5.168524, y: -0.0850029}
+    flipX: 0
+    aimAngle: 3.6148763
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.90553397
+    position: {x: 5.168524, y: -0.0850029}
+    flipX: 0
+    aimAngle: 3.529637
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.93645006
+    position: {x: 5.2082386, y: -0.0850029}
+    flipX: 0
+    aimAngle: 3.4913754
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 0.9701556
+    position: {x: 5.356104, y: -0.0850029}
+    flipX: 0
+    aimAngle: 3.5169926
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.0028025
+    position: {x: 5.587595, y: -0.0850029}
+    flipX: 0
+    aimAngle: 3.5970283
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.0355803
+    position: {x: 5.849819, y: -0.0850029}
+    flipX: 0
+    aimAngle: 3.6961186
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.0690235
+    position: {x: 6.117367, y: -0.0850029}
+    flipX: 0
+    aimAngle: 3.800763
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.1017071
+    position: {x: 6.378834, y: -0.0850029}
+    flipX: 0
+    aimAngle: 3.8883448
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.135232
+    position: {x: 6.647032, y: -0.0850029}
+    flipX: 0
+    aimAngle: 3.9718928
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.1691107
+    position: {x: 6.9180603, y: 0.38469505}
+    flipX: 0
+    aimAngle: -0.19211254
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.2027459
+    position: {x: 7.187145, y: 0.8193035}
+    flipX: 0
+    aimAngle: -4.466867
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.2354404
+    position: {x: 7.4487, y: 1.2092667}
+    flipX: 0
+    aimAngle: -7.786882
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.2671838
+    position: {x: 7.702648, y: 1.5528584}
+    flipX: 0
+    aimAngle: -10.057801
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.3002975
+    position: {x: 7.967556, y: 1.7497807}
+    flipX: 0
+    aimAngle: -10.867461
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.3353891
+    position: {x: 8.242296, y: 1.8761616}
+    flipX: 0
+    aimAngle: -9.92423
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.3675656
+    position: {x: 8.4767685, y: 1.9555292}
+    flipX: 0
+    aimAngle: -9.203067
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.4035392
+    position: {x: 8.699564, y: 2.0074291}
+    flipX: 0
+    aimAngle: -7.2765174
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.4410131
+    position: {x: 8.870106, y: 2.0185595}
+    flipX: 0
+    aimAngle: -5.676987
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.467318
+    position: {x: 8.951462, y: 1.9996157}
+    flipX: 0
+    aimAngle: -4.7160034
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.5007634
+    position: {x: 9.014006, y: 1.9447622}
+    flipX: 0
+    aimAngle: -2.3155768
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.6751493
+    position: {x: 9.086521, y: 1.0895557}
+    flipX: 0
+    aimAngle: -2.0127187
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.7014838
+    position: {x: 9.086521, y: 0.8760252}
+    flipX: 0
+    aimAngle: 5.150565
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.7387933
+    position: {x: 9.086521, y: 0.5384407}
+    flipX: 0
+    aimAngle: 6.93785
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.7682008
+    position: {x: 9.086521, y: 0.2406416}
+    flipX: 0
+    aimAngle: 8.637931
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 1.8054199
+    position: {x: 9.086521, y: -0.17459011}
+    flipX: 0
+    aimAngle: 10.68101
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 11.684549, y: 0.8031578}
+  - time: 1.8336029
+    position: {x: 9.086521, y: -0.51679707}
+    flipX: 0
+    aimAngle: 12.162703
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 13.305828, y: 1.060586}
+  - time: 1.867041
+    position: {x: 9.139809, y: -0.9367933}
+    flipX: 0
+    aimAngle: 13.982322
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 1.9021244
+    position: {x: 9.333591, y: -1.3585672}
+    flipX: 0
+    aimAngle: 15.898065
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 1.9353864
+    position: {x: 9.565683, y: -1.7681189}
+    flipX: 0
+    aimAngle: 17.64273
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 1.9684255
+    position: {x: 9.851246, y: -2.1772356}
+    flipX: 0
+    aimAngle: 19.355688
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.0021908
+    position: {x: 10.196285, y: -2.588068}
+    flipX: 0
+    aimAngle: 20.95816
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.0372605
+    position: {x: 10.613983, y: -2.996737}
+    flipX: 0
+    aimAngle: 22.458351
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.0725002
+    position: {x: 11.097055, y: -3.3750048}
+    flipX: 0
+    aimAngle: 23.671059
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.1002343
+    position: {x: 11.518469, y: -3.641561}
+    flipX: 0
+    aimAngle: 24.248772
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.134261
+    position: {x: 12.078608, y: -3.9241576}
+    flipX: 0
+    aimAngle: 24.918264
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.1708672
+    position: {x: 12.729366, y: -4.157655}
+    flipX: 0
+    aimAngle: 24.913227
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.204555
+    position: {x: 13.359375, y: -4.3021607}
+    flipX: 0
+    aimAngle: 24.790392
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.2336907
+    position: {x: 13.919151, y: -4.3712044}
+    flipX: 0
+    aimAngle: 23.075201
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.272222
+    position: {x: 14.667397, y: -4.3714104}
+    flipX: 0
+    aimAngle: 20.501394
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.3014638
+    position: {x: 15.229515, y: -4.3047023}
+    flipX: 0
+    aimAngle: 17.499866
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.338103
+    position: {x: 15.914158, y: -4.1457796}
+    flipX: 0
+    aimAngle: 12.663052
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.3707507
+    position: {x: 16.493153, y: -3.9349265}
+    flipX: 0
+    aimAngle: 7.6182904
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.4005282
+    position: {x: 16.98841, y: -3.6941814}
+    flipX: 0
+    aimAngle: 2.26781
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.434365
+    position: {x: 17.507442, y: -3.373394}
+    flipX: 0
+    aimAngle: -3.5303698
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.4680634
+    position: {x: 17.968063, y: -3.0110068}
+    flipX: 0
+    aimAngle: -8.728368
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.500579
+    position: {x: 18.36126, y: -2.6347284}
+    flipX: 0
+    aimAngle: -12.824278
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.5386035
+    position: {x: 18.753704, y: -2.1729622}
+    flipX: 0
+    aimAngle: -16.552317
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.5705543
+    position: {x: 19.02945, y: -1.7744732}
+    flipX: 0
+    aimAngle: -18.117073
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.600132
+    position: {x: 19.247002, y: -1.3985243}
+    flipX: 0
+    aimAngle: -19.636671
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.6476662
+    position: {x: 19.520756, y: -0.79452133}
+    flipX: 0
+    aimAngle: -20.350365
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.6703832
+    position: {x: 19.621159, y: -0.5115032}
+    flipX: 0
+    aimAngle: -20.936522
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 14.299999, y: 1.218441}
+  - time: 2.700409
+    position: {x: 19.769562, y: -0.15839958}
+    flipX: 0
+    aimAngle: -20.64636
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 16.126038, y: 0.72327614}
+  - time: 2.7388012
+    position: {x: 20.010197, y: 0.25215244}
+    flipX: 0
+    aimAngle: -20.268215
+    weapon: 0
+    hookOut: 1
+    hookHead: {x: 19.223816, y: 0.21011925}
+  - time: 2.7699523
+    position: {x: 20.248432, y: 0.55066204}
+    flipX: 0
+    aimAngle: -20.463575
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 2.8032088
+    position: {x: 20.544361, y: 0.83587074}
+    flipX: 0
+    aimAngle: -19.403332
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 2.8386552
+    position: {x: 20.905815, y: 1.10254}
+    flipX: 0
+    aimAngle: -18.557707
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 2.8714793
+    position: {x: 21.267708, y: 1.3135738}
+    flipX: 0
+    aimAngle: -18.137825
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 2.9021227
+    position: {x: 21.59967, y: 1.479785}
+    flipX: 0
+    aimAngle: -16.711271
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 2.936799
+    position: {x: 21.968796, y: 1.6337729}
+    flipX: 0
+    aimAngle: -15.086414
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 2.970898
+    position: {x: 22.32442, y: 1.7467136}
+    flipX: 0
+    aimAngle: -13.385289
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.000502
+    position: {x: 22.627613, y: 1.8156786}
+    flipX: 0
+    aimAngle: -11.686178
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.0381284
+    position: {x: 23.005486, y: 1.8641968}
+    flipX: 0
+    aimAngle: -9.452543
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.0685158
+    position: {x: 23.304256, y: 1.8698912}
+    flipX: 0
+    aimAngle: -7.6407814
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.103911
+    position: {x: 23.645405, y: 1.8406582}
+    flipX: 0
+    aimAngle: -5.4055276
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.135351
+    position: {x: 23.936459, y: 1.7833261}
+    flipX: 0
+    aimAngle: -3.207388
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.1669738
+    position: {x: 24.206238, y: 1.6913261}
+    flipX: 0
+    aimAngle: -1.023124
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.2017982
+    position: {x: 24.480259, y: 1.5555229}
+    flipX: 0
+    aimAngle: 1.2864963
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.2372158
+    position: {x: 24.73328, y: 1.3790398}
+    flipX: 0
+    aimAngle: 3.6771212
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.2700474
+    position: {x: 24.94329, y: 1.1787634}
+    flipX: 0
+    aimAngle: 5.8610554
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.3043299
+    position: {x: 25.138714, y: 0.9339571}
+    flipX: 0
+    aimAngle: 7.874485
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.3371592
+    position: {x: 25.303627, y: 0.6663017}
+    flipX: 0
+    aimAngle: 9.705206
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.3670437
+    position: {x: 25.433163, y: 0.3912487}
+    flipX: 0
+    aimAngle: 11.534792
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.400204
+    position: {x: 25.56025, y: 0.06079197}
+    flipX: 0
+    aimAngle: 13.23766
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.4343731
+    position: {x: 25.64951, y: -0.08500099}
+    flipX: 0
+    aimAngle: 13.252693
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.4680822
+    position: {x: 25.657497, y: -0.08500099}
+    flipX: 0
+    aimAngle: 11.145074
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.504129
+    position: {x: 25.657497, y: -0.085001945}
+    flipX: 0
+    aimAngle: 9.308763
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.5340593
+    position: {x: 25.657497, y: -0.08500099}
+    flipX: 0
+    aimAngle: 7.9165187
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.5685966
+    position: {x: 25.657497, y: -0.08500099}
+    flipX: 0
+    aimAngle: 6.3595085
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.6031308
+    position: {x: 25.657497, y: -0.08500004}
+    flipX: 0
+    aimAngle: 5.3001084
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.6354418
+    position: {x: 25.693584, y: -0.08500099}
+    flipX: 0
+    aimAngle: 4.554692
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.6705184
+    position: {x: 25.847034, y: -0.08500004}
+    flipX: 0
+    aimAngle: 3.8968039
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.7023818
+    position: {x: 26.073208, y: -0.08500004}
+    flipX: 0
+    aimAngle: 3.5063381
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.7374146
+    position: {x: 26.35347, y: -0.08500099}
+    flipX: 0
+    aimAngle: 3.1501632
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.7698581
+    position: {x: 26.613018, y: -0.08500099}
+    flipX: 0
+    aimAngle: 2.8901882
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.803069
+    position: {x: 26.878704, y: -0.08500099}
+    flipX: 0
+    aimAngle: 2.7008286
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.833537
+    position: {x: 27.122452, y: -0.08500099}
+    flipX: 0
+    aimAngle: 2.5489116
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.869735
+    position: {x: 27.41203, y: -0.08500099}
+    flipX: 0
+    aimAngle: 2.4170353
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.9038262
+    position: {x: 27.684761, y: -0.08500099}
+    flipX: 0
+    aimAngle: 2.3052728
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.9381995
+    position: {x: 27.95863, y: -0.08093548}
+    flipX: 0
+    aimAngle: 2.2388318
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 3.9679854
+    position: {x: 28.189991, y: -0.045288086}
+    flipX: 0
+    aimAngle: 1.8320025
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.000645
+    position: {x: 28.451271, y: -0.03717327}
+    flipX: 0
+    aimAngle: 1.6615605
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.036365
+    position: {x: 28.73703, y: -0.06537628}
+    flipX: 0
+    aimAngle: 1.922059
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.0682635
+    position: {x: 28.992218, y: -0.085030556}
+    flipX: 0
+    aimAngle: 2.1935015
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.103178
+    position: {x: 29.271534, y: -0.085009575}
+    flipX: 0
+    aimAngle: 2.1893594
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.1335297
+    position: {x: 29.514355, y: -0.08500385}
+    flipX: 0
+    aimAngle: 2.1753194
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.168321
+    position: {x: 29.792683, y: -0.0850029}
+    flipX: 0
+    aimAngle: 2.1555743
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.201089
+    position: {x: 30.054821, y: -0.0850029}
+    flipX: 0
+    aimAngle: 2.1308181
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.2373967
+    position: {x: 30.34528, y: -0.0850029}
+    flipX: 0
+    aimAngle: 2.1013184
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.2690296
+    position: {x: 30.598347, y: -0.0850029}
+    flipX: 0
+    aimAngle: 2.0873525
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.304638
+    position: {x: 30.821709, y: -0.085001945}
+    flipX: 0
+    aimAngle: 2.0479484
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.3377767
+    position: {x: 30.940815, y: -0.08435345}
+    flipX: 0
+    aimAngle: 1.985092
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.3689733
+    position: {x: 30.98122, y: -0.08427715}
+    flipX: 0
+    aimAngle: 1.8930134
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.403473
+    position: {x: 30.988472, y: -0.0854826}
+    flipX: 0
+    aimAngle: 1.836904
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.433543
+    position: {x: 30.988472, y: -0.085121155}
+    flipX: 0
+    aimAngle: 1.7811617
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.469805
+    position: {x: 30.988472, y: -0.08502674}
+    flipX: 0
+    aimAngle: 1.72218
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.50359
+    position: {x: 30.988472, y: -0.08500767}
+    flipX: 0
+    aimAngle: 1.6806675
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.537672
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.6485571
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.56781
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.6247953
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.602543
+    position: {x: 30.988468, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.6034441
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.635523
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5900415
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.670627
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5774037
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.70215
+    position: {x: 30.988476, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5701282
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.7382116
+    position: {x: 30.988476, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5627906
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.770252
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5577772
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.8007245
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5545055
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.8344913
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5515287
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.8697324
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5493308
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.9000087
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5477115
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.936453
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5464324
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 4.970684
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5454475
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.0046024
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5447847
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.0367246
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5443097
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.066851
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.543923
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.1024017
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5436009
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.1383147
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5433955
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.169285
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5432589
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.2012987
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5431621
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.2348475
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.543076
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.270139
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5430146
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.3008637
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5429741
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.3368664
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5429378
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.3683143
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.542917
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.405003
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5428964
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.435831
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.542885
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.470339
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5428741
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  - time: 5.4905167
+    position: {x: 30.988472, y: -0.0850029}
+    flipX: 0
+    aimAngle: 1.5428699
+    weapon: 0
+    hookOut: 0
+    hookHead: {x: 0, y: 0}
+  shots: []
