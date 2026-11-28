@@ -747,6 +747,14 @@ PrefabInstance:
       propertyPath: coyoteTime
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 2166384918618998190, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: m_Size.y
+      value: 1.6871554
+      objectReference: {fileID: 0}
+    - target: {fileID: 2166384918618998190, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.1935777
+      objectReference: {fileID: 0}
     - target: {fileID: 6981806046765236927, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
       propertyPath: m_Name
       value: Player
@@ -754,6 +762,30 @@ PrefabInstance:
     - target: {fileID: 6981806046765236927, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
       propertyPath: m_TagString
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 7604724832616593366, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.1764706
+      objectReference: {fileID: 0}
+    - target: {fileID: 7604724832616593366, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.1764706
+      objectReference: {fileID: 0}
+    - target: {fileID: 7604724832616593366, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.45000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 8512924744187542131, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -4854829337826818713, guid: e5168551dd7492d4ca90de9352e8ee82, type: 3}
+    - target: {fileID: 8512924744187542131, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8512924744187542131, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
+      propertyPath: m_Color.g
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
