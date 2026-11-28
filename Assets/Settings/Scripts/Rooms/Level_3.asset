@@ -15,6 +15,6 @@ MonoBehaviour:
   roomId: Level_3
   sceneName: Level_3
   roomLeft: {fileID: 11400000, guid: 23da7fe46445a1041bae3ae9573589fd, type: 2}
-  roomRight: {fileID: 0}
+  roomRight: {fileID: 11400000, guid: 4ba1b9f7d64ac8f49948e79fc925ae2a, type: 2}
   roomAbove: {fileID: 0}
-  roomBelow: {fileID: 0}
+  roomBelow: {fileID: 11400000, guid: 0c8c29d161d28ef42b3516e7c8afb507, type: 2}
