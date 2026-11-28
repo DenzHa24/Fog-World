@@ -6,6 +6,7 @@ namespace FogWorld.Weapons
     /// A weapon slot that holds a grappling hook instead of a gun. Create via Assets > Create > Fog World > Grappling Hook.
     /// PlayerWeapons hands this weapon to the player's GrapplingHook component instead of firing bullets,
     /// so the Ammo, Firing and Recoil settings inherited from WeaponData are not used.
+    /// Color (inherited) colors the launcher and UI; Hook Color colors the rope and the hook's head.
     /// </summary>
     [CreateAssetMenu(menuName = "Fog World/Grappling Hook", fileName = "NewGrapplingHook")]
     public class GrapplingHookData : WeaponData
@@ -45,7 +46,51 @@ namespace FogWorld.Weapons
         [Range(0f, 1f)] public float fogClearStrength = 0.35f;
 
         [Header("Hook Visuals")]
+        [Tooltip("Color of the rope and the hook's head (the head only when it's the plain square or Tint Hook Sprite is on). " +
+                 "Separate from Color, which is used for the launcher and UI.")]
+        public Color hookColor = new Color(0.85f, 0.75f, 0.55f, 1f);
         public float ropeWidth = 0.06f;
+        [Tooltip("The hook's art, drawn pointing right with its tip on the right edge. " +
+                 "Leave empty to use a plain square tinted with Hook Color.")]
+        public Sprite hookSprite;
+        [Tooltip("Tint the Hook Sprite with Hook Color. Off = draw the art in its own colors.")]
+        public bool tintHookSprite;
+        [Tooltip("Size of the hook's head in world units. With a Hook Sprite this is its length; " +
+                 "its height follows the art's proportions.")]
         public float headSize = 0.3f;
+
+        /// <summary>Color to draw the hook's head with: white for untinted art, otherwise Hook Color.</summary>
+        public Color HookTint => hookSprite == null || tintHookSprite ? hookColor : Color.white;
+
+        /// <summary>
+        /// Draws the hook's head on <paramref name="headRenderer"/> at <paramref name="tipPosition"/>, pointing along
+        /// <paramref name="direction"/>. Art is placed with its tip there and kept upright when pointing left;
+        /// without art, <paramref name="placeholder"/> is drawn as a centered square.
+        /// </summary>
+        public void ApplyHookVisual(SpriteRenderer headRenderer, Sprite placeholder, Vector2 tipPosition, Vector2 direction)
+        {
+            Transform headTransform = headRenderer.transform;
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            Quaternion rotation = Quaternion.Euler(0f, 0f, angle);
+            headTransform.rotation = rotation;
+            headRenderer.color = HookTint;
+
+            if (hookSprite == null)
+            {
+                headRenderer.sprite = placeholder;
+                headTransform.localScale = Vector3.one * headSize;
+                headTransform.position = tipPosition;
+                return;
+            }
+
+            headRenderer.sprite = hookSprite;
+            Bounds bounds = hookSprite.bounds;
+            float scale = bounds.size.x > 0.0001f ? headSize / bounds.size.x : 1f;
+            float flip = direction.x < 0f ? -1f : 1f; // Keep the art upright when the hook flies left.
+            headTransform.localScale = new Vector3(scale, scale * flip, 1f);
+            // Shift so the art's tip (right edge, vertical middle) lands on the tip position, whatever its pivot.
+            Vector3 tipOffset = new Vector3(bounds.max.x * scale, bounds.center.y * scale * flip, 0f);
+            headTransform.position = (Vector3)tipPosition - rotation * tipOffset;
+        }
     }
 }

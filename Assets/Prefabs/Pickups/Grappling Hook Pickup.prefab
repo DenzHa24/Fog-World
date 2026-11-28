@@ -362,6 +362,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.Weapons.WeaponPickup
   weapon: {fileID: 11400000, guid: 919aa6e45010144cda250826af5a991c, type: 2}
+  gunSprite: {fileID: 21300000, guid: fec1c570a740d3e429f63bc3704e78b7, type: 3}
+  gunRenderer: {fileID: 0}
+  placeholderCaptured: 0
+  placeholderSprite: {fileID: 0}
+  placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+  placeholderScale: {x: 1, y: 1, z: 1}
+  placeholderPosition: {x: 0, y: 0, z: 0}
   pickupMessage: 'GRAPPLING HOOK: HOLD fire to hook onto walls, ceilings and enemies.
 
     HOLD JUMP to reel in. Let go of fire to release.'

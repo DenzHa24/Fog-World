@@ -26,11 +26,26 @@ namespace FogWorld.UI
         const float KeySize = 28f;
         const float KeySpacing = 36f;
 
-        [Tooltip("Plain square sprite used for hearts, ammo pips, the reload bar and the prompt panel.")]
+        [Tooltip("Plain square sprite used for the reload bar and the prompt panel, and for hearts and ammo without their own sprites.")]
         public Sprite squareSprite;
-        public Color heartColor = new Color(0.9f, 0.2f, 0.25f);
-        [Tooltip("Color for missing hearts and spent ammo.")]
+        [Tooltip("Color for missing hearts and spent ammo when they use the square, or have no Empty sprite of their own.")]
         public Color emptyColor = new Color(0.2f, 0.2f, 0.22f, 0.8f);
+
+        [Header("Hearts")]
+        [Tooltip("Art for a full heart, drawn in its own colors. Empty = the square tinted with Heart Color.")]
+        public Sprite heartSprite;
+        [Tooltip("Art for a lost heart. Empty = the Heart Sprite greyed out with Empty Color.")]
+        public Sprite emptyHeartSprite;
+        [Tooltip("Color of full hearts when no Heart Sprite is set.")]
+        public Color heartColor = new Color(0.9f, 0.2f, 0.25f);
+
+        [Header("Ammo")]
+        [Tooltip("Art for a loaded round, drawn in its own colors. Empty = the square tinted with the weapon's Color.")]
+        public Sprite ammoSprite;
+        [Tooltip("Art for a spent round. Empty = the Ammo Sprite greyed out with Empty Color.")]
+        public Sprite emptyAmmoSprite;
+
+        [Header("Messages")]
         [Tooltip("Seconds a big center message stays on screen (real time, unaffected by slow-mo).")]
         public float messageDuration = 4f;
 
@@ -143,14 +158,33 @@ namespace FogWorld.UI
             while (hearts.Count < max)
             {
                 var heart = UIFactory.Image(heartRow, "Heart", squareSprite, heartColor, new Vector2(0f, 0.5f), new Vector2(hearts.Count * HeartSpacing, 0f), new Vector2(HeartSize, HeartSize));
+                heart.preserveAspect = true; // Heart art keeps its shape inside the slot.
                 hearts.Add(heart);
             }
 
             for (int i = 0; i < hearts.Count; i++)
             {
                 hearts[i].gameObject.SetActive(i < max);
-                hearts[i].color = i < player.Health.Current ? heartColor : emptyColor; // Filled vs. empty heart.
+                SetIcon(hearts[i], i < player.Health.Current, heartSprite, emptyHeartSprite, heartColor); // Filled vs. empty heart.
             }
+        }
+
+        /// <summary>
+        /// Styles a heart or ammo pip. With art: the full or empty sprite in its own colors, or the full sprite greyed
+        /// out with Empty Color when there's no empty art. Without art: the square tinted <paramref name="squareColor"/>
+        /// when full, Empty Color when not.
+        /// </summary>
+        void SetIcon(Image icon, bool full, Sprite fullArt, Sprite emptyArt, Color squareColor)
+        {
+            if (fullArt == null)
+            {
+                icon.sprite = squareSprite;
+                icon.color = full ? squareColor : emptyColor;
+                return;
+            }
+            bool hasEmptyArt = !full && emptyArt != null;
+            icon.sprite = hasEmptyArt ? emptyArt : fullArt;
+            icon.color = full || hasEmptyArt ? Color.white : emptyColor;
         }
 
         /// <summary>Recreates one pip per magazine round, but only if the equipped weapon changed.</summary>
@@ -169,7 +203,11 @@ namespace FogWorld.UI
             if (data == null || data is GrapplingHookData) return; // The hook has no ammo to show.
 
             for (int i = 0; i < data.magazineSize; i++)
-                ammoPips.Add(UIFactory.Image(ammoRow, "Pip", squareSprite, data.color, new Vector2(0f, 0.5f), new Vector2(i * AmmoPipSpacing, 0f), new Vector2(14f, 18f)));
+            {
+                var pip = UIFactory.Image(ammoRow, "Pip", squareSprite, data.color, new Vector2(0f, 0.5f), new Vector2(i * AmmoPipSpacing, 0f), new Vector2(14f, 18f));
+                pip.preserveAspect = true; // Ammo art keeps its shape inside the slot.
+                ammoPips.Add(pip);
+            }
         }
 
         /// <summary>One icon per key carried: the key colour's tinted layer, with its untinted detail on top.</summary>
@@ -200,9 +238,9 @@ namespace FogWorld.UI
             {
                 RebuildAmmoPips();
 
-                // Loaded rounds use the weapon's color, spent ones the empty color.
+                // Loaded rounds use the ammo art (or the weapon's color), spent ones the empty look.
                 for (int i = 0; i < ammoPips.Count; i++)
-                    ammoPips[i].color = i < current.Ammo ? current.data.color : emptyColor;
+                    SetIcon(ammoPips[i], i < current.Ammo, ammoSprite, emptyAmmoSprite, current.data.color);
 
                 bool needsReload = !current.IsFull;
                 reloadBar.enabled = needsReload;

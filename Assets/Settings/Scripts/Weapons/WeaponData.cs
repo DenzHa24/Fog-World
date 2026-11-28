@@ -128,17 +128,30 @@ namespace FogWorld.Weapons
         void OnValidate()
         {
             if (Application.isPlaying) return;
-            UnityEditor.EditorApplication.delayCall += () =>
-            {
-                if (Application.isPlaying) return;
-                foreach (var behaviour in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include))
-                    if (behaviour is IGunPreview preview) preview.RefreshGunPreview();
-                var prefabStage = UnityEditor.SceneManagement.PrefabStageUtility.GetCurrentPrefabStage();
-                if (prefabStage != null)
-                    foreach (var preview in prefabStage.prefabContentsRoot.GetComponentsInChildren<IGunPreview>(true))
-                        preview.RefreshGunPreview();
-                UnityEditor.SceneView.RepaintAll();
-            };
+            UnityEditor.EditorApplication.delayCall += RefreshAllGunPreviews;
+        }
+
+        // Also redraw after scripts reload and whenever a scene or prefab is opened, so previews never go stale.
+        [UnityEditor.InitializeOnLoadMethod]
+        static void RegisterGunPreviewRefresh()
+        {
+            UnityEditor.EditorApplication.delayCall += RefreshAllGunPreviews;
+            UnityEditor.SceneManagement.EditorSceneManager.sceneOpened +=
+                (scene, mode) => UnityEditor.EditorApplication.delayCall += RefreshAllGunPreviews;
+            UnityEditor.SceneManagement.PrefabStage.prefabStageOpened +=
+                stage => UnityEditor.EditorApplication.delayCall += RefreshAllGunPreviews;
+        }
+
+        static void RefreshAllGunPreviews()
+        {
+            if (Application.isPlaying || UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) return;
+            foreach (var behaviour in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include))
+                if (behaviour is IGunPreview preview) preview.RefreshGunPreview();
+            var prefabStage = UnityEditor.SceneManagement.PrefabStageUtility.GetCurrentPrefabStage();
+            if (prefabStage != null)
+                foreach (var preview in prefabStage.prefabContentsRoot.GetComponentsInChildren<IGunPreview>(true))
+                    preview.RefreshGunPreview();
+            UnityEditor.SceneView.RepaintAll();
         }
 #endif
     }
