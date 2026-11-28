@@ -152,6 +152,12 @@ MonoBehaviour:
   radius: 9
   affectedByDensity: 0
   syncLight2D: 1
+  angle: 360
+  strength: 1
+  blockedByWalls: 0
+  wallMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!114 &53581055
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -362,6 +368,12 @@ MonoBehaviour:
   radius: 9
   affectedByDensity: 0
   syncLight2D: 1
+  angle: 360
+  strength: 1
+  blockedByWalls: 0
+  wallMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!114 &182455742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4886,6 +4898,12 @@ MonoBehaviour:
   radius: 9
   affectedByDensity: 0
   syncLight2D: 1
+  angle: 360
+  strength: 1
+  blockedByWalls: 0
+  wallMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!114 &622224089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5179,6 +5197,12 @@ MonoBehaviour:
   radius: 9
   affectedByDensity: 0
   syncLight2D: 1
+  angle: 360
+  strength: 1
+  blockedByWalls: 0
+  wallMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!114 &1104870428
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5349,6 +5373,12 @@ MonoBehaviour:
   radius: 9
   affectedByDensity: 0
   syncLight2D: 1
+  angle: 360
+  strength: 1
+  blockedByWalls: 0
+  wallMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!114 &1475268700
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5519,6 +5549,12 @@ MonoBehaviour:
   radius: 9
   affectedByDensity: 0
   syncLight2D: 1
+  angle: 360
+  strength: 1
+  blockedByWalls: 0
+  wallMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!114 &1884729083
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5675,7 +5711,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomSceneRoot
   roomData: {fileID: 11400000, guid: e94457b07514cf147acae8f9e9ba07a9, type: 2}
-  detectedRoomSize: {x: 0, y: 0}
 --- !u!61 &1961170984
 BoxCollider2D:
   m_ObjectHideFlags: 0
