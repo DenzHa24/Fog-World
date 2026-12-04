@@ -26,7 +26,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2699687478195042847, guid: fefc16ccff646fbbe8d6f0e8bcf9bf70, type: 3}
       propertyPath: m_Name
-      value: Light Flyer
+      value: Flying Chaser
       objectReference: {fileID: 0}
     - target: {fileID: 7505623865116889475, guid: fefc16ccff646fbbe8d6f0e8bcf9bf70, type: 3}
       propertyPath: m_LocalScale.y
@@ -111,6 +111,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.World.Grappleable
   type: {fileID: 11400000, guid: f1cb8676613ae9685961fa885bb24f60, type: 2}
+  ownWeight: 0
 --- !u!50 &7564685289214000399
 Rigidbody2D:
   serializedVersion: 5
