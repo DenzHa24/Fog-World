@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 2333258079188466840}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.575, y: 0, z: 0}
+  m_LocalScale: {x: 1.1038961, y: 1.1038961, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3628467744287962515}
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 6
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: bdd08e62ca2c9167495c96b00f2b4b16, type: 3}
+  m_Sprite: {fileID: 1275589539659018210, guid: 8e426feaa81546a429060738ac551b66, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -174,8 +174,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: bdd08e62ca2c9167495c96b00f2b4b16, type: 3}
-  m_Color: {r: 0.95, g: 0.8, b: 0.2, a: 1}
+  m_Sprite: {fileID: 8211059303445424728, guid: e2509f3b0d8b8594ba22f2af6a10f184, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -440,6 +440,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.World.Grappleable
   type: {fileID: 11400000, guid: 188d7d1796cf6ee4b8cd6532f539e49f, type: 2}
+  ownWeight: 0
 --- !u!114 &7396296791818694258
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -486,6 +487,7 @@ MonoBehaviour:
     m_Bits: 448
   pivot: {fileID: 3628467744287962515}
   gunRenderer: {fileID: 3839077667611868288}
+  placeholderGunSprite: {fileID: 21300000, guid: bdd08e62ca2c9167495c96b00f2b4b16, type: 3}
   warningRenderer: {fileID: 4167729584115991813}
   muzzleDistance: 1.15
   tracerMaterial: {fileID: 2100000, guid: 2828a2cc5224ad4dc94ffcabd4f1ab95, type: 2}

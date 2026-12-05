@@ -245,6 +245,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.World.Grappleable
   type: {fileID: 11400000, guid: f4c2968efca5e5d478e3d8fc93feb1e8, type: 2}
+  ownWeight: 0
 --- !u!114 &1249960455055174394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -291,6 +292,7 @@ MonoBehaviour:
     m_Bits: 448
   pivot: {fileID: 3127254923873809797}
   gunRenderer: {fileID: 3793390414312441486}
+  placeholderGunSprite: {fileID: 21300000, guid: bdd08e62ca2c9167495c96b00f2b4b16, type: 3}
   warningRenderer: {fileID: 4107038698686328172}
   muzzleDistance: 0.95000005
   tracerMaterial: {fileID: 2100000, guid: 2828a2cc5224ad4dc94ffcabd4f1ab95, type: 2}
@@ -495,7 +497,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 8bb40aba04483c5d5bb952d3193c083f, type: 3}
+  m_Sprite: {fileID: -1407595435842125506, guid: 1742a0f86195a814784e2bbd21725f63, type: 3}
   m_Color: {r: 0.7, g: 0.9, b: 1, a: 0.85}
   m_FlipX: 0
   m_FlipY: 0

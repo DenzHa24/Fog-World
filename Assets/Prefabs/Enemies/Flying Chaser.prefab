@@ -12,25 +12,41 @@ PrefabInstance:
       propertyPath: maxHealth
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1486163788599267726, guid: fefc16ccff646fbbe8d6f0e8bcf9bf70, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 0.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486163788599267726, guid: fefc16ccff646fbbe8d6f0e8bcf9bf70, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 0.78
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525826743158256046, guid: fefc16ccff646fbbe8d6f0e8bcf9bf70, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 3377023493002305092, guid: 187dc1541d6a2d546adaf37ecd7ccbeb, type: 3}
     - target: {fileID: 1525826743158256046, guid: fefc16ccff646fbbe8d6f0e8bcf9bf70, type: 3}
       propertyPath: m_Color.b
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1525826743158256046, guid: fefc16ccff646fbbe8d6f0e8bcf9bf70, type: 3}
       propertyPath: m_Color.g
-      value: 0.6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1525826743158256046, guid: fefc16ccff646fbbe8d6f0e8bcf9bf70, type: 3}
       propertyPath: m_Color.r
-      value: 0.85
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2699687478195042847, guid: fefc16ccff646fbbe8d6f0e8bcf9bf70, type: 3}
       propertyPath: m_Name
       value: Flying Chaser
       objectReference: {fileID: 0}
     - target: {fileID: 7505623865116889475, guid: fefc16ccff646fbbe8d6f0e8bcf9bf70, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7505623865116889475, guid: fefc16ccff646fbbe8d6f0e8bcf9bf70, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.9
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 7505623865116889475, guid: fefc16ccff646fbbe8d6f0e8bcf9bf70, type: 3}
       propertyPath: m_LocalPosition.x
