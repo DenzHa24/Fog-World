@@ -41,7 +41,9 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 0f;
         AudioListener.pause = true;
         pauseMenuUI.SetActive(true);
+        controls.Player.Disable();
         isPaused = true;
+
     }
 
     public void ResumeGame()
@@ -49,6 +51,7 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 1f;
         AudioListener.pause = false;
         pauseMenuUI.SetActive(false);
+        controls.Player.Enable();
         isPaused = false;
     }
 }
