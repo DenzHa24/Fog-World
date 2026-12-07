@@ -2501,6 +2501,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pauseMenuUI: {fileID: 895414391}
+  mainMenuPanel: {fileID: 2114430632}
 --- !u!114 &1661331964
 MonoBehaviour:
   m_ObjectHideFlags: 0
