@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomNode
   roomId: Level_5
   sceneName: Level_5
-  roomLeft: {fileID: 11400000, guid: c014c6744e4d30d409a0e4cbc698d477, type: 2}
+  roomLeft: {fileID: 11400000, guid: 1425fcd46c4c705468cf301bdaaf24fa, type: 2}
   roomRight: {fileID: 0}
-  roomAbove: {fileID: 0}
+  roomAbove: {fileID: 11400000, guid: c014c6744e4d30d409a0e4cbc698d477, type: 2}
   roomBelow: {fileID: 0}

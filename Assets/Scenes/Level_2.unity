@@ -4596,7 +4596,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Test main
+  m_text: Level_2
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4630,7 +4630,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -4837,7 +4837,7 @@ Transform:
   m_GameObject: {fileID: 1164672751}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12.5, y: -6.25, z: 0}
+  m_LocalPosition: {x: -0.433, y: -0.204, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5302,7 +5302,7 @@ GameObject:
   - component: {fileID: 1961170984}
   - component: {fileID: 1961170983}
   m_Layer: 0
-  m_Name: Room 1 - Movement
+  m_Name: Room 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5347,14 +5347,10 @@ MonoBehaviour:
   - {fileID: 1013343620}
   openOnClear:
   - {fileID: 1479449492}
-  prompt: 'Move with WASD, ARROW KEYS, or LEFT STICK.
-
-    Jump with SPACE, W, or A (XBOX).
-
-    Hold jump to jump higher.'
+  prompt: Right Click To Shoot The Targets
   clearedPrompt: 
   clearedMessage: 
-  tutorialShadow: 1
+  tutorialShadow: 0
   shadowClip: {fileID: 11400000, guid: 4781ea41560c64eb4b172e679cc9f7dc, type: 2}
 --- !u!114 &1961170983
 MonoBehaviour:

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06e6b690c71d689e69333413db2ecb24, type: 3}
   m_Name: Yellow Key
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.World.KeyType
-  displayName: Red Key
+  displayName: Yellow Key
   color: {r: 0.97207993, g: 1, b: 0.08962262, a: 1}
   iconTint: {fileID: 0}
   iconDetail: {fileID: 0}
