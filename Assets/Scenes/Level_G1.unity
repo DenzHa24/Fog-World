@@ -234,7 +234,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &20872122
 SpriteRenderer:
@@ -341,7 +341,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &44994399
 SpriteRenderer:
@@ -575,7 +575,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &60542409
 SpriteRenderer:
@@ -682,7 +682,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &76631830
 SpriteRenderer:
@@ -789,7 +789,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &86209077
 SpriteRenderer:
@@ -896,7 +896,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &96132393
 SpriteRenderer:
@@ -1003,7 +1003,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &102994629
 SpriteRenderer:
@@ -1110,7 +1110,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &129669117
 SpriteRenderer:
@@ -1267,7 +1267,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &161737480
 SpriteRenderer:
@@ -1379,7 +1379,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &193524650
 SpriteRenderer:
@@ -1546,7 +1546,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &227964967
 SpriteRenderer:
@@ -1658,7 +1658,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &239096692
 SpriteRenderer:
@@ -1765,7 +1765,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &248449125
 SpriteRenderer:
@@ -1872,7 +1872,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &272074619
 SpriteRenderer:
@@ -1979,7 +1979,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &278184341
 SpriteRenderer:
@@ -2086,7 +2086,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &284482461
 SpriteRenderer:
@@ -2193,7 +2193,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &295465147
 SpriteRenderer:
@@ -2331,7 +2331,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &308381692
 SpriteRenderer:
@@ -2454,7 +2454,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomStreamManager
   startingRoomNode: {fileID: 0}
-  player: {fileID: 3451198167986106958}
+  player: {fileID: 0}
 --- !u!1 &378428725
 GameObject:
   m_ObjectHideFlags: 0
@@ -2500,7 +2500,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &378428728
 SpriteRenderer:
@@ -2607,7 +2607,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &379562557
 SpriteRenderer:
@@ -2714,7 +2714,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &384122838
 SpriteRenderer:
@@ -2821,7 +2821,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &389572990
 SpriteRenderer:
@@ -2992,7 +2992,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &403686105
 SpriteRenderer:
@@ -3376,7 +3376,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &418819458
 SpriteRenderer:
@@ -3483,7 +3483,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &447884712
 SpriteRenderer:
@@ -3590,7 +3590,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &462344829
 SpriteRenderer:
@@ -17989,7 +17989,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &490852202
 SpriteRenderer:
@@ -18096,7 +18096,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &494499712
 SpriteRenderer:
@@ -18203,7 +18203,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &507406532
 SpriteRenderer:
@@ -18265,11 +18265,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!212 &511088177 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 3687089154282597886, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-  m_PrefabInstance: {fileID: 3451198167986106957}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &514923549 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1210411574599891432, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
@@ -18320,7 +18315,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &531438519
 SpriteRenderer:
@@ -18427,7 +18422,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &534180102
 SpriteRenderer:
@@ -18602,75 +18597,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8454297348734767647, guid: 245910af64b0e335d86cdb01caccb0d2, type: 3}
   m_PrefabInstance: {fileID: 547143087}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &585051705
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 585051707}
-  - component: {fileID: 585051706}
-  m_Layer: 0
-  m_Name: Fog
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &585051706
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 585051705}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bb841a1fe8c30fdd49fc4758685a546b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FogWorld.Fog.FogOfWar
-  worldOrigin: {x: 0, y: 0}
-  chunkSize: {x: 16, y: 9}
-  loadMargin: 2
-  viewCamera: {fileID: 1099757212}
-  pixelSize: 0.5
-  ditherEdge: 2
-  fogColor: {r: 0.15730436, g: 0.15730436, b: 0.201, a: 1}
-  maxAlpha: 0.995
-  fogMaterial: {fileID: 2100000, guid: d0acecc0c23dc633388711b5ac2ee59a, type: 2}
-  sortingOrder: 100
-  noiseColor: {r: 0.601, g: 0.601, b: 0.601, a: 1}
-  noiseStrength: 0.5
-  noiseScale: 0.15
-  noiseSteps: 4
-  noiseDrift: {x: 0.4, y: 0.15}
-  noiseFrameRate: 6
-  defaultWeight: 1
-  player: {fileID: 3451198167986106958}
-  playerClearRadius: 3.5
-  revealFadeTime: 1.5
-  revealEdge: 5
-  regrow: 1
-  regrowDelay: 4
-  regrowTime: 15
-  regrowTickRate: 10
---- !u!4 &585051707
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 585051705}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &585457851
 GameObject:
   m_ObjectHideFlags: 0
@@ -18716,7 +18642,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &585457854
 SpriteRenderer:
@@ -18823,7 +18749,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &614830115
 SpriteRenderer:
@@ -18885,114 +18811,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &619790233
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 619790235}
-  - component: {fileID: 619790234}
-  m_Layer: 0
-  m_Name: Global Light 2D
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &619790234
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 619790233}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
-  m_ComponentVersion: 4
-  m_LightType: 4
-  m_BlendStyleIndex: 0
-  m_Light2DProvider:
-    rid: -2
-  m_SelectionSources:
-    rid: 6208959123953287382
-  m_FalloffIntensity: 0.5
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1
-  m_LightVolumeIntensity: 1
-  m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000i
-  m_LightCookieSprite: {fileID: 0}
-  m_DeprecatedPointLightCookieSprite: {fileID: 0}
-  m_LightOrder: 0
-  m_AlphaBlendOnOverlap: 0
-  m_OverlapOperation: 0
-  m_NormalMapDistance: 3
-  m_NormalMapQuality: 2
-  m_UseNormalMap: 0
-  m_ShadowsEnabled: 1
-  m_ShadowIntensity: 0.75
-  m_ShadowSoftness: 0.3
-  m_ShadowSoftnessFalloffIntensity: 0.5
-  m_ShadowVolumeIntensityEnabled: 0
-  m_ShadowVolumeIntensity: 0.75
-  m_RenderingLayersMask:
-    serializedVersion: 0
-    m_Bits: 1
-  m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
-  m_PointLightInnerAngle: 360
-  m_PointLightOuterAngle: 360
-  m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 1
-  m_ShapeLightParametricSides: 5
-  m_ShapeLightParametricAngleOffset: 0
-  m_ShapeLightParametricRadius: 1
-  m_ShapeLightFalloffSize: 0.5
-  m_ShapeLightFalloffOffset: {x: 0, y: 0}
-  m_ShapePath:
-  - {x: -0.5, y: -0.5, z: 0}
-  - {x: 0.5, y: -0.5, z: 0}
-  - {x: 0.5, y: 0.5, z: 0}
-  - {x: -0.5, y: 0.5, z: 0}
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
-    - rid: 6208959123953287382
-      type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
-      data:
-        m_SelectedHashCode: 4
-        m_SelectedSource:
-          rid: -2
-        m_Provider2DCache:
-          rid: 6208959258887192709
-    - rid: 6208959258887192709
-      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
-      data:
-        m_Cache: []
---- !u!4 &619790235
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 619790233}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &637758287
 GameObject:
   m_ObjectHideFlags: 0
@@ -19167,7 +18985,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &654945696
 SpriteRenderer:
@@ -19274,7 +19092,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &672168406
 SpriteRenderer:
@@ -19381,7 +19199,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &672962378
 SpriteRenderer:
@@ -19527,6 +19345,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.12
       objectReference: {fileID: 0}
+    - target: {fileID: 5650777030954083701, guid: ae548aecaf92ee943a9aa38ea2023168, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19609,7 +19431,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &699514442
 SpriteRenderer:
@@ -19716,7 +19538,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &705317524
 SpriteRenderer:
@@ -19778,11 +19600,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &714419641 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6981806046765236927, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-  m_PrefabInstance: {fileID: 3451198167986106957}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &738884558
 GameObject:
   m_ObjectHideFlags: 0
@@ -19828,7 +19645,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &738884561
 SpriteRenderer:
@@ -19935,7 +19752,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &765325763
 SpriteRenderer:
@@ -20042,7 +19859,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &772143514
 SpriteRenderer:
@@ -20149,7 +19966,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &772697532
 SpriteRenderer:
@@ -20256,7 +20073,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &782094648
 SpriteRenderer:
@@ -20363,7 +20180,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &786482631
 SpriteRenderer:
@@ -20470,7 +20287,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &800021641
 SpriteRenderer:
@@ -20577,7 +20394,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &801442327
 SpriteRenderer:
@@ -20781,7 +20598,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &821122187
 SpriteRenderer:
@@ -20888,7 +20705,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &831259941
 SpriteRenderer:
@@ -20995,7 +20812,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &837765904
 SpriteRenderer:
@@ -21086,8 +20903,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c718be636cd4eac779ced29ddab817f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.Tutorial.ShadowDirector
-  player: {fileID: 3451198167986106958}
-  playerBody: {fileID: 511088177}
+  player: {fileID: 0}
+  playerBody: {fileID: 0}
   nearDistance: 6
   shadowSettings:
     material: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
@@ -21167,7 +20984,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &855867734
 SpriteRenderer:
@@ -21274,7 +21091,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &868046807
 SpriteRenderer:
@@ -21381,7 +21198,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &942635835
 SpriteRenderer:
@@ -21488,7 +21305,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &971315435
 SpriteRenderer:
@@ -21631,7 +21448,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &1082712435
 SpriteRenderer:
@@ -21693,159 +21510,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &1099757210
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1099757213}
-  - component: {fileID: 1099757212}
-  - component: {fileID: 1099757211}
-  - component: {fileID: 1099757214}
-  - component: {fileID: 1099757215}
-  m_Layer: 0
-  m_Name: Main Camera
-  m_TagString: MainCamera
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!81 &1099757211
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1099757210}
-  m_Enabled: 1
---- !u!20 &1099757212
-Camera:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1099757210}
-  m_Enabled: 1
-  serializedVersion: 2
-  m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.16, g: 0.17, b: 0.2, a: 1}
-  m_projectionMatrixMode: 1
-  m_GateFitMode: 2
-  m_FOVAxisMode: 0
-  m_Iso: 200
-  m_ShutterSpeed: 0.005
-  m_Aperture: 16
-  m_FocusDistance: 10
-  m_FocalLength: 50
-  m_BladeCount: 5
-  m_Curvature: {x: 2, y: 11}
-  m_BarrelClipping: 0.25
-  m_Anamorphism: 0
-  m_SensorSize: {x: 36, y: 24}
-  m_LensShift: {x: 0, y: 0}
-  m_NormalizedViewPortRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  near clip plane: 0.3
-  far clip plane: 1000
-  field of view: 60
-  orthographic: 1
-  orthographic size: 9
-  m_Depth: -1
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingPath: -1
-  m_TargetTexture: {fileID: 0}
-  m_TargetDisplay: 0
-  m_TargetEye: 3
-  m_HDR: 1
-  m_AllowMSAA: 1
-  m_AllowDynamicResolution: 0
-  m_ForceIntoRT: 0
-  m_OcclusionCulling: 1
-  m_StereoConvergence: 10
-  m_StereoSeparation: 0.022
---- !u!4 &1099757213
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1099757210}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16, y: 9, z: -10}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1099757214
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1099757210}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 10520ac05d75514b496857d6e070dd75, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FogWorld.World.RoomCamera
-  target: {fileID: 0}
-  smoothTime: 0.2
-  offset: {x: 0, y: 1}
---- !u!114 &1099757215
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1099757210}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
-  m_RenderShadows: 1
-  m_RequiresDepthTextureOption: 2
-  m_RequiresOpaqueTextureOption: 2
-  m_CameraType: 0
-  m_Cameras: []
-  m_RendererIndex: -1
-  m_VolumeLayerMask:
-    serializedVersion: 2
-    m_Bits: 1
-  m_VolumeTrigger: {fileID: 0}
-  m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
-  m_Antialiasing: 0
-  m_AntialiasingQuality: 2
-  m_StopNaN: 0
-  m_Dithering: 0
-  m_ClearDepth: 1
-  m_AllowXRRendering: 1
-  m_AllowHDROutput: 1
-  m_UseScreenCoordOverride: 0
-  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
-  m_RequiresDepthTexture: 0
-  m_RequiresColorTexture: 0
-  m_TaaSettings:
-    m_Quality: 3
-    m_FrameInfluence: 0.1
-    m_JitterScale: 1
-    m_MipBias: 0
-    m_VarianceClampScale: 0.9
-    m_ContrastAdaptiveSharpening: 0
-  m_Version: 2
 --- !u!1 &1140090703
 GameObject:
   m_ObjectHideFlags: 0
@@ -21891,7 +21555,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &1140090706
 SpriteRenderer:
@@ -21998,7 +21662,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1170564187
 SpriteRenderer:
@@ -22105,7 +21769,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &1170860631
 SpriteRenderer:
@@ -22212,7 +21876,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1179010946
 SpriteRenderer:
@@ -22319,7 +21983,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1198950252
 SpriteRenderer:
@@ -22426,7 +22090,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &1203140003
 SpriteRenderer:
@@ -22533,7 +22197,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &1214728606
 SpriteRenderer:
@@ -22640,7 +22304,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &1315952252
 SpriteRenderer:
@@ -22747,7 +22411,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &1330953729
 SpriteRenderer:
@@ -22885,7 +22549,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1443174377
 SpriteRenderer:
@@ -23089,7 +22753,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &1496943829
 SpriteRenderer:
@@ -23196,7 +22860,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &1516308144
 SpriteRenderer:
@@ -23303,7 +22967,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1519582588
 SpriteRenderer:
@@ -23410,7 +23074,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &1533046972
 SpriteRenderer:
@@ -23517,7 +23181,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &1537645494
 SpriteRenderer:
@@ -23624,7 +23288,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1553942113
 SpriteRenderer:
@@ -23731,7 +23395,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1562158569
 SpriteRenderer:
@@ -23838,7 +23502,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &1571401940
 SpriteRenderer:
@@ -23964,6 +23628,10 @@ PrefabInstance:
       propertyPath: m_Color.g
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6971775965807216675, guid: 84da951a9d96cf44cae3d6937927273c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8469249712158644071, guid: 84da951a9d96cf44cae3d6937927273c, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.1764706
@@ -24053,26 +23721,30 @@ PrefabInstance:
     - target: {fileID: 6971775965807216675, guid: 84da951a9d96cf44cae3d6937927273c, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: bdd08e62ca2c9167495c96b00f2b4b16, type: 3}
+      objectReference: {fileID: 1275589539659018210, guid: 8e426feaa81546a429060738ac551b66, type: 3}
     - target: {fileID: 6971775965807216675, guid: 84da951a9d96cf44cae3d6937927273c, type: 3}
       propertyPath: m_Color.b
-      value: 0.2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6971775965807216675, guid: 84da951a9d96cf44cae3d6937927273c, type: 3}
       propertyPath: m_Color.g
-      value: 0.45
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6971775965807216675, guid: 84da951a9d96cf44cae3d6937927273c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8469249712158644071, guid: 84da951a9d96cf44cae3d6937927273c, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.85
+      value: 1.1038961
       objectReference: {fileID: 0}
     - target: {fileID: 8469249712158644071, guid: 84da951a9d96cf44cae3d6937927273c, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.24
+      value: 1.1038961
       objectReference: {fileID: 0}
     - target: {fileID: 8469249712158644071, guid: 84da951a9d96cf44cae3d6937927273c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.57500005
+      value: 0.575
       objectReference: {fileID: 0}
     - target: {fileID: 9155977364799620999, guid: 84da951a9d96cf44cae3d6937927273c, type: 3}
       propertyPath: range
@@ -24136,7 +23808,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &1597305489
 SpriteRenderer:
@@ -24243,7 +23915,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &1603295512
 SpriteRenderer:
@@ -24350,7 +24022,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.1
 --- !u!212 &1610186017
 SpriteRenderer:
@@ -24457,7 +24129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &1611486134
 SpriteRenderer:
@@ -24564,7 +24236,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1624070455
 SpriteRenderer:
@@ -24671,7 +24343,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1650209342
 SpriteRenderer:
@@ -24828,7 +24500,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &1663030413
 SpriteRenderer:
@@ -24935,7 +24607,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1695396809
 SpriteRenderer:
@@ -25107,7 +24779,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1791071933
 SpriteRenderer:
@@ -25343,7 +25015,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1828249832
 SpriteRenderer:
@@ -25450,7 +25122,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1833269510
 SpriteRenderer:
@@ -25557,7 +25229,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &1849240497
 SpriteRenderer:
@@ -25664,7 +25336,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1882643123
 SpriteRenderer:
@@ -25771,7 +25443,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &1902099671
 SpriteRenderer:
@@ -26005,7 +25677,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &1919753317
 SpriteRenderer:
@@ -26112,7 +25784,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &1936270584
 SpriteRenderer:
@@ -26219,7 +25891,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1939371685
 SpriteRenderer:
@@ -26326,7 +25998,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &1949566913
 SpriteRenderer:
@@ -26433,7 +26105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &1971098097
 SpriteRenderer:
@@ -26540,7 +26212,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &1971782733
 SpriteRenderer:
@@ -26647,7 +26319,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.775
 --- !u!212 &1991424147
 SpriteRenderer:
@@ -26846,7 +26518,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 1
 --- !u!212 &2025918629
 SpriteRenderer:
@@ -27000,7 +26672,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.55
 --- !u!212 &2084062956
 SpriteRenderer:
@@ -27167,7 +26839,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5251ed492fe16c4e9c6ece138f4a74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  mainCamera: {fileID: 1099757212}
+  mainCamera: {fileID: 0}
   parallaxFactor: 0.325
 --- !u!212 &2128904290
 SpriteRenderer:
@@ -27260,166 +26932,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 390477673}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &3451198167986106957
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1101572374687623035, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: startingWeapons.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1101572374687623035, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: 'startingWeapons.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 37742664f4e492805b1a6f51ad5d48d1, type: 2}
-    - target: {fileID: 1361400972608587513, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 3.36
-      objectReference: {fileID: 0}
-    - target: {fileID: 1361400972608587513, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 14.01
-      objectReference: {fileID: 0}
-    - target: {fileID: 1361400972608587513, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1361400972608587513, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1361400972608587513, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1361400972608587513, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1361400972608587513, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1361400972608587513, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1361400972608587513, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1361400972608587513, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1796060019971077204, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: coyoteTime
-      value: 0.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3177793661301121685, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: flashTime
-      value: 0.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 3177793661301121685, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: flashColor.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3177793661301121685, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: flashColor.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3177793661301121685, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: flashColor.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6981806046765236927, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_Name
-      value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 7604724832616593366, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.1764706
-      objectReference: {fileID: 0}
-    - target: {fileID: 7604724832616593366, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.1764706
-      objectReference: {fileID: 0}
-    - target: {fileID: 7604724832616593366, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.45000002
-      objectReference: {fileID: 0}
-    - target: {fileID: 8512924744187542131, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -4854829337826818713, guid: e5168551dd7492d4ca90de9352e8ee82, type: 3}
-    - target: {fileID: 8512924744187542131, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_Color.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8512924744187542131, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      propertyPath: m_Color.g
-      value: 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6981806046765236927, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3451198167986106967}
-    - targetCorrespondingSourceObject: {fileID: 6981806046765236927, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3451198167986106968}
-  m_SourcePrefab: {fileID: 100100000, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
---- !u!4 &3451198167986106958 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1361400972608587513, guid: f0c9e604f0b3467ceb30525056cdb10f, type: 3}
-  m_PrefabInstance: {fileID: 3451198167986106957}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &3451198167986106967
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 714419641}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 98c558e43058b1254960c8794a7077f7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FogWorld.Tutorial.ShadowRecorder
-  recordMode: 0
-  sampleRate: 30
-  exitTail: 1.5
-  restartKey: 22
-  resetRoomKey: 32
-  body: {fileID: 511088177}
---- !u!114 &3451198167986106968
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 714419641}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 98bb3a8f313be3ecb804145d94004458, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FogWorld.Weapons.GrapplingHook
-  playerWeight: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1099757213}
-  - {fileID: 619790235}
   - {fileID: 978713108}
-  - {fileID: 585051707}
-  - {fileID: 3451198167986106957}
   - {fileID: 340401488}
   - {fileID: 637758292}
   - {fileID: 54973287}
