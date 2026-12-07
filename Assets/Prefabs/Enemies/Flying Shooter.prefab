@@ -258,11 +258,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7505623865116889475, guid: fefc16ccff646fbbe8d6f0e8bcf9bf70, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.8
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7505623865116889475, guid: fefc16ccff646fbbe8d6f0e8bcf9bf70, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.8
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7505623865116889475, guid: fefc16ccff646fbbe8d6f0e8bcf9bf70, type: 3}
       propertyPath: m_LocalPosition.x
@@ -511,6 +511,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.Enemies.EnemyGun
   weapon: {fileID: 11400000, guid: cad6dfe8201905b8c9953ce8c1291e35, type: 2}
+  showGun: 0
   damage: 1
   range: 12
   telegraphTime: 0.35
