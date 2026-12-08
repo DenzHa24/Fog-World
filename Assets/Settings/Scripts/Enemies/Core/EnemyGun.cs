@@ -23,6 +23,9 @@ namespace FogWorld.Enemies
 
         [Tooltip("Any gun the player can carry.")]
         public WeaponData weapon;
+        [Tooltip("Draw the gun sprite. Off = the gun still aims and fires, it just isn't drawn " +
+                 "(for enemies whose art already includes their weapon).")]
+        public bool showGun = true;
         [Tooltip("Damage per bullet. 0 = the bullet's own damage.")]
         [Min(0)] public int damage = 1;
         [Tooltip("Only shoots at targets within this distance.")]
@@ -100,6 +103,7 @@ namespace FogWorld.Enemies
             // Remember the plain sprite before it's ever swapped for art.
             if (placeholderGunSprite == null && (weapon == null || gunRenderer.sprite != weapon.gunSprite))
                 placeholderGunSprite = gunRenderer.sprite;
+            gunRenderer.enabled = weapon != null && showGun;
             if (weapon == null) return;
             gunRenderer.color = weapon.GunTint;
             weapon.ApplyGunVisual(gunRenderer, placeholderGunSprite, GunHoldOffset);
@@ -290,7 +294,7 @@ namespace FogWorld.Enemies
                     (AimDirection.x < 0f ? -1f : 1f) / Mathf.Max(0.001f, Mathf.Abs(parentScale.y)), 1f);
             }
             if (gunRenderer == null) return;
-            gunRenderer.enabled = weapon != null;
+            gunRenderer.enabled = weapon != null && showGun;
             if (weapon == null) return;
             weapon.ApplyGunVisual(gunRenderer, placeholderGunSprite, GunHoldOffset);
         }

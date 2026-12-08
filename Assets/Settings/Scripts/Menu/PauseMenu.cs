@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class PauseMenu : MonoBehaviour
 {
     public GameObject pauseMenuUI;
+    public GameObject mainMenuPanel;
 
     public static bool isPaused = false;
 
@@ -30,10 +31,15 @@ public class PauseMenu : MonoBehaviour
     private void OnPausePressed(InputAction.CallbackContext context)
     {
         Debug.Log("Pause pressed!");
-        if (isPaused)
-            ResumeGame();
-        else
+
+        if (isPaused){
+            if (mainMenuPanel.activeSelf){
+                ResumeGame();
+            }
+        }
+        else{
             PauseGame();
+        }
     }
     
     public void PauseGame()

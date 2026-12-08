@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: effb959cc58440644bceb90245118269, type: 3}
+  m_Name: Level_Key_Hall
+  m_EditorClassIdentifier: Assembly-CSharp::RoomNode
+  sceneName: Level_Key_Hall
+  roomLeft: {fileID: 11400000, guid: 5dc74ef61f7ad9d44bc2baf7ad9e2c51, type: 2}
+  roomRight: {fileID: 11400000, guid: 193af2a9d91da034c9f53f106c64b562, type: 2}
+  roomAbove: {fileID: 0}
+  roomBelow: {fileID: 0}
