@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.World.KeyType
   displayName: Yellow Key
   color: {r: 0.97207993, g: 1, b: 0.08962262, a: 1}
-  iconTint: {fileID: 0}
-  iconDetail: {fileID: 0}
+  iconTint: {fileID: 21300000, guid: 75b6f3b74147067dfb2f37a4d6adbd50, type: 3}
+  iconDetail: {fileID: 21300000, guid: ffce33effbe751a1496054f35d7c1571, type: 3}

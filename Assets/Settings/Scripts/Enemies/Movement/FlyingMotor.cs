@@ -76,11 +76,12 @@ namespace FogWorld.Enemies
         public void Hover(float dt) => Body.linearVelocity = Vector2.MoveTowards(Body.linearVelocity, Vector2.zero, acceleration * dt);
 
         /// <summary>Flies straight away from a point (no pathfinding), e.g. to keep distance.</summary>
-        public void FleeFrom(Vector2 point, float dt)
+        /// <param name="speedScale">Fraction of Speed to flee at (1 = full speed).</param>
+        public void FleeFrom(Vector2 point, float dt, float speedScale = 1f)
         {
             Vector2 away = Body.position - point;
             if (away.sqrMagnitude < 0.0001f) away = Vector2.up;
-            Vector2 desired = away.normalized * speed;
+            Vector2 desired = away.normalized * speed * speedScale;
             // Slide along walls rather than pushing into them.
             if (!ClearLine(Body.position, Body.position + away.normalized * 1f)) desired = Vector2.Perpendicular(desired);
             Body.linearVelocity = Vector2.MoveTowards(Body.linearVelocity, desired, acceleration * dt);

@@ -19,8 +19,9 @@ namespace FogWorld.UI
     {
         // --- Layout (pixels). Everything in the top-left block is offset from the screen's top-left corner. ---
         const float LeftMargin = 24f;
-        const float HeartSpacing = 36f;
-        const float HeartSize = 28f;
+        const float HeartSpacing = 56f;
+        const float HeartSize = 48f;
+        const float HeartRowHeight = 52f;
         const float AmmoPipSpacing = 20f;
         // Keys stack downward from the top-right corner, clear of the centered prompt panel.
         const float KeySize = 28f;
@@ -121,16 +122,17 @@ namespace FogWorld.UI
             // --- Top-left: hearts, weapon name, ammo, reload bar, reload hint (stacked downward). ---
             // Negative Y moves down, because the anchor is the top edge.
             Vector2 topLeft = new Vector2(0f, 1f);
-            heartRow = UIFactory.Rect(transform, "Hearts", topLeft, new Vector2(LeftMargin, -24f), new Vector2(400f, 32f));
-            weaponName = UIFactory.Text(transform, "Weapon Name", "", 22, TextAnchor.MiddleLeft, topLeft, new Vector2(LeftMargin, -66f), new Vector2(400f, 28f));
-            ammoRow = UIFactory.Rect(transform, "Ammo", topLeft, new Vector2(LeftMargin, -100f), new Vector2(400f, 18f));
+            heartRow = UIFactory.Rect(transform, "Hearts", topLeft, new Vector2(LeftMargin, -24f), new Vector2(400f, HeartRowHeight));
+            float belowHearts = -24f - HeartRowHeight; // Everything under the hearts is placed from their bottom edge.
+            weaponName = UIFactory.Text(transform, "Weapon Name", "", 22, TextAnchor.MiddleLeft, topLeft, new Vector2(LeftMargin, belowHearts - 10f), new Vector2(400f, 28f));
+            ammoRow = UIFactory.Rect(transform, "Ammo", topLeft, new Vector2(LeftMargin, belowHearts - 44f), new Vector2(400f, 18f));
 
             // A "Filled" image draws only fillAmount (0..1) of itself, which makes a progress bar for free.
-            reloadBar = UIFactory.Image(transform, "Reload Bar", squareSprite, Color.white, topLeft, new Vector2(LeftMargin, -124f), new Vector2(120f, 6f));
+            reloadBar = UIFactory.Image(transform, "Reload Bar", squareSprite, Color.white, topLeft, new Vector2(LeftMargin, belowHearts - 68f), new Vector2(120f, 6f));
             reloadBar.type = Image.Type.Filled;
             reloadBar.fillMethod = Image.FillMethod.Horizontal;
 
-            reloadHint = UIFactory.Text(transform, "Reload Hint", "", 16, TextAnchor.MiddleLeft, topLeft, new Vector2(LeftMargin, -140f), new Vector2(400f, 22f));
+            reloadHint = UIFactory.Text(transform, "Reload Hint", "", 16, TextAnchor.MiddleLeft, topLeft, new Vector2(LeftMargin, belowHearts - 84f), new Vector2(400f, 22f));
 
             // --- Top-right: keys carried. ---
             Vector2 topRight = new Vector2(1f, 1f);

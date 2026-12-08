@@ -1171,7 +1171,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.UI.HUD
   squareSprite: {fileID: 21300000, guid: bdd08e62ca2c9167495c96b00f2b4b16, type: 3}
   emptyColor: {r: 0.2, g: 0.2, b: 0.22, a: 0.8}
-  heartSprite: {fileID: 0}
+  heartSprite: {fileID: 4606908045521496030, guid: cbf61d16e9d24014385588a4bea3b378, type: 3}
   emptyHeartSprite: {fileID: 0}
   heartColor: {r: 0.9, g: 0.2, b: 0.25, a: 1}
   ammoSprite: {fileID: 0}
