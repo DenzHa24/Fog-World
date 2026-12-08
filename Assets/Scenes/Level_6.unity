@@ -5425,11 +5425,7 @@ MonoBehaviour:
   fogWeight: 1
   enemies: []
   openOnClear: []
-  prompt: 'Move with WASD, ARROW KEYS, or LEFT STICK.
-
-    Jump with SPACE, W, or A (XBOX).
-
-    Hold jump to jump higher.'
+  prompt: 
   clearedPrompt: 
   clearedMessage: 
   tutorialShadow: 0

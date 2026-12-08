@@ -3835,43 +3835,43 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5112516518178979850, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.b
-      value: 0
+      value: 0.83137256
       objectReference: {fileID: 0}
     - target: {fileID: 5112516518178979850, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.g
-      value: 0.42745098
+      value: 0.7372549
       objectReference: {fileID: 0}
     - target: {fileID: 5112516518178979850, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.r
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5160980809019940561, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: key
       value: 
-      objectReference: {fileID: 11400000, guid: aaf2a41f0287aed448edcbafe1909232, type: 2}
+      objectReference: {fileID: 11400000, guid: a85dedd8734c6f34e949d211bf90b17a, type: 2}
     - target: {fileID: 7869487109883019885, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.b
-      value: 0
+      value: 0.83137256
       objectReference: {fileID: 0}
     - target: {fileID: 7869487109883019885, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.g
-      value: 0.42745098
+      value: 0.7372549
       objectReference: {fileID: 0}
     - target: {fileID: 7869487109883019885, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8187246220784693162, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
-      propertyPath: m_Color.b
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8187246220784693162, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
+      propertyPath: m_Color.b
+      value: 0.83137256
+      objectReference: {fileID: 0}
+    - target: {fileID: 8187246220784693162, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.g
-      value: 0.42745098
+      value: 0.7372549
       objectReference: {fileID: 0}
     - target: {fileID: 8187246220784693162, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.r
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4480,47 +4480,47 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1822152361338500667, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5112516518178979850, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.b
-      value: 0.83137256
+      value: 0.08962262
       objectReference: {fileID: 0}
     - target: {fileID: 5112516518178979850, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.g
-      value: 0.7372549
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5112516518178979850, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.r
-      value: 0
+      value: 0.97207993
       objectReference: {fileID: 0}
     - target: {fileID: 5160980809019940561, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: key
       value: 
-      objectReference: {fileID: 11400000, guid: a85dedd8734c6f34e949d211bf90b17a, type: 2}
+      objectReference: {fileID: 11400000, guid: 3c4c8c97463be20469f77cfdb90f40c2, type: 2}
     - target: {fileID: 7869487109883019885, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.b
-      value: 0.83137256
+      value: 0.08962262
       objectReference: {fileID: 0}
     - target: {fileID: 7869487109883019885, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.g
-      value: 0.7372549
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7869487109883019885, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.r
-      value: 0
+      value: 0.97207993
       objectReference: {fileID: 0}
     - target: {fileID: 8187246220784693162, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.b
-      value: 0.83137256
+      value: 0.08962262
       objectReference: {fileID: 0}
     - target: {fileID: 8187246220784693162, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.g
-      value: 0.7372549
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8187246220784693162, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.r
-      value: 0
+      value: 0.97207993
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4929,7 +4929,7 @@ MonoBehaviour:
   fogWeight: 1
   enemies: []
   openOnClear: []
-  prompt: 
+  prompt: 'Find The 3 Keys '
   clearedPrompt: 
   clearedMessage: 
   tutorialShadow: 0
