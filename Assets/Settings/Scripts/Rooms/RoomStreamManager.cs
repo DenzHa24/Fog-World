@@ -67,15 +67,13 @@ public class RoomStreamManager : MonoBehaviour
 
     private void LoadInitialRooms()
     {
-        RoomNode start = startingRoomNode;
+        // Room scenes already open when play starts (the editor opens every level with the main scene, or a level
+        // was played on its own) count as loaded, so they aren't loaded a second time.
+        foreach (RoomSceneRoot root in FindObjectsByType<RoomSceneRoot>(FindObjectsSortMode.None))
+            if (root.roomData != null) loadedRooms.Add(root.roomData);
 
-        // A room scene was played on its own (see RoomStandalonePlay): start from it. It's already open,
-        // so mark it loaded instead of loading a second copy.
-        if (RoomStandalonePlay.StartRoom != null)
-        {
-            start = RoomStandalonePlay.StartRoom;
-            loadedRooms.Add(start);
-        }
+        // A room scene was played on its own (see RoomStandalonePlay): start from it.
+        RoomNode start = RoomStandalonePlay.StartRoom != null ? RoomStandalonePlay.StartRoom : startingRoomNode;
 
         if (start == null)
             return;
@@ -107,29 +105,7 @@ public class RoomStreamManager : MonoBehaviour
     if (centerRoom == null)
         return;
 
-    HashSet<RoomNode> wantedRooms = new();
-
-    Queue<(RoomNode room, int depth)> queue = new();
-    queue.Enqueue((centerRoom, 0));
-
-    while (queue.Count > 0)
-    {
-        var (room, depth) = queue.Dequeue();
-
-        if (room == null || wantedRooms.Contains(room))
-            continue;
-
-        wantedRooms.Add(room);
-
-        // Stop expanding after distance 2
-        if (depth >= 2)
-            continue;
-
-        queue.Enqueue((room.roomLeft, depth + 1));
-        queue.Enqueue((room.roomRight, depth + 1));
-        queue.Enqueue((room.roomAbove, depth + 1));
-        queue.Enqueue((room.roomBelow, depth + 1));
-    }
+    HashSet<RoomNode> wantedRooms = RoomsNear(centerRoom, 2);
 
     // Load anything missing
     foreach (RoomNode room in wantedRooms)
@@ -146,6 +122,35 @@ public class RoomStreamManager : MonoBehaviour
 
     foreach (RoomNode room in toUnload)
         UnloadRoom(room);
+}
+
+    /// <summary>The center room and every room within <paramref name="steps"/> links of it (left/right/above/below).</summary>
+    public static HashSet<RoomNode> RoomsNear(RoomNode center, int steps)
+{
+    HashSet<RoomNode> found = new();
+
+    Queue<(RoomNode room, int depth)> queue = new();
+    queue.Enqueue((center, 0));
+
+    while (queue.Count > 0)
+    {
+        var (room, depth) = queue.Dequeue();
+
+        if (room == null || found.Contains(room))
+            continue;
+
+        found.Add(room);
+
+        if (depth >= steps)
+            continue;
+
+        queue.Enqueue((room.roomLeft, depth + 1));
+        queue.Enqueue((room.roomRight, depth + 1));
+        queue.Enqueue((room.roomAbove, depth + 1));
+        queue.Enqueue((room.roomBelow, depth + 1));
+    }
+
+    return found;
 }
 
     private void LoadRoom(RoomNode room)

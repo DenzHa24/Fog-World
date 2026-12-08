@@ -32,9 +32,11 @@ namespace FogWorld.Tutorial.EditorTools
             else if (!room.tutorialShadow && room.shadowClip != null)
                 EditorGUILayout.HelpBox("Has a clip, but Tutorial Shadow is off, so no shadow plays.", MessageType.Info);
 
-            bool hasRecorder = Object.FindAnyObjectByType<ShadowRecorder>(FindObjectsInactive.Include) != null;
+            // A level scene played on its own brings in the main scene, player and recorder included (RoomStandalonePlay).
+            bool hasRecorder = Object.FindAnyObjectByType<ShadowRecorder>(FindObjectsInactive.Include) != null
+                               || ActiveSceneIsRoomScene();
             if (!hasRecorder)
-                EditorGUILayout.HelpBox("Add a Shadow Recorder to the Player to record.", MessageType.Warning);
+                EditorGUILayout.HelpBox("Add a Shadow Recorder to the Player to record, or make this room's level scene the active scene.", MessageType.Warning);
 
             using (new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode || !hasRecorder || room.spawnPoint == null))
             {
@@ -46,6 +48,17 @@ namespace FogWorld.Tutorial.EditorTools
                 }
             }
             EditorGUILayout.LabelField("Play the room, walk out, then stop play mode. H restarts, R resets the room.", EditorStyles.miniLabel);
+        }
+
+        // Same test RoomStandalonePlay uses to decide whether to load the main scene.
+        static bool ActiveSceneIsRoomScene()
+        {
+            foreach (var root in UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects())
+            {
+                var sceneRoot = root.GetComponentInChildren<RoomSceneRoot>(true);
+                if (sceneRoot != null && sceneRoot.roomData != null) return true;
+            }
+            return false;
         }
     }
 }

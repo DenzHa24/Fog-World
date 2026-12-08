@@ -75,8 +75,11 @@ namespace FogWorld.Tutorial.EditorTools
                 Room room = matches[0];
                 var serialized = new SerializedObject(room);
                 var slot = serialized.FindProperty(nameof(Room.shadowClip));
-                if (slot.objectReferenceValue == clip) continue; // Re-recording overwrites the asset in place.
+                var enabled = serialized.FindProperty(nameof(Room.tutorialShadow));
+                // Re-recording overwrites the asset in place.
+                if (slot.objectReferenceValue == clip && enabled.boolValue) continue;
                 slot.objectReferenceValue = clip;
+                enabled.boolValue = true; // Recording a room's shadow means it should play.
                 serialized.ApplyModifiedProperties(); // Registers an undo step.
                 EditorSceneManager.MarkSceneDirty(scene);
                 Debug.Log($"[Fog World] Assigned {clip.name} to {room.name}. Save the scene to keep it.", room);

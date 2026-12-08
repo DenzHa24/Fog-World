@@ -122,7 +122,7 @@ namespace FogWorld.UI
             if (select && hovered >= 0) weapons.Equip(hovered);
             weapons.InputBlocked = false;
 
-            Time.timeScale = 1f;
+            Time.timeScale = PauseMenu.isPaused ? 0f : 1f; // Closing because the game paused mustn't unpause it.
             Time.fixedDeltaTime = baseFixedDeltaTime;
             root.gameObject.SetActive(false);
         }

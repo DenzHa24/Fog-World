@@ -3109,8 +3109,8 @@ MonoBehaviour:
   prompt: 
   clearedPrompt: 
   clearedMessage: 
-  tutorialShadow: 1
-  shadowClip: {fileID: 11400000, guid: 4781ea41560c64eb4b172e679cc9f7dc, type: 2}
+  tutorialShadow: 0
+  shadowClip: {fileID: 0}
 --- !u!114 &1961170983
 MonoBehaviour:
   m_ObjectHideFlags: 0

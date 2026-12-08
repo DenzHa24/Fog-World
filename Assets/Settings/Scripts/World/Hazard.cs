@@ -20,6 +20,9 @@ namespace FogWorld.World
 
         // When each enemy may next be hit.
         readonly Dictionary<Health, float> enemyNextHit = new Dictionary<Health, float>();
+        Collider2D area;
+
+        void Awake() => area = GetComponent<Collider2D>();
 
         // "Stay" rather than "Enter" so a player standing in the hazard is hurt again as soon as their i-frames end.
         // Handles both trigger and solid colliders.
@@ -45,7 +48,7 @@ namespace FogWorld.World
         // Knock away from the closest point on the hazard (usually upward off spikes).
         Vector2 KnockbackSource(Collider2D other)
         {
-            Vector2 source = GetComponent<Collider2D>().ClosestPoint(other.transform.position);
+            Vector2 source = area.ClosestPoint(other.transform.position);
             source.y -= KnockbackSourceDrop;
             return source;
         }

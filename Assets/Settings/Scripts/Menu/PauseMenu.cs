@@ -1,3 +1,4 @@
+using FogWorld.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -28,6 +29,8 @@ public class PauseMenu : MonoBehaviour
         controls.Disable();
     }
 
+    private void OnDestroy() => controls.Dispose();
+
     private void OnPausePressed(InputAction.CallbackContext context)
     {
         Debug.Log("Pause pressed!");
@@ -47,7 +50,7 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 0f;
         AudioListener.pause = true;
         pauseMenuUI.SetActive(true);
-        controls.Player.Disable();
+        SetPlayerInput(false);
         isPaused = true;
 
     }
@@ -57,7 +60,14 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 1f;
         AudioListener.pause = false;
         pauseMenuUI.SetActive(false);
-        controls.Player.Enable();
+        SetPlayerInput(true);
         isPaused = false;
+    }
+
+    // The player reads its own input actions, so switch those off: menu clicks mustn't fire the gun or open the weapon wheel.
+    static void SetPlayerInput(bool on)
+    {
+        var input = FindAnyObjectByType<PlayerInputReader>();
+        if (input != null) input.enabled = on;
     }
 }
