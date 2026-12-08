@@ -4771,7 +4771,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 234abf852650e4246aa2074f974d6cfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomSceneRoot
-  roomData: {fileID: 0}
+  roomData: {fileID: 11400000, guid: 600b16ede8dfcfc4ea9538fdec357a96, type: 2}
 --- !u!61 &1961170984
 BoxCollider2D:
   m_ObjectHideFlags: 0
