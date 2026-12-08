@@ -32,6 +32,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level_6.unity
     guid: dd9a9b3c993995c40bcb752836d64abc
+  - enabled: 1
+    path: Assets/Scenes/Level_7.unity
+    guid: c929e25832f740a44ab1254cfe214071
+  - enabled: 1
+    path: Assets/Scenes/Level_8.unity
+    guid: 1844e01d0d59e6041ae04fc2eda03dca
+  - enabled: 1
+    path: Assets/Scenes/Level_Boss.unity
+    guid: d7a56a8212b84cb46a9b3cb363285ca1
+  - enabled: 1
+    path: Assets/Scenes/Level_Key_Hall.unity
+    guid: 15addb90e36f85c47a9c5bd0404fa56b
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
