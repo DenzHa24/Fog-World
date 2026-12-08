@@ -6,7 +6,7 @@ namespace FogWorld.Fog
 {
     /// <summary>
     /// Keeps a circle of fog clear for as long as it's enabled (lamps, torches, lit rooms).
-    /// Unlike shots it doesn't clear permanently: move or disable it and the fog comes back.
+    /// Unlike shots it doesn't clear permanently: move it and the fog comes back; disable it and the fog regrows like a shot's clearing.
     /// - Angle below 360 makes a cone (spot light) pointing along the object's up, like a Light2D.
     /// - Blocked By Walls stops the light at walls (rays cast each frame, so moving boxes cast shadows too).
     /// - Strength below 1 only thins the fog to a haze (fog thinners).
@@ -63,8 +63,8 @@ namespace FogWorld.Fog
             if (!Application.isPlaying) return;
             All.Remove(this);
 
-            // The circle this light was keeping clear must be redrawn as fog again.
-            if (tracked && FogOfWar.Instance != null) FogOfWar.Instance.MarkDirtyCircle(trackedPos, trackedRadius);
+            // Leave what it lit as a regular clearing, so the fog creeps back in instead of snapping back.
+            if (tracked && FogOfWar.Instance != null) FogOfWar.Instance.LeaveCleared(this);
             tracked = false;
         }
 

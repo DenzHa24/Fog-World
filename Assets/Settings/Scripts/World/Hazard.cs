@@ -22,7 +22,16 @@ namespace FogWorld.World
         readonly Dictionary<Health, float> enemyNextHit = new Dictionary<Health, float>();
         Collider2D area;
 
-        void Awake() => area = GetComponent<Collider2D>();
+        // Gap left at each end of a tiled hazard's box, so brushing the very tip doesn't hurt (the prefab's 6 -> 5.8).
+        const float TiledEndInset = 0.1f;
+
+        void Awake()
+        {
+            area = GetComponent<Collider2D>();
+            // Tiled spikes are stretched per level by the sprite's size, which the box doesn't follow on its own.
+            if (area is BoxCollider2D box && TryGetComponent(out SpriteRenderer sprite) && sprite.drawMode != SpriteDrawMode.Simple)
+                box.size = new Vector2(Mathf.Max(0.1f, sprite.size.x - TiledEndInset * 2f), box.size.y);
+        }
 
         // "Stay" rather than "Enter" so a player standing in the hazard is hurt again as soon as their i-frames end.
         // Handles both trigger and solid colliders.

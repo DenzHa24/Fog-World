@@ -295,30 +295,64 @@ namespace FogWorld.Fog
             for (int cy = cy0; cy <= cy1; cy++)
                 for (int cx = cx0; cx <= cx1; cx++)
                 {
-                    var chunk = GetChunk(new Vector2Int(cx, cy));
-
-                    // Lazily allocate the mask the first time this chunk is cleared (filled with 1 = full fog).
-                    if (chunk.cleared == null)
-                    {
-                        int n = chunk.rect.width * chunk.rect.height;
-                        chunk.cleared = new float[n];
-                        chunk.clearedAt = new float[n];
-                        for (int i = 0; i < n; i++) chunk.cleared[i] = 1f;
-                    }
+                    var chunk = ClearableChunk(new Vector2Int(cx, cy));
 
                     // floor = 1 - strength: a half-strength shot can only bring fog down to 0.5, not to 0.
                     bool lowered = Stamp(chunk.cleared, chunk.rect, center, rPx, edgePx, chunk.clearedAt, Time.time, 1f - Mathf.Clamp01(strength));
 
-                    // Register for regrowth (once; the flag prevents duplicates in the list).
-                    if (!chunk.regrowing)
-                    {
-                        chunk.regrowing = true;
-                        regrowingChunks.Add(chunk);
-                    }
-
                     // Off-screen chunks just update their mask; they'll be drawn when they load.
                     if (lowered && chunk.view != null) chunk.dirty = true;
                 }
+        }
+
+        /// <summary>
+        /// Writes a light's last drawn shape into the cleared mask, so when it switches off (a lantern bearer dies)
+        /// its area fades back in through regrowth like a shot's clearing, instead of snapping back to fog.
+        /// </summary>
+        internal void LeaveCleared(FogLight light)
+        {
+            Vector2 center = ToPx(light.trackedPos);
+            float rPx = light.trackedRadius * ppu;
+            if (!ChunkRange(center - Vector2.one * rPx, center + Vector2.one * rPx, out int cx0, out int cy0, out int cx1, out int cy1))
+                return;
+
+            for (int cy = cy0; cy <= cy1; cy++)
+                for (int cx = cx0; cx <= cx1; cx++)
+                {
+                    var chunk = ClearableChunk(new Vector2Int(cx, cy));
+                    var r = chunk.rect;
+                    for (int y = 0; y < r.height; y++)
+                        for (int x = 0; x < r.width; x++)
+                        {
+                            // Same pixel-center sample Redraw uses, so the baked shape matches what was on screen.
+                            float v = light.FogAt(worldOrigin + new Vector2(r.x + x + 0.5f, r.y + y + 0.5f) * pixelSize, ditherEdge);
+                            int i = y * r.width + x;
+                            if (v > chunk.cleared[i]) continue;
+                            chunk.cleared[i] = v;
+                            chunk.clearedAt[i] = Time.time;
+                        }
+                    if (chunk.view != null) chunk.dirty = true;
+                }
+        }
+
+        // The chunk, with its mask allocated (1 = full fog) and registered for regrowth, ready to be cleared into.
+        Chunk ClearableChunk(Vector2Int coord)
+        {
+            var chunk = GetChunk(coord);
+            if (chunk.cleared == null)
+            {
+                int n = chunk.rect.width * chunk.rect.height;
+                chunk.cleared = new float[n];
+                chunk.clearedAt = new float[n];
+                for (int i = 0; i < n; i++) chunk.cleared[i] = 1f;
+            }
+            // Register for regrowth (once; the flag prevents duplicates in the list).
+            if (!chunk.regrowing)
+            {
+                chunk.regrowing = true;
+                regrowingChunks.Add(chunk);
+            }
+            return chunk;
         }
 
         /// <summary>Marks loaded chunks under a world-space circle for redraw.</summary>
