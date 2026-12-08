@@ -3663,6 +3663,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Locked Door (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 1822152361338500667, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5112516518178979850, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -4307,6 +4311,10 @@ PrefabInstance:
     - target: {fileID: 1822152361338500667, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Name
       value: Locked Door (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1822152361338500667, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5112516518178979850, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.b
