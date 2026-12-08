@@ -2343,6 +2343,16 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
+  - first: {x: 190, y: 8, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 26
+      m_TileSpriteIndex: 6
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
   - first: {x: 40, y: 9, z: 0}
     second:
       serializedVersion: 2
@@ -2363,6 +2373,16 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
+  - first: {x: 190, y: 9, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 25
+      m_TileSpriteIndex: 7
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
   - first: {x: 40, y: 10, z: 0}
     second:
       serializedVersion: 2
@@ -2379,6 +2399,16 @@ Tilemap:
       m_TileIndex: 1
       m_TileSpriteIndex: 1
       m_TileMatrixIndex: 1
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
+  - first: {x: 190, y: 10, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 24
+      m_TileSpriteIndex: 8
+      m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
@@ -3418,14 +3448,14 @@ Tilemap:
     m_RefCount: 0
     m_Data: {fileID: 11400000, guid: 941522d5c06a42f44973e0b6aa7d3d82, type: 2}
   - serializedVersion: 2
-    m_RefCount: 0
-    m_Data: {fileID: 11400000, guid: 772857dee9d2f3244b606630fdc676cd, type: 2}
+    m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: c2e8b69868fabfb4593edd0c74c3fa45, type: 2}
   - serializedVersion: 2
-    m_RefCount: 0
-    m_Data: {fileID: 11400000, guid: 4bb58a661f33c474eba136e70578e4e1, type: 2}
+    m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: f814c47871eecbe4b8e773c38dc386d6, type: 2}
   - serializedVersion: 2
-    m_RefCount: 0
-    m_Data: {fileID: 11400000, guid: eba0c412e1211344aab66c53e78bedc8, type: 2}
+    m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 00547b07c2af2be4e93dadcb1063112f, type: 2}
   m_TileSpriteArray:
   - serializedVersion: 2
     m_RefCount: 88
@@ -3445,9 +3475,18 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 8
     m_Data: {fileID: 730991150, guid: d85d33d67474ff14ba49406f4e328e51, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 1
+    m_Data: {fileID: -1314186652, guid: d85d33d67474ff14ba49406f4e328e51, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 1
+    m_Data: {fileID: 746793127, guid: d85d33d67474ff14ba49406f4e328e51, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 1
+    m_Data: {fileID: -1247894472, guid: d85d33d67474ff14ba49406f4e328e51, type: 3}
   m_TileMatrixArray:
   - serializedVersion: 2
-    m_RefCount: 175
+    m_RefCount: 178
     m_Data:
       e00: 1
       e01: 0
@@ -3505,7 +3544,7 @@ Tilemap:
       e33: 1
   m_TileColorArray:
   - serializedVersion: 2
-    m_RefCount: 275
+    m_RefCount: 278
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -4402,11 +4441,7 @@ MonoBehaviour:
   fogWeight: 1
   enemies: []
   openOnClear: []
-  prompt: 'Move with WASD, ARROW KEYS, or LEFT STICK.
-
-    Jump with SPACE, W, or A (XBOX).
-
-    Hold jump to jump higher.'
+  prompt: 
   clearedPrompt: 
   clearedMessage: 
   tutorialShadow: 0
