@@ -67,15 +67,25 @@ public class RoomStreamManager : MonoBehaviour
 
     private void LoadInitialRooms()
     {
-        if (startingRoomNode == null)
+        RoomNode start = startingRoomNode;
+
+        // A room scene was played on its own (see RoomStandalonePlay): start from it. It's already open,
+        // so mark it loaded instead of loading a second copy.
+        if (RoomStandalonePlay.StartRoom != null)
+        {
+            start = RoomStandalonePlay.StartRoom;
+            loadedRooms.Add(start);
+        }
+
+        if (start == null)
             return;
 
-        LoadRoom(startingRoomNode);
+        LoadRoom(start);
 
-        LoadRoom(startingRoomNode.roomLeft);
-        LoadRoom(startingRoomNode.roomRight);
-        LoadRoom(startingRoomNode.roomAbove);
-        LoadRoom(startingRoomNode.roomBelow);
+        LoadRoom(start.roomLeft);
+        LoadRoom(start.roomRight);
+        LoadRoom(start.roomAbove);
+        LoadRoom(start.roomBelow);
     }
 
     public void UpdateActiveRoom(RoomSceneRoot newRoom)
