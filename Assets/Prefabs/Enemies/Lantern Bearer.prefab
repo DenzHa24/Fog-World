@@ -292,7 +292,8 @@ MonoBehaviour:
   lantern: {fileID: 4051507375674458911}
   wanderRadius: 4
   wanderInterval: 3
-  keepAwayDistance: 4
+  keepAwayDistance: 6
+  fleeSpeedScale: 0.3
 --- !u!1 &7535088958340874206
 GameObject:
   m_ObjectHideFlags: 0

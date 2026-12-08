@@ -34,6 +34,8 @@ namespace FogWorld.EditorTools
         const string DefaultPlatformMiddlePath = "Assets/Art/placeholder2/Assets_City_138.asset";
         const string DefaultPlatformRightPath = "Assets/Art/placeholder2/Assets_City_139.asset";
         static readonly string[] DefaultWeaponPaths = { "Assets/Data/Weapons/Pistol.asset", "Assets/Data/Weapons/GrapplingHook.asset" };
+        const string SpawnMarkerSpritePath = "Assets/Art/Samson_Art/SpawnDiamond.png";
+        const float SpawnMarkerSize = 0.6f;
 
         // Rooms match the existing levels: 32 x 18 world units.
         static readonly Vector2 RoomSize = new Vector2(32f, 18f);
@@ -281,6 +283,15 @@ namespace FogWorld.EditorTools
             spawn.SetParent(go.transform, false);
             spawn.position = spawnPosition;
             room.spawnPoint = spawn;
+
+            // Light blue diamond showing where the player respawns, like the existing levels have.
+            var marker = new GameObject("Spawn Marker", typeof(SpriteRenderer));
+            marker.transform.SetParent(spawn, false);
+            marker.transform.localScale = Vector3.one * SpawnMarkerSize;
+            var markerRenderer = marker.GetComponent<SpriteRenderer>();
+            markerRenderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpawnMarkerSpritePath);
+            markerRenderer.sortingOrder = 5; // Behind the player (10).
+            marker.AddComponent<Checkpoint>();
             return room;
         }
 

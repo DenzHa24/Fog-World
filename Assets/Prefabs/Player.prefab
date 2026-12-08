@@ -294,7 +294,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d48a6e2e89d13a808b6503e303b4966c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FogWorld.Core.Health
-  maxHealth: 5
+  maxHealth: 3
   invulnerabilityTime: 1
 --- !u!114 &4334599456764796537
 MonoBehaviour:

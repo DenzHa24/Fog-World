@@ -8,7 +8,7 @@ namespace FogWorld.Enemies
     /// A harmless flyer carrying a lantern (a FogLight child) that keeps the fog around it clear.
     /// While it lives, the area is lit for you AND for your enemies: anything in its light can be seen through fog
     /// even by enemies whose view the fog blocks. Kill it and the light goes out with it.
-    /// It drifts around its home and keeps its distance from the player.
+    /// It drifts around its home and slowly backs away from the player when they come close.
     /// </summary>
     [RequireComponent(typeof(FlyingMotor))]
     public class LanternBearer : Enemy
@@ -23,7 +23,9 @@ namespace FogWorld.Enemies
         [Tooltip("Seconds between picking new wander spots.")]
         public float wanderInterval = 3f;
         [Tooltip("Backs away from the player when closer than this.")]
-        public float keepAwayDistance = 4f;
+        public float keepAwayDistance = 6f;
+        [Tooltip("Speed it backs away at, as a fraction of the motor's Speed. Low = a slow drift away.")]
+        [Range(0.05f, 1f)] public float fleeSpeedScale = 0.3f;
 
         FlyingMotor motor;
         Vector2 wanderTarget;
@@ -55,7 +57,7 @@ namespace FogWorld.Enemies
         {
             if (IsAwake && DistanceToPlayer < keepAwayDistance)
             {
-                motor.FleeFrom(PlayerPosition, dt);
+                motor.FleeFrom(PlayerPosition, dt, fleeSpeedScale);
                 return;
             }
 
