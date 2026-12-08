@@ -3663,6 +3663,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Locked Door (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 1822152361338500667, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5112516518178979850, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -4308,6 +4312,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Locked Door (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 1822152361338500667, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5112516518178979850, guid: dcba3d417cd5d520da13bb2f71093a08, type: 3}
       propertyPath: m_Color.b
       value: 0.83137256
@@ -4771,7 +4779,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 234abf852650e4246aa2074f974d6cfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomSceneRoot
-  roomData: {fileID: 0}
+  roomData: {fileID: 11400000, guid: 600b16ede8dfcfc4ea9538fdec357a96, type: 2}
 --- !u!61 &1961170984
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -104,21 +104,32 @@ public class RoomStreamManager : MonoBehaviour
 
     private void StreamAroundRoom(RoomNode centerRoom)
 {
+    if (centerRoom == null)
+        return;
+
     HashSet<RoomNode> wantedRooms = new();
 
-    wantedRooms.Add(centerRoom);
+    Queue<(RoomNode room, int depth)> queue = new();
+    queue.Enqueue((centerRoom, 0));
 
-    if (centerRoom.roomLeft != null)
-        wantedRooms.Add(centerRoom.roomLeft);
+    while (queue.Count > 0)
+    {
+        var (room, depth) = queue.Dequeue();
 
-    if (centerRoom.roomRight != null)
-        wantedRooms.Add(centerRoom.roomRight);
+        if (room == null || wantedRooms.Contains(room))
+            continue;
 
-    if (centerRoom.roomAbove != null)
-        wantedRooms.Add(centerRoom.roomAbove);
+        wantedRooms.Add(room);
 
-    if (centerRoom.roomBelow != null)
-        wantedRooms.Add(centerRoom.roomBelow);
+        // Stop expanding after distance 2
+        if (depth >= 2)
+            continue;
+
+        queue.Enqueue((room.roomLeft, depth + 1));
+        queue.Enqueue((room.roomRight, depth + 1));
+        queue.Enqueue((room.roomAbove, depth + 1));
+        queue.Enqueue((room.roomBelow, depth + 1));
+    }
 
     // Load anything missing
     foreach (RoomNode room in wantedRooms)

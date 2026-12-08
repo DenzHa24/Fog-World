@@ -10,10 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: effb959cc58440644bceb90245118269, type: 3}
-  m_Name: Level_ 7
+  m_Name: Level_7
   m_EditorClassIdentifier: Assembly-CSharp::RoomNode
-  roomId: Level_
-  sceneName: Level_
+  sceneName: Level_7
   roomLeft: {fileID: 0}
   roomRight: {fileID: 0}
   roomAbove: {fileID: 11400000, guid: 0c8c29d161d28ef42b3516e7c8afb507, type: 2}
