@@ -27,7 +27,7 @@ public static class RoomStandalonePlay
 
     static RoomSceneRoot playedRoot;
 
-    // AfterSceneLoad runs once when play starts, after every scene open at the time has loaded and run Awake.
+    // AfterSceneLoad runs once when play starts, after the active scene has loaded and run Awake.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void OnGameStarted()
     {
@@ -36,7 +36,11 @@ public static class RoomStandalonePlay
         playedRoot = null;
         SceneManager.sceneLoaded -= OnMainSceneLoaded;
 
-        // The main scene (or some other scene with its own stream manager) is already here: normal play.
+        // The main scene is open too, so loading it here would make a second copy. Checked by name because it may still be
+        // loading: with several scenes open, only the active one is sure to be ready at this point.
+        if (SceneManager.GetSceneByName(MainSceneName).IsValid()) return;
+
+        // Some other scene with its own stream manager is already here: normal play.
         if (Object.FindAnyObjectByType<RoomStreamManager>(FindObjectsInactive.Include) != null) return;
 
         Scene played = SceneManager.GetActiveScene();

@@ -20,7 +20,8 @@ namespace FogWorld.World
         public static bool IsUsed(Component thing) => used.Contains(IdOf(thing));
         public static void MarkUsed(Component thing) => used.Add(IdOf(thing));
 
-        static string IdOf(Component thing)
+        /// <summary>An ID that stays the same when the thing's scene unloads and loads again.</summary>
+        public static string IdOf(Component thing)
         {
             string path = thing.name;
             for (Transform parent = thing.transform.parent; parent != null; parent = parent.parent)

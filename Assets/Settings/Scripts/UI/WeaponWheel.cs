@@ -65,13 +65,11 @@ namespace FogWorld.UI
         readonly List<Text> labels = new List<Text>();       // Indexed by SLOT.
         bool open;
         int hovered = -1;                                     // WEAPON index of the highlighted weapon, -1 = none.
-        float baseFixedDeltaTime;                             // The physics step at normal speed, restored on close.
 
         void Awake()
         {
             weapons = FindAnyObjectByType<PlayerWeapons>();
             input = weapons != null ? weapons.GetComponent<PlayerInputReader>() : null;
-            baseFixedDeltaTime = Time.fixedDeltaTime;
 
             root = UIFactory.Rect(transform, "Weapon Wheel", new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.one * radius * 2f);
             root.gameObject.SetActive(false);
@@ -83,7 +81,8 @@ namespace FogWorld.UI
 
             // Open on press, close (and equip) on release; edge-detected against the 'open' flag.
             bool wantOpen = input.WheelHeld && weapons.Weapons.Count > 0;
-            if (wantOpen && !open) Open();
+            // Already blocked = the full map is open; wait for it to close.
+            if (wantOpen && !open && !weapons.InputBlocked) Open();
             else if (!wantOpen && open) Close(select: true);
 
             if (open)
@@ -103,12 +102,7 @@ namespace FogWorld.UI
         {
             open = true;
             weapons.InputBlocked = true;
-
-            // Slow motion. fixedDeltaTime is scaled too: physics normally steps every 0.02 s of GAME time,
-            // so at 0.2x speed it would only step every 0.1 s of real time and look choppy.
-            // Scaling it keeps physics updates just as frequent in real time.
-            Time.timeScale = slowTimeScale;
-            Time.fixedDeltaTime = baseFixedDeltaTime * slowTimeScale;
+            SlowMotion.Start(slowTimeScale);
 
             BuildSlices(); // Rebuilt each time because the player may have picked up new weapons.
             ApplyScale();
@@ -121,9 +115,7 @@ namespace FogWorld.UI
             open = false;
             if (select && hovered >= 0) weapons.Equip(hovered);
             weapons.InputBlocked = false;
-
-            Time.timeScale = PauseMenu.isPaused ? 0f : 1f; // Closing because the game paused mustn't unpause it.
-            Time.fixedDeltaTime = baseFixedDeltaTime;
+            SlowMotion.Stop();
             root.gameObject.SetActive(false);
         }
 

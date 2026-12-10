@@ -23,7 +23,7 @@ namespace FogWorld.Player
         [Tooltip("Right-stick magnitude needed before gamepad aim overrides the last aim direction.")]
         [SerializeField] float stickAimDeadzone = 0.25f;
 
-        InputAction move, jump, fire, wheel, aimStick, weapon1, weapon2, weapon3, nextWeapon, prevWeapon;
+        InputAction move, jump, fire, wheel, map, aimStick, weapon1, weapon2, weapon3, nextWeapon, prevWeapon;
         Vector2 lastAim = Vector2.right; // Kept when there's no fresh aim input (stick released, cursor on player).
         Camera cam;
 
@@ -33,6 +33,7 @@ namespace FogWorld.Player
         public bool FirePressed => fire.WasPressedThisFrame();
         public bool FireHeld => fire.IsPressed();
         public bool WheelHeld => wheel.IsPressed();
+        public bool MapHeld => map.IsPressed();
         /// <summary>Whichever device was touched last; decides whether aim comes from the stick or the mouse.</summary>
         public bool UsingGamepad { get; private set; }
 
@@ -67,6 +68,7 @@ namespace FogWorld.Player
             jump = Button("Jump", "<Keyboard>/space", "<Keyboard>/w", "<Gamepad>/buttonSouth");
             fire = Button("Fire", "<Mouse>/leftButton", "<Gamepad>/rightTrigger");
             wheel = Button("WeaponWheel", "<Mouse>/rightButton", "<Gamepad>/leftTrigger");
+            map = Button("Map", "<Keyboard>/tab", "<Gamepad>/select");
             weapon1 = Button("Weapon1", "<Keyboard>/1");
             weapon2 = Button("Weapon2", "<Keyboard>/2");
             weapon3 = Button("Weapon3", "<Keyboard>/3");
@@ -85,7 +87,7 @@ namespace FogWorld.Player
             return action;
         }
 
-        InputAction[] All => new[] { move, jump, fire, wheel, aimStick, weapon1, weapon2, weapon3, nextWeapon, prevWeapon };
+        InputAction[] All => new[] { move, jump, fire, wheel, map, aimStick, weapon1, weapon2, weapon3, nextWeapon, prevWeapon };
 
         // Actions created in code must be enabled, disabled and disposed manually.
         void OnEnable() { foreach (var action in All) action.Enable(); }
