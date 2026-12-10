@@ -688,10 +688,11 @@ MonoBehaviour:
   enemies:
   - {fileID: 676173561}
   - {fileID: 338990008}
-  openOnClear: []
+  openOnClear:
+  - {fileID: 238220046}
   prompt: 
   clearedPrompt: 
-  clearedMessage: 
+  clearedMessage: Obtained yellow key!
   tutorialShadow: 0
   shadowClip: {fileID: 0}
 --- !u!1 &405724953

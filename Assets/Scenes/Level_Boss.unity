@@ -6056,6 +6056,18 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: -0.0032977462
       objectReference: {fileID: 0}
+    - target: {fileID: 5011882550480773762, guid: de4de758d374bcb4f9a9fc69fb105db0, type: 3}
+      propertyPath: m_Color.b
+      value: 0.28368106
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011882550480773762, guid: de4de758d374bcb4f9a9fc69fb105db0, type: 3}
+      propertyPath: m_Color.g
+      value: 0.26100624
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011882550480773762, guid: de4de758d374bcb4f9a9fc69fb105db0, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7180333960039816771, guid: de4de758d374bcb4f9a9fc69fb105db0, type: 3}
       propertyPath: m_Name
       value: Shield Bearer
