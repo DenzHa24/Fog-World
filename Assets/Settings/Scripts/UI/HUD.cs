@@ -8,8 +8,8 @@ using UnityEngine.UI;
 namespace FogWorld.UI
 {
     /// <summary>
-    /// Placeholder HUD built at runtime: hearts, current weapon + ammo + reload bar, keys carried (top-right),
-    /// the tutorial prompt for the current room, and big center messages.
+    /// Placeholder HUD built at runtime: hearts, current weapon + ammo + reload bar, keys carried,
+    /// the corner map, the speedrun timer, the tutorial prompt for the current room, and big center messages.
     ///
     /// Update strategy: hearts and the prompt are event-driven (only redrawn when something changes),
     /// while ammo and the reload bar are refreshed every frame because they change constantly.
@@ -23,7 +23,6 @@ namespace FogWorld.UI
         const float HeartSize = 48f;
         const float HeartRowHeight = 52f;
         const float AmmoPipSpacing = 20f;
-        // Keys stack downward from the top-right corner, clear of the centered prompt panel.
         const float KeySize = 28f;
         const float KeySpacing = 36f;
 
@@ -58,7 +57,7 @@ namespace FogWorld.UI
         readonly List<Image> hearts = new List<Image>();
         readonly List<Image> ammoPips = new List<Image>();
         readonly List<GameObject> keyIcons = new List<GameObject>();
-        RectTransform heartRow, ammoRow, keyColumn;
+        RectTransform heartRow, ammoRow, keyRow;
         Text weaponName, reloadHint, promptText, messageText;
         Image reloadBar, promptPanel;
 
@@ -114,12 +113,12 @@ namespace FogWorld.UI
 
         /// <summary>Creates every HUD element once. See UIFactory for how anchor/position/size work.</summary>
         const int PromptFontSize = 24;
-        const float PromptPanelWidth = 1600f;
+        const float PromptPanelWidth = 1240f; // Leaves room for the corner map, down to 16:10 screens.
         const float PromptPadding = 20f;
 
         void Build()
         {
-            // --- Top-left: hearts, weapon name, ammo, reload bar, reload hint (stacked downward). ---
+            // --- Top-left: hearts, weapon name, ammo, reload bar, reload hint, keys carried (stacked downward). ---
             // Negative Y moves down, because the anchor is the top edge.
             Vector2 topLeft = new Vector2(0f, 1f);
             heartRow = UIFactory.Rect(transform, "Hearts", topLeft, new Vector2(LeftMargin, -24f), new Vector2(400f, HeartRowHeight));
@@ -134,9 +133,7 @@ namespace FogWorld.UI
 
             reloadHint = UIFactory.Text(transform, "Reload Hint", "", 16, TextAnchor.MiddleLeft, topLeft, new Vector2(LeftMargin, belowHearts - 84f), new Vector2(400f, 22f));
 
-            // --- Top-right: keys carried. ---
-            Vector2 topRight = new Vector2(1f, 1f);
-            keyColumn = UIFactory.Rect(transform, "Keys", topRight, new Vector2(-LeftMargin, -24f), new Vector2(KeySize, 400f));
+            keyRow = UIFactory.Rect(transform, "Keys", topLeft, new Vector2(LeftMargin, belowHearts - 114f), new Vector2(400f, KeySize));
 
             // --- Top-center: tutorial prompt on a translucent panel. ---
             Vector2 top = new Vector2(0.5f, 1f);
@@ -149,6 +146,14 @@ namespace FogWorld.UI
 
             // --- Screen center: big temporary messages (e.g. "Room cleared!"). ---
             messageText = UIFactory.Text(transform, "Message", "", 48, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0f, 60f), new Vector2(1200f, 80f));
+
+            // --- Top-right: speedrun timer, just under the map. ---
+            Vector2 topRight = new Vector2(1f, 1f);
+            UIFactory.Text(transform, "Speedrun Timer", "", 24, TextAnchor.UpperRight, topRight, new Vector2(-LeftMargin, -24f - CornerMap.Height - 12f), new Vector2(400f, 24f), UIFactory.PixelFont)
+                .gameObject.AddComponent<SpeedrunTimer>();
+
+            // --- Top-right: map, clear of the centered prompt panel. Last, so the full map covers everything else. ---
+            CornerMap.Create(transform, squareSprite, player != null ? player.transform : null, topRight, new Vector2(-LeftMargin, -24f));
         }
 
         void RefreshHearts()
@@ -219,12 +224,11 @@ namespace FogWorld.UI
             keyIcons.Clear();
             if (keys == null) return;
 
-            Vector2 top = new Vector2(0.5f, 1f);
             for (int i = 0; i < keys.Keys.Count; i++)
             {
                 KeyType key = keys.Keys[i];
                 Sprite tint = key.iconTint != null ? key.iconTint : squareSprite;
-                var icon = UIFactory.Image(keyColumn, key.displayName, tint, key.color, top, new Vector2(0f, -i * KeySpacing), new Vector2(KeySize, KeySize));
+                var icon = UIFactory.Image(keyRow, key.displayName, tint, key.color, new Vector2(0f, 0.5f), new Vector2(i * KeySpacing, 0f), new Vector2(KeySize, KeySize));
                 if (key.iconDetail != null)
                     UIFactory.Image(icon.transform, "Detail", key.iconDetail, Color.white, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(KeySize, KeySize));
                 keyIcons.Add(icon.gameObject);
