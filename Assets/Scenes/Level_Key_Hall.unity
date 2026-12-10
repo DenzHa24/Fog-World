@@ -4882,7 +4882,7 @@ MonoBehaviour:
   fogWeight: 1
   enemies: []
   openOnClear: []
-  prompt: 'Find The 3 Keys '
+  prompt: 'Find The 4 Keys '
   clearedPrompt: 
   clearedMessage: 
   tutorialShadow: 0
