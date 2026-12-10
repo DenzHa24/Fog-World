@@ -1,0 +1,70 @@
+================================================================================
+5 - Licensing and References
+================================================================================
+
+5.1 3D Models, Textures, and Artwork
+--------------------------------------------------------------------------------
+
+Resource: Assets/Art/Cyberpunk/free-scrolling-city-backgrounds-pixel-art
+Author / Source (URL): https://craftpix.net/freebies/free-scrolling-city-backgrounds-pixel-art/
+License: https://craftpix.net/file-licenses/
+Used for: Background art
+
+Resource: Assets/Tilesets/Action Pack - CITY
+Author / Source (URL): https://anokolisa.itch.io/action
+License: https://anokolisa.itch.io/action
+Used for: Background tileset
+
+Resource: Assets/Art/Cyberpunk/Free Billboards and Advertising Cyberpunk Theme
+Author / Source (URL): https://free-game-assets.itch.io/free-billboards-and-advertising-pixel-art
+License: https://craftpix.net/file-licenses/
+Used for: tileset
+
+Resource: Assets/Art/Cyberpunk/free-cyberpunk-overlay-effects-for-platformer-game
+Author / Source (URL): https://free-game-assets.itch.io/free-cyberpunk-overlay-effects-for-platformer-game
+License: https://craftpix.net/file-licenses/
+Used for: overlay
+
+Resource: Assets/Art/Cyberpunk/free-exclusion-zone-tileset-pixel-art
+Author / Source (URL): https://free-game-assets.itch.io/free-exclusion-zone-tileset-pixel-art
+License: https://craftpix.net/file-licenses/
+Used for: tileset
+
+Resource: Assets/Art/Cyberpunk/Power-Station-Free-Tileset-Pixel-Art
+Author / Source (URL): https://free-game-assets.itch.io/power-station-free-tileset-pixel-art
+License: https://craftpix.net/file-licenses/
+Used for: tileset
+
+
+5.2 Audio, Sound Effects, and Music
+--------------------------------------------------------------------------------
+
+Resource: Assets/SFX/GunSFX/Pistol/empty.mp3, Assets/SFX/GunSFX/Shotgun/empty.mp3
+Author / Source (URL): https://pixabay.com/sound-effects/film-special-effects-empty-gun-shot-6209/
+License: https://pixabay.com/service/license-summary
+Used for: Empty gun sound
+
+Resource: Assets/SFX/GunSFX/Pistol/pistolfire.mp3
+Author / Source (URL): https://pixabay.com/sound-effects/film-special-effects-gun-shot-1-530788/
+License: https://pixabay.com/service/license-summary
+Used for: Pistol gun sound
+
+Resource: Assets/SFX/GunSFX/Pistol/freesound_community-pistol-cock-6014.mp3
+Author / Source (URL): https://pixabay.com/sound-effects/film-special-effects-pistol-cock-6014/
+License: https://pixabay.com/service/license-summary
+Used for: Pistol reload sound
+
+Resource: Assets/SFX/GunSFX/Shotgun/shotgunreload.mp3
+Author / Source (URL): https://pixabay.com/sound-effects/film-special-effects-gun-reload-123781/
+License: https://pixabay.com/service/license-summary
+Used for: Shot gun reload sound
+
+Resource: Assets/SFX/Music/AmbientSounds/mavopix-foggy-valley-159979.mp3
+Author / Source (URL): https://pixabay.com/sound-effects/search/foggy/
+License: https://pixabay.com/service/license-summary
+Used for: Background ambience
+
+Resource: Assets/SFX/Enemy Sounds/obitgames-zombie-sound-389279.mp3
+Author / Source (URL): https://pixabay.com/sound-effects/film-special-effects-zombie-sound-389279/
+License: https://pixabay.com/service/license-summary
+Used for: Enemy sound
